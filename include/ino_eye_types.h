@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "rvl_mtx.h"
+#include "model.h"
 
 struct InoEyeRotation {
     f32 x, y, z, w;
@@ -30,17 +31,17 @@ struct InoEyeSecondaryChain {
 struct InoEyeWork {
     u8 unknown_00[0x740];
     InoEyeNode* branchARoot;
-    s32 branchARootPose;
+    GlibModelNode *branchARootPose;
     InoEyeNode* branchANodes[3];
-    s32 branchANodePoses[3];
+    GlibModelNode *branchANodePoses[3];
     InoEyeNode* branchBRoot;
-    s32 branchBRootPose;
+    GlibModelNode *branchBRootPose;
     InoEyeNode* branchBNodes[3];
-    s32 branchBNodePoses[3];
+    GlibModelNode *branchBNodePoses[3];
     InoEyeNode* branchCRoot;
-    s32 branchCRootPose;
+    GlibModelNode *branchCRootPose;
     InoEyeNode* branchCNodes[4];
-    s32 branchCNodePoses[4];
+    GlibModelNode *branchCNodePoses[4];
 };
 
 #endif

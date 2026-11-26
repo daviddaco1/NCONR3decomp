@@ -1,6 +1,7 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "rvl_mtx.h"
+#include "glib_model.h"
 
 extern "C" {
 
@@ -75,8 +76,6 @@ s32 fn_800340BC(s32 *arg0);
 void fn_800340D8(s32 *arg0, s32 arg1);
 void fn_80034128(s32 *arg0, s8 *arg1);
 void fn_80034178(s32 *arg0, s32 arg1);
-s32 fn_800341DC(s32 *arg0);
-s32 fn_8003421C(s32 *arg0, s32 arg1);
 void fn_8003426C(s32 arg0, s32 *arg1);
 s32 fn_80034470(void);
 void fn_800344B0(void);
@@ -189,16 +188,16 @@ void fn_80034128(s32 *arg0, s8 *arg1) {
     fn_80034AD0((s8 *) (fn_8002AB84((s32 *) ((s32 *) temp_r3), (s8 *) (&sp8))), (s32) (arg1));
 }
 
-s32 fn_800341DC(s32 *arg0) {
+GlibModelBody *fn_800341DC(s32 *arg0) {
     s32 sp8;
     s32 temp_r3;
 
     temp_r3 = (s32) (fn_80033A0C());
     sp8 = (s32) (*arg0);
-    return (s32) (fn_800314AC((s32) (fn_8002AB84((s32 *) ((s32 *) temp_r3), (s8 *) (&sp8)))));
+    return (GlibModelBody *) (fn_800314AC((s32) (fn_8002AB84((s32 *) ((s32 *) temp_r3), (s8 *) (&sp8)))));
 }
 
-s32 fn_8003421C(s32 *arg0, s32 arg1) {
+s32 fn_8003421C(s32 *arg0, const char *arg1) {
     s32 sp8;
     s32 temp_r3;
 

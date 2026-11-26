@@ -1,6 +1,7 @@
 #include "types.h"
 #include "gl_effect_types.h"
 #include "m2c_macros.h"
+#include "model.h"
 #include "system_work.h"
 #include "rvl_mtx.h"
 #include "rvl_gxfifo.h"
@@ -48,9 +49,7 @@ struct EffHeapBlock {
     u8 used;
 };
 struct EffHeap { u8 pad_0[0x2C]; EffHeapBlock *usedHead; EffHeapBlock *freeHead; };
-struct EffHandle { s32 id; };
 struct EffOwner { u8 pad_0[0x58]; u32 stateFlags; };
-struct EffHandleHolder { u8 pad_0[0x114]; EffHandle handle; };
 struct EffInputState { u8 pad_0[0xC]; u32 *buttons; };
 struct EffObj {
     u8 pad_0[0x18];
@@ -60,7 +59,7 @@ struct EffObj {
     s32 layer;
     u8 pad_28[0x1C];
     EffOwner *owner;
-    EffHandleHolder *unk_48;
+    ModelObject *model; // 0x48
 };
 struct EffCamera { u8 pad_0[0x40]; f32 unk_40; f32 unk_44; };
 namespace nw4r { namespace ef {
@@ -501,7 +500,6 @@ f32 fn_80018C3C(f32 arg0);
 f32 fn_80018C2C(f32 arg0);
 void fn_80018AF8(Vec *arg0, Mtx arg1, Vec *arg2);
 extern u8 lbl_80390580[];
-u32 *fn_800341DC(EffHandle arg0);
 s32 fn_8005E7D4(s32 arg0, s32 arg1);
 s32 fn_8005E8F0(s32 arg0);
 s32 fn_800609D8(EffOwner *arg0);
@@ -2793,9 +2791,10 @@ s32 fn_80189450(EffObj *obj) {
         if ((obj->flags & 0x01000000) && obj->owner != 0 && (obj->owner->stateFlags & 6)) {
             return 1;
         }
-        if ((obj->flags & 0x80) && obj->unk_48 != 0) {
-            u32 *state = fn_800341DC(obj->unk_48->handle);
-            if (state != 0 && !(*state & 1)) {
+        if ((obj->flags & 0x80) && obj->model != 0) {
+            s32 handle = obj->model->scnMdl;
+            GlibModelBody *body = fn_800341DC(&handle);
+            if (body != 0 && !(body->attr & 1)) {
                 return 1;
             }
         }

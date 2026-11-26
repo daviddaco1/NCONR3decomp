@@ -2,6 +2,7 @@
 #include "m2c_macros.h"
 #include "system_work.h"
 #include "rvl_mtx.h"
+#include "model.h"
 
 
 extern "C" {
@@ -472,26 +473,13 @@ void fn_80154530(s32 arg0, S_fn_80154530_arg1 *arg1) {
 #pragma dont_inline reset
 
 // Matriz de mundo por nodo del modelo (0x280)
-struct SeqNodeMtx {
-    u8 pad_0[0x224];
-    Mtx world;          // 0x224
-    u8 pad_254[0x2C];
-};
-struct SeqModel {
-    u8 pad_0[0xD0];
-    SeqNodeMtx *nodes;  // 0xD0
-};
-struct SeqMdlOwner {
-    u8 pad_0[0x114];
-    u32 handle;         // 0x114
-};
 struct SeqChara {
     u8 pad_0[0x84];
     Vec pos;            // 0x84
     u8 pad_90[0xC];
     f32 unk_9C;         // 0x9C
     u8 pad_A0[0x36DC];
-    SeqMdlOwner *owner; // 0x377C
+    ModelObject *owner; // 0x377C
 };
 struct SeqGameState {
     u8 pad_0[0xD];
@@ -507,8 +495,6 @@ extern char lbl_8035CC14[];
 extern char lbl_8035B5B4[];
 
 SeqChara *fn_800A4E30(s32 index);
-SeqModel *fn_800341DC(u32 *handle);
-s32 fn_8003421C(u32 *handle, const char *name);
 void fn_80019DAC(Vec *dst, const Vec *src);
 void fn_801734E4(Mtx dst, Mtx src);
 void fn_80173760(Mtx a, Mtx b);
@@ -560,25 +546,25 @@ SeqWordBuf *fn_80153BDC(s32 count) {
 
 #pragma opt_common_subs on
 SeqChara *fn_80148F6C(Vec *out, s32 index, const char *node) {
-    u32 h;
-    u32 h2;
-    SeqModel *mdl;
+    s32 h;
+    s32 h2;
+    GlibModelBody *mdl;
     s32 n;
     SeqChara *chara;
 
     chara = fn_800A4E30(index < 0 ? lbl_803A1D58.curChara : index);
     if (chara != NULL) {
-        h = chara->owner->handle;
+        h = chara->owner->scnMdl;
         n = fn_8003421C(&h, node);
     } else {
         n = 0xFFFF;
     }
-    h2 = chara->owner->handle;
+    h2 = chara->owner->scnMdl;
     mdl = fn_800341DC(&h2);
     if (n != 0xFFFF) {
-        out->x = mdl->nodes[n].world[0][3];
-        out->y = mdl->nodes[n].world[1][3];
-        out->z = mdl->nodes[n].world[2][3];
+        out->x = mdl->nodes[n].worldMtx[0][3];
+        out->y = mdl->nodes[n].worldMtx[1][3];
+        out->z = mdl->nodes[n].worldMtx[2][3];
     } else {
         fn_80019DAC(out, &chara->pos);
     }
@@ -588,22 +574,22 @@ SeqChara *fn_80148F6C(Vec *out, s32 index, const char *node) {
 
 SeqChara *fn_80148E68(Mtx m, s32 index, const char *node, s32 rotate) {
     SeqChara *chara;
-    SeqModel *mdl;
-    u32 h;
-    u32 h2;
+    GlibModelBody *mdl;
+    s32 h;
+    s32 h2;
     s32 n;
 
     chara = fn_800A4E30(index < 0 ? lbl_803A1D58.curChara : index);
-    h = chara->owner->handle;
+    h = chara->owner->scnMdl;
     mdl = fn_800341DC(&h);
     if (chara != NULL) {
-        h2 = chara->owner->handle;
+        h2 = chara->owner->scnMdl;
         n = fn_8003421C(&h2, node);
     } else {
         n = 0xFFFF;
     }
     if (n != 0xFFFF) {
-        fn_801734E4(m, mdl->nodes[n].world);
+        fn_801734E4(m, mdl->nodes[n].worldMtx);
         if (rotate != 0) {
             fn_80173760(m, m);
         }

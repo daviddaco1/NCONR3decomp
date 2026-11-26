@@ -3,6 +3,7 @@
 #include "m2c_macros.h"
 #include "system_work.h"
 #include "rvl_mtx.h"
+#include "model.h"
 
 extern "C" {
 
@@ -85,15 +86,10 @@ extern u8 lbl_803AA740[];
 // Manejadores de comandos de efecto: devuelven el puntero a los datos del comando siguiente
 typedef s8 *(*EftCmdFunc)(s32 arg0, s8 *obj, u32 id, s8 *data);
 
-struct EftOwner {
-    u32 flags;          // 0x000
-    u8 pad_4[0x110];
-    u32 handle;         // 0x114
-};
 struct EftUnit {
     u32 unk_0;
-    EftOwner *owner;    // 0x04
-    EftOwner *base;     // 0x08
+    ModelObject *owner; // 0x04
+    ModelObject *base;  // 0x08
     u8 pad_C[0x18];
     s32 timer;          // 0x24 cuadros hasta liberar
 };
@@ -110,8 +106,7 @@ struct EftGroup {
     EftLink entries;    // 0x68
 };
 void fn_80033E58(u32 *handle);
-void fn_80113608(EftUnit *unit, EftOwner *owner);
-EftOwner * fn_800341DC(u32 *handle);
+void fn_80113608(EftUnit *unit, ModelObject *owner);
 void fn_80033F08(u32 *handle);
 void fn_8011371C(EftUnit *unit);
 void fn_8017776C(EftGroup *group);
@@ -400,7 +395,6 @@ s32 fn_80112938(s8 *arg0, s32 arg1);
 void fn_80170E84(s32 arg0, s8 *arg1);
 void fn_8017743C(s32 arg0, s32 arg1);
 void fn_80177654(s32 arg0, s32 arg1, s32 arg2);
-s32 fn_80181568(s8 *arg0, s32 arg1);
 s8 * fn_80186808(s8 *arg0);
 void fn_80187C48(void);
 void fn_80189024(s32 arg0, s32 arg1, s32 arg2);
@@ -1134,7 +1128,7 @@ s8 * fn_80110934(S_fn_80110934_arg0 *arg0, u32 arg1, S_fn_80110934_arg2 *arg2, S
         if ((s32) (arg2->f_0 & 0x200000) != 0) {
             obj->handle = fn_80019E18(arg0->f_3780, (s32) arg1, arg3->f_0);
         } else {
-            obj->handle = fn_80181568((s8 *) arg1, arg3->f_0);
+            obj->handle = (s32) fn_80181568((ModelObject *) arg1, arg3->f_0);
         }
         obj->unk_2C[0] = lbl_804A0858[2] * (f32) (f64) arg3->f_4;
         obj->unk_2C[1] = lbl_804A0858[2] * (f32) (f64) arg3->f_8;
@@ -1550,7 +1544,7 @@ void fn_801125FC(EftGroup *self) {
             unit->timer--;
             if (unit->timer == 0) {
                 if (!(self->flags & 0x8)) {
-                    handle = unit->owner->handle;
+                    handle = unit->owner->scnMdl;
                     fn_80033E58(&handle);
                 }
                 if (!(self->flags & 0x4)) {
@@ -1568,21 +1562,21 @@ void fn_801125FC(EftGroup *self) {
 #pragma dont_inline on
 #pragma opt_common_subs on
 void fn_801126B4(EftGroup *self) {
-    u32 spC;
+    s32 spC;
     u32 sp8;
     s32 i;
-    EftOwner *owner;
+    ModelObject *owner;
     EftUnit *unit;
-    EftOwner *base;
+    GlibModelBody *body;
 
     for (i = 0; i < self->unitCount; i++) {
         if ((unit = self->units[i]) != NULL && (owner = unit->owner) != unit->base) {
-            spC = owner->handle;
-            base = fn_800341DC(&spC);
+            spC = owner->scnMdl;
+            body = fn_800341DC(&spC);
             self->units[i]->owner->flags &= ~0x20000;
             self->units[i]->owner->flags |= 0x1;
-            base->flags &= ~0x1;
-            sp8 = self->units[i]->owner->handle;
+            body->attr &= ~0x1;
+            sp8 = self->units[i]->owner->scnMdl;
             fn_80033F08(&sp8);
             fn_8011371C(self->units[i]);
         }

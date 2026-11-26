@@ -2,6 +2,7 @@
 #include "tcg_cell.h"
 #include "tcg_cell_types.h"
 #include "m2c_macros.h"
+#include "model.h"
 #include "system_work.h"
 
 
@@ -59,7 +60,6 @@ f32 * fn_80031AF4(f32 *arg0, f32 *arg1);
 s32 fn_80033E58(s32 *arg0);
 s32 fn_80033F08(s32 *arg0);
 void fn_800340D8(s32 *arg0, s32 arg1);
-s32 fn_800341DC(s32 *arg0);
 void fn_8003C244(s8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 fn_8003CF70(s32 arg0, s32 arg1, s32 arg2);
 void fn_80122330(s8 *arg0, s8 *arg1);

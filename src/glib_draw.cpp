@@ -1,5 +1,6 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "model.h"
 #include "rvl_gxfifo.h"
 
 extern "C" {
@@ -59,7 +60,6 @@ s32 fn_800609D8(s8 *arg0);
 s32 fn_8010E90C(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 fn_8010F0E0(s32 *arg0);
 s32 fn_80177280(s32 arg0, s32 *arg1, s32 **arg2);
-s32 fn_80181568(s8 *arg0, s32 arg1);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_80018DAC(s8 *arg0) {
@@ -170,11 +170,11 @@ void fn_80019E04(f32 farg0, f32 farg1, s32 arg2, s32 arg3) {
 }
 
 s32 fn_80019E14(s32 arg0, s32 arg1) {
-    return (s32) (fn_80181568((s8 *) ((s8 *) arg0), (s32) (arg1)));
+    return (s32) (fn_80181568((ModelObject *) arg0, arg1));
 }
 
 s32 fn_80019E18(s32 arg0, s32 arg1, s32 arg2) {
-    return (s32) (fn_80181568((s8 *) ((s8 *) arg1), (s32) (fn_8010F0E0((s32 *) ((s32 *) arg0)))));
+    return (s32) (fn_80181568((ModelObject *) arg1, (s32) (fn_8010F0E0((s32 *) ((s32 *) arg0)))));
 }
 
 #pragma dont_inline on

@@ -8165,3 +8165,52 @@ problemas y 0 pérdidas por dirección. C real sin cambios: **50,63%**
 (1.670.376 B; 9.161 funciones).
 Siguiente: unificar `ModelObject` en una cabecera compartida (lo usa también
 `system_sub.cpp`) y continuar con `system_task.cpp` y `homebutton.cpp`.
+
+## Refactor de Etapa 2 — Modelos del juego compartidos (2026-11-26)
+
+- `include/glib_model.h`: `GlibModelNode` (0x280), `GlibModelBody` (nodos en 0xD0) y
+  `GlibUserParam`, movidos desde `glib_model.cpp`; prototipos únicos de `fn_800341DC`
+  (cuerpo del modelo por handle) y `fn_8003421C` (índice de nodo por nombre).
+- `include/model.h`: `ModelObject` (0x128), `ModelResource` y `ModelLink`, movidos desde
+  `homebutton_types.h`, con los prototipos del API de modelo definido en `homebutton.cpp`
+  (`fn_80181108`–`fn_8018280C`, `fn_80182220`). `fn_80181504` devuelve `GlibModelNode *`.
+- `Chara::model` (0x377C) pasa a `ModelObject *`. Se eliminan los tipos duplicados del
+  mismo objeto: `CamModel`, `ActModel`, `SeqNodeMtx`, `SeqModel`, `SeqMdlOwner`, `EftOwner`
+  y `S_fn_80181504_e`.
+- Las TUs que usan el modelo (`homebutton`, `system_task`, `system_render`, `system_exec`,
+  `g_camnw`, `g_cam_act`, `seq_cmdeft`, `eft_main`, `glib_model_access`) dejan de declarar
+  ese API por su cuenta: el compilador comprueba ahora la coherencia de las firmas.
+- `fn_80182518`: el temporal de pila es un `Vec` seguido de relleno, sin reinterpretar un
+  arreglo de `f32`.
+- Trinquetes: `M2C_MAX` 6.016 → 5.909 y `CAST_MAX` 1.718 → 1.703.
+
+Verificación: objetos de las TUs tocadas iguales a la base (`tu_check`), build completo,
+enlace forzado y SHA-1 correcto, auditoría global con 0 destinos incorrectos, workspace
+con 0 problemas y 0 cambios por dirección. C real sin cambios: **50,63%**.
+Siguiente: el resto de usuarios del modelo (`*_eye.cpp`, `gl_model.c`, `gl_effect.cpp`,
+`c_eye_ctrl.cpp`) con `model.h`.
+
+## Refactor de Etapa 2 — Firmas coherentes y usuarios del modelo (2026-11-26)
+
+- `tools/check_workspace.py`: trinquete `PROTO_MAX` (`--protos` lista los casos). Cuenta
+  funciones declaradas con firmas distintas entre las fuentes activas de `src/` y las
+  cabeceras de `include/`; compara tipos sin nombres de parámetro y omite macros y
+  declaraciones `f()` sin parámetros. Valor inicial 534.
+- `include/model.h`: `ModelNodeXform` (transformación local del nodo devuelta por
+  `fn_8018149C`: flags, traslación, cuaternión y matrices en 0x50 y 0xE0) y `ModelQuat`;
+  sustituyen a las copias `HntEyeNode`, `KgrEyeNode`, `KrsEyeNode`, `NejEyeNode`,
+  `OroEyeNode`, `SaiEyeNode` y `ZkoEyeNode` con sus tipos de giro. `ModelObject::eyeCtrl`
+  (0x104) es el controlador de ojos de `c_eye`. Se añaden `fn_80182868` y `fn_80182FE0`.
+- Otras copias del mismo modelo retiradas: `GlModel`/`ModelSkeleton` (`gl_model.c`),
+  `CharaModel` (`system_sub.cpp`) y `EffHandle`/`EffHandleHolder` (`gl_effect.cpp`).
+- 40 TUs (ojos de personajes, `c_eye*`, `ank_face`, `gl_model`, `gl_effect`, `glib_draw`,
+  `system_ctrl`, `system_event`, `system_sub`, `tcg_cell`) usan `model.h`: los parámetros
+  que reciben el modelo pasan a `ModelObject *` y los campos que guardan un nodo de
+  `fn_80181504` a `GlibModelNode *`, con `worldMtx` en lugar de `+ 0x224`.
+- Trinquetes: `M2C_MAX` 5.909 → 5.878, `CAST_MAX` 1.703 → 1.643, `PROTO_MAX` 534 → 527.
+
+Verificación: las 40 TUs compilan igual que la base (`tu_check`), build completo, enlace
+forzado y SHA-1 correcto, auditoría global con 0 destinos incorrectos, workspace con 0
+problemas y 0 cambios por dirección. C real sin cambios: **50,63%**.
+Siguiente: estructuras de trabajo de los ojos (accesos `M2C_FIELD` sobre el bloque
+reservado en cada `fn_*` de inicio) y `fn_800F5B78` (lista del controlador de ojos).

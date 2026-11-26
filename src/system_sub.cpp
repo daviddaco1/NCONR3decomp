@@ -1,5 +1,6 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "model.h"
 #include "system_work.h"
 #include "rvl_mtx.h"
 
@@ -30,10 +31,6 @@ struct S_fn_8005FB40_arg0 { s32 f_0; u8 pad_4[0x1638]; s32 f_163C; };
 struct Chara;
 struct CharaTeam;
 struct CharaLink;
-struct CharaModel {
-    u8 pad_0[0x114];
-    u32 unk_114;
-};
 struct GameState {
     u8 pad_0[0x74];
     s32 phase;
@@ -109,7 +106,7 @@ struct Chara {
     u8 pad_1648[0x4];
     s32 moveIndex;
     u8 pad_1650[0x212C];
-    CharaModel *model;
+    ModelObject *model;
     u8 pad_3780[0x4];
     f32 rangeMin;
     f32 rangeMax;
@@ -175,8 +172,6 @@ s32 fn_8005E8BC(s32 arg0, s32 arg1);
 s32 fn_8005EAA8(s32 arg0);
 s32 fn_8005EAF4(void);
 s32 fn_800609D8(Chara *chara);
-u32 *fn_800341DC(u32 *handle);
-void fn_8018280C(CharaModel *model);
 GameState *fn_8017ADBC(s32 arg0);
 void fn_8017C4E4(s32 arg0, s32 phase);
 void fn_80073974(Chara *chara, Chara *other);
@@ -207,7 +202,6 @@ void fn_80071FD0(Chara *chara, s32 arg1);
 void fn_80072AC0(Chara *chara, s32 arg1);
 void fn_800674E4(Chara *chara);
 void fn_80075E7C(Chara *chara);
-void fn_80182868(CharaModel *model, s32 arg1);
 s32 fn_8005C88C(GameConfig *config);
 void fn_8005C808(GameConfig *config, s32 arg1);
 void fn_8006137C(s8 *arg0);
@@ -909,26 +903,26 @@ Chara *fn_8005E808(Chara *self, s32 second) {
 void fn_8005F2D8(Chara *chara) {
     s32 on;
     s32 visible;
-    u32 handle;
-    u32 *flags;
+    s32 handle;
+    GlibModelBody *body;
 
     visible = 1;
     on = fn_800609D8(chara) != 0;
     if ((chara->unk_6C & 0x4000) != 0) {
         visible = 0;
     }
-    handle = chara->model->unk_114;
-    flags = fn_800341DC(&handle);
-    if (flags != NULL) {
+    handle = chara->model->scnMdl;
+    body = fn_800341DC(&handle);
+    if (body != NULL) {
         if (on) {
-            *flags |= 1;
+            body->attr |= 1;
         } else {
-            *flags &= ~1;
+            body->attr &= ~1;
         }
         if (visible) {
-            *flags |= 8;
+            body->attr |= 8;
         } else {
-            *flags &= ~8;
+            body->attr &= ~8;
         }
     }
     fn_8018280C(chara->model);

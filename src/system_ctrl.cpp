@@ -1,5 +1,6 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "model.h"
 #include "rvl_mtx.h"
 
 extern "C" {
@@ -94,8 +95,6 @@ s32 fn_8007DB88(u32 arg0);
 f32 fn_80172A18(f32 farg0, f32 farg1, f32 farg2);
 s32 fn_80173580(s32 arg0_pad, s32 arg1_pad, s32 arg2_pad);
 s32 fn_8017D14C(s8 *arg0, s8 *arg1, s8 *arg2);
-s32 fn_80181568(s8 *arg0, s32 arg1);
-void fn_80182518(s8 *arg0, s8 *arg1);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_8006F410(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -110,7 +109,7 @@ s32 fn_8006F410(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void fn_8006F980(s8 *arg0) {
     M2C_FIELD(arg0, s32 *, 0x54) = (s32) ((M2C_FIELD(arg0, s32 *, 0x54) | 0x800000));
-    fn_80182518((s8 *) (M2C_FIELD(arg0, s8 **, 0x377C)), (s8 *) (arg0 + 0x84));
+    fn_80182518(M2C_FIELD(arg0, ModelObject **, 0x377C), (Vec *) (arg0 + 0x84));
     M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0) | 0x04000000));
 }
 
@@ -486,7 +485,7 @@ s32 fn_80070C84(s32 *arg0, s32 arg1, s32 *arg2, f32 *arg3) {
             max = p->e[i].f_14;
         }
     }
-    fn_80173580((s32) (&sp8), (s32) (3), (s32) (fn_80181568((s8 *) (M2C_FIELD(arg0, s8 **, 0x377C)), (s32) (3))));
+    fn_80173580((s32) (&sp8), (s32) (3), (s32) (fn_80181568(M2C_FIELD(arg0, ModelObject **, 0x377C), (s32) (3))));
     r = (s32) (((s32 (*)(void *, void *, void *, void *, f32, s32))fn_80070DA0)(arg0, arg2, arg3, &sp8, max, 0));
     max = lbl_8049F058[3];
     for (i = 0; i < 16; i++) {
@@ -535,7 +534,7 @@ s32 fn_8006F440(S_fn_8006F440_arg0 *arg0) {
 struct SK_37C_E { s32 f0; u8 pad[0x14]; };
 struct SK_37C_B {
     u8 pad0[4];
-    s8 *f4;
+    ModelObject *model;
     u8 pad8[8];
     SK_37C_E e[16];
     SK_37C_E e2[16];
@@ -551,19 +550,19 @@ s32 fn_8017CF8C(s32 *arg0, s32 arg1, f32 *arg2, f32 farg0);
 #pragma dont_inline on
 s32 fn_8007037C(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     SK_37C_B *temp_r30;
-    s8 *var_r29;
+    ModelObject *var_r29;
     s32 *temp_r28;
     s32 var_r27;
 
     temp_r30 = &((SK_37C_A *) arg0)->b[arg1];
-    var_r29 = temp_r30->f4;
+    var_r29 = temp_r30->model;
     for (var_r27 = 0; var_r27 < 0x10; var_r27++) {
         temp_r28 = &temp_r30->e[var_r27].f0;
         if (fn_800707D8(temp_r28) == 0) {
             if ((var_r29 == NULL) && (arg1 >= 1)) {
-                var_r29 = M2C_FIELD(arg0, s8 **, 0x1658);
+                var_r29 = M2C_FIELD(arg0, ModelObject **, 0x1658);
             }
-            fn_8017CF8C(temp_r28, fn_80181568(var_r29, arg2), (f32 *) arg3, farg0);
+            fn_8017CF8C(temp_r28, (s32) fn_80181568(var_r29, arg2), (f32 *) arg3, farg0);
             *temp_r28 |= 0x10;
             return 1;
         }
@@ -573,19 +572,19 @@ s32 fn_8007037C(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
 
 s32 fn_8007054C(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, s32 arg4) {
     SK_37C_B *temp_r29;
-    s8 *var_r28;
+    ModelObject *var_r28;
     s32 *temp_r27;
     s32 var_r26;
 
     temp_r29 = &((SK_37C_A *) arg0)->b[arg1];
-    var_r28 = temp_r29->f4;
+    var_r28 = temp_r29->model;
     for (var_r26 = 0; var_r26 < 0x10; var_r26++) {
         temp_r27 = &temp_r29->e2[var_r26].f0;
         if (fn_800707D8(temp_r27) == 0) {
             if ((var_r28 == NULL) && (arg1 >= 1)) {
-                var_r28 = M2C_FIELD(arg0, s8 **, 0x1658);
+                var_r28 = M2C_FIELD(arg0, ModelObject **, 0x1658);
             }
-            fn_8017CF8C(temp_r27, fn_80181568(var_r28, arg2), (f32 *) arg3, farg0);
+            fn_8017CF8C(temp_r27, (s32) fn_80181568(var_r28, arg2), (f32 *) arg3, farg0);
             *temp_r27 |= arg4 | 0x20;
             if (*temp_r27 & 0x1000) {
                 M2C_FIELD(arg0, s32 **, 0x948) = temp_r27;

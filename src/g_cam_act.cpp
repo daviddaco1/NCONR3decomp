@@ -1,6 +1,7 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "rvl_mtx.h"
+#include "model.h"
 
 extern "C" {
 
@@ -82,7 +83,6 @@ struct ActPlayer { u8 pad_0[0x4C]; s32 unk_4C; u8 pad_50[0x3CC - 0x50]; };
 struct ActObj { u8 pad_0[0x314]; Vec pos; };
 /* Lista terminada en obj == 1 */
 struct ActNode { ActObj *obj; s32 unk_4; ActNode *next; };
-struct ActModel { u8 pad_0[0x224]; Mtx mtx; };
 /* Luchador controlado (opp = rival) */
 struct ActOwner {
     s32 flags;
@@ -126,7 +126,7 @@ struct ActOwner {
     u8 pad_B98[0x3774 - 0xB98];
     ActWork *act;
     s32 unk_3778;
-    s32 unk_377C;
+    ModelObject *model; // 0x377C
     u8 pad_3780[0x37C4 - 0x3780];
     ActNode *nodes;
     u8 pad_37C8[0x3854 - 0x37C8];
@@ -278,7 +278,6 @@ void fn_80099C8C(void);
 void fn_80099CF8(s32 arg0);
 struct ActProc *fn_801648C4(s32 arg0, s32 arg1, s32 arg2);
 void fn_80173580(Vec *out, s32 axis, Mtx m);
-ActModel *fn_80181504(s32 arg0, s32 arg1);
 s32 fn_801728DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_8018D408(void);
 void fn_8018D6C4(s32 arg0);
@@ -1440,7 +1439,7 @@ f32 fn_80099AEC(ActOwner *o) {
     if (o == 0) return lbl_8049F510[12];
     opp = o->opp;
     if (opp == 0) return lbl_8049F510[12];
-    mtx = fn_80181504(o->unk_377C, 3)->mtx;
+    mtx = fn_80181504(o->model, 3)->worldMtx;
     min = lbl_8049F510[13];
     d = lbl_8049F510[0];
     for (n = opp->nodes; (obj = n->obj) != (ActObj *) 1; n = n->next) {

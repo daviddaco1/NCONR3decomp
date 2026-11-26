@@ -2,6 +2,7 @@
 #define DEI_EYE_TYPES_H
 
 #include "types.h"
+#include "model.h"
 
 struct DeiEyeRotation {
     f32 x, y, z, w;
@@ -18,9 +19,9 @@ struct DeiEyeNode {
 /* Raiz y cuatro nodos con matrices actuales y del cuadro anterior. */
 struct DeiEyeChain {
     DeiEyeNode* root;
-    s32 rootData;
+    GlibModelNode *rootData;
     DeiEyeNode* nodes[4];
-    s32 nodeData[4];
+    GlibModelNode *nodeData[4];
     f32 current[4][3][4];
     f32 previous[4][3][4];
 };

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "model.h"
 #include "rvl_mtx.h"
 
 extern "C" {
@@ -105,7 +106,6 @@ s32 fn_8008D030(s32 arg0);
 void fn_80094AB4(s32 *arg0, s32 *arg1, s32 arg2);
 f32 fn_80172688(f32 farg0);
 s32 fn_80173580(s32 arg0, s32 arg1, s32 arg2);
-s32 fn_80181568(s8 *arg0, s32 arg1);
 
 s32 fn_80063980(s32 *arg0) {
     M2C_FIELD(arg0, s32 *, 0x54) = (s32) ((M2C_FIELD(arg0, s32 *, 0x54) | 0x10000000));
@@ -661,8 +661,8 @@ void fn_8006760C(s8 *arg0) {
     fn_80061FA0((s32 *) (arg0 + 0xC4));
     M2C_FIELD(arg0, s32 *, 0x114) = (s32) (0);
     if (var_r31 != NULL) {
-        fn_80173580((s32) (&sp14), (s32) (3), (s32) (fn_80181568((s8 *) (M2C_FIELD(var_r31, s8 **, 0x377C)), (s32) (6))));
-        fn_80173580((s32) (&sp8), (s32) (3), (s32) (fn_80181568((s8 *) (M2C_FIELD(var_r31, s8 **, 0x377C)), (s32) (3))));
+        fn_80173580((s32) (&sp14), (s32) (3), (s32) (fn_80181568(M2C_FIELD(var_r31, ModelObject **, 0x377C), (s32) (6))));
+        fn_80173580((s32) (&sp8), (s32) (3), (s32) (fn_80181568(M2C_FIELD(var_r31, ModelObject **, 0x377C), (s32) (3))));
         fn_8001D9D0((s32) (&sp2C), (s32) (&sp14), (s32) (&sp8), M2C_FIELD(&lbl_8049EE48, f32 *, 0xC));
         fn_80019DAC((s8 *) (&sp20), (f32 *) ((f32 *) ((s8 *)var_r31 + 0x84)));
     } else {
@@ -670,8 +670,8 @@ void fn_8006760C(s8 *arg0) {
         fn_80019DAC((s8 *) (&sp2C), (f32 *) (&sp44));
         fn_80019DAC((s8 *) (&sp20), (f32 *) (&sp44));
     }
-    fn_80173580((s32) (&sp14), (s32) (3), (s32) (fn_80181568((s8 *) (M2C_FIELD(arg0, s8 **, 0x377C)), (s32) (6))));
-    fn_80173580((s32) (&sp8), (s32) (3), (s32) (fn_80181568((s8 *) (M2C_FIELD(arg0, s8 **, 0x377C)), (s32) (3))));
+    fn_80173580((s32) (&sp14), (s32) (3), (s32) (fn_80181568(M2C_FIELD(arg0, ModelObject **, 0x377C), (s32) (6))));
+    fn_80173580((s32) (&sp8), (s32) (3), (s32) (fn_80181568(M2C_FIELD(arg0, ModelObject **, 0x377C), (s32) (3))));
     fn_8001D9D0((s32) (&sp38), (s32) (&sp14), (s32) (&sp8), M2C_FIELD(&lbl_8049EE48, f32 *, 0xC));
     fn_8001B8B8((s32) (&sp14), (s32) ((arg0 + 0x84)), (s32) (&sp20));
     M2C_FIELD(arg0, f32 *, 0xB0) = fn_80172688(((f32 (*)(SK_fn_8006760C_14 *)) fn_80068718)(&sp14) - M2C_FIELD(arg0, f32 *, 0xA0));

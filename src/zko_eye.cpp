@@ -1,5 +1,6 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "model.h"
 #include "zko_eye_types.h"
 
 extern "C" {
@@ -41,8 +42,8 @@ s32 fn_80018B0C(Vec *arg0, f32 farg0, f32 farg1, f32 farg2);
 s32 fn_8001B8B0(s32 arg0, s32 arg1);
 void fn_8001B8B8(s32 arg0, s32 arg1, s32 arg2);
 void fn_80020D20(s32 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
-void fn_80050548(s32 arg0, s32 arg1);
-s32 fn_80050550(s8 *arg0, s32 arg1, ZkoEyeWork *arg2);
+void fn_80050548(ModelObject *arg0, s32 arg1);
+s32 fn_80050550(ModelObject *arg0, s32 arg1, ZkoEyeWork *arg2);
 s32 fn_8005082C(s32 arg0, s32 arg1, s32 arg2);
 s32 fn_80050A20(s32 arg0, ZkoEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1);
 s32 fn_80050DA8(s32 arg0, ZkoEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1);
@@ -55,60 +56,58 @@ s32 fn_80170E2C(s32 arg0, s32 arg1, s32 arg2);
 void fn_801734E4(s32 arg0, s32 arg1);
 void fn_80173754(s32 arg0, s32 arg1);
 void fn_8017375C(s32 arg0, s32 arg1, s32 arg2);
-ZkoEyeNode *fn_8018149C(s8 *arg0, s32 arg1);
-s32 fn_80181504(s8 *arg0, s32 arg1);
 void fn_80201A04(void);
 void fn_80201AEC(void);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_80050548(s32 arg0, s32 arg1) {
-    fn_80050550((s8 *) (arg0), (s32) (arg1), NULL);
+void fn_80050548(ModelObject *arg0, s32 arg1) {
+    fn_80050550(arg0, (s32) (arg1), NULL);
 }
 
-s32 fn_80050550(s8 *arg0, s32 arg1, ZkoEyeWork *arg2) {
+s32 fn_80050550(ModelObject *arg0, s32 arg1, ZkoEyeWork *arg2) {
     s8 *temp_r3;
     ZkoEyeWork *work;
 
     work = arg2;
     temp_r3 = (s8 *) (fn_800F5B78((s8 *) (arg0), (s32) (0x5A), (s32) (0)));
     if (temp_r3 == NULL) {
-        work = work ? work : (ZkoEyeWork *) fn_80170E2C((s32) (M2C_FIELD(arg0, s32 *, 0x110)), (s32) (0x1B0), (s32) (0));
+        work = work ? work : (ZkoEyeWork *) fn_80170E2C((s32) (arg0->heap), (s32) (0x1B0), (s32) (0));
         memset((s32) (work), (s32) (0), (s32) (0x1B0));
-        work->primary.parent = fn_8018149C((s8 *) (arg0), (s32) (3));
-        work->primary.parentData = fn_80181504((s8 *) (arg0), (s32) (3));
-        work->primary.node = fn_8018149C((s8 *) (arg0), (s32) (0xA0));
-        work->primary.nodeData = fn_80181504((s8 *) (arg0), (s32) (0xA0));
-        fn_8017375C((s32) (work->primary.current), work->primary.parentData + 0x224, (s32) (work->primary.node->transform));
+        work->primary.parent = fn_8018149C(arg0, (s32) (3));
+        work->primary.parentData = fn_80181504(arg0, (s32) (3));
+        work->primary.node = fn_8018149C(arg0, (s32) (0xA0));
+        work->primary.nodeData = fn_80181504(arg0, (s32) (0xA0));
+        fn_8017375C((s32) (work->primary.current), (s32) work->primary.parentData->worldMtx, (s32) (work->primary.node->transform));
         fn_801734E4((s32) (work->primary.previous), (s32) (work->primary.current));
-        work->tracks[0].joint.parent = fn_8018149C((s8 *) (arg0), (s32) (9));
-        work->tracks[0].joint.parentData = fn_80181504((s8 *) (arg0), (s32) (9));
-        work->tracks[0].joint.node = fn_8018149C((s8 *) (arg0), (s32) (0xA1));
-        work->tracks[0].joint.nodeData = fn_80181504((s8 *) (arg0), (s32) (0xA1));
-        fn_8017375C((s32) (work->tracks[0].joint.current), work->tracks[0].joint.parentData + 0x224, (s32) (work->tracks[0].joint.node->transform));
+        work->tracks[0].joint.parent = fn_8018149C(arg0, (s32) (9));
+        work->tracks[0].joint.parentData = fn_80181504(arg0, (s32) (9));
+        work->tracks[0].joint.node = fn_8018149C(arg0, (s32) (0xA1));
+        work->tracks[0].joint.nodeData = fn_80181504(arg0, (s32) (0xA1));
+        fn_8017375C((s32) (work->tracks[0].joint.current), (s32) work->tracks[0].joint.parentData->worldMtx, (s32) (work->tracks[0].joint.node->transform));
         fn_801734E4((s32) (work->tracks[0].joint.previous), (s32) (work->tracks[0].joint.current));
-        work->tracks[1].joint.parent = fn_8018149C((s8 *) (arg0), (s32) (0xD));
-        work->tracks[1].joint.parentData = fn_80181504((s8 *) (arg0), (s32) (0xD));
-        work->tracks[1].joint.node = fn_8018149C((s8 *) (arg0), (s32) (0xA9));
-        work->tracks[1].joint.nodeData = fn_80181504((s8 *) (arg0), (s32) (0xA9));
+        work->tracks[1].joint.parent = fn_8018149C(arg0, (s32) (0xD));
+        work->tracks[1].joint.parentData = fn_80181504(arg0, (s32) (0xD));
+        work->tracks[1].joint.node = fn_8018149C(arg0, (s32) (0xA9));
+        work->tracks[1].joint.nodeData = fn_80181504(arg0, (s32) (0xA9));
         work->tracks[1].offset = lbl_8049EBF8;
-        fn_8017375C((s32) (work->tracks[1].joint.current), work->tracks[1].joint.parentData + 0x224, (s32) (work->tracks[1].joint.node->transform));
+        fn_8017375C((s32) (work->tracks[1].joint.current), (s32) work->tracks[1].joint.parentData->worldMtx, (s32) (work->tracks[1].joint.node->transform));
         fn_801734E4((s32) (work->tracks[1].joint.previous), (s32) (work->tracks[1].joint.current));
-        work->chains[0].root = fn_8018149C((s8 *) (arg0), (s32) (5));
-        work->chains[0].rootData = fn_80181504((s8 *) (arg0), (s32) (5));
-        work->chains[0].nodes[0] = fn_8018149C((s8 *) (arg0), (s32) (0xC));
-        work->chains[0].nodes[1] = fn_8018149C((s8 *) (arg0), (s32) (0xD));
-        work->chains[0].nodes[2] = fn_8018149C((s8 *) (arg0), (s32) (0xE));
-        work->chains[0].nodeData[0] = fn_80181504((s8 *) (arg0), (s32) (0xC));
-        work->chains[0].nodeData[1] = fn_80181504((s8 *) (arg0), (s32) (0xD));
-        work->chains[0].nodeData[2] = fn_80181504((s8 *) (arg0), (s32) (0xE));
-        work->chains[1].root = fn_8018149C((s8 *) (arg0), (s32) (5));
-        work->chains[1].rootData = fn_80181504((s8 *) (arg0), (s32) (5));
-        work->chains[1].nodes[0] = fn_8018149C((s8 *) (arg0), (s32) (8));
-        work->chains[1].nodes[1] = fn_8018149C((s8 *) (arg0), (s32) (9));
-        work->chains[1].nodes[2] = fn_8018149C((s8 *) (arg0), (s32) (0xA));
-        work->chains[1].nodeData[0] = fn_80181504((s8 *) (arg0), (s32) (8));
-        work->chains[1].nodeData[1] = fn_80181504((s8 *) (arg0), (s32) (9));
-        work->chains[1].nodeData[2] = fn_80181504((s8 *) (arg0), (s32) (0xA));
+        work->chains[0].root = fn_8018149C(arg0, (s32) (5));
+        work->chains[0].rootData = fn_80181504(arg0, (s32) (5));
+        work->chains[0].nodes[0] = fn_8018149C(arg0, (s32) (0xC));
+        work->chains[0].nodes[1] = fn_8018149C(arg0, (s32) (0xD));
+        work->chains[0].nodes[2] = fn_8018149C(arg0, (s32) (0xE));
+        work->chains[0].nodeData[0] = fn_80181504(arg0, (s32) (0xC));
+        work->chains[0].nodeData[1] = fn_80181504(arg0, (s32) (0xD));
+        work->chains[0].nodeData[2] = fn_80181504(arg0, (s32) (0xE));
+        work->chains[1].root = fn_8018149C(arg0, (s32) (5));
+        work->chains[1].rootData = fn_80181504(arg0, (s32) (5));
+        work->chains[1].nodes[0] = fn_8018149C(arg0, (s32) (8));
+        work->chains[1].nodes[1] = fn_8018149C(arg0, (s32) (9));
+        work->chains[1].nodes[2] = fn_8018149C(arg0, (s32) (0xA));
+        work->chains[1].nodeData[0] = fn_80181504(arg0, (s32) (8));
+        work->chains[1].nodeData[1] = fn_80181504(arg0, (s32) (9));
+        work->chains[1].nodeData[2] = fn_80181504(arg0, (s32) (0xA));
         fn_800F5B14((s8 *) (arg0), (s8 *) (work), (s32) (0x5A), (s32) (0));
         return (s32) (0);
     }
@@ -143,7 +142,7 @@ s32 fn_80050A20(s32 arg0, ZkoEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     fn_80020D20((s32 *) (&sp20), lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
     fn_80020D20((s32 *) (&sp10), lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
     fn_801734E4((s32) (arg1->primary.previous), (s32) (arg1->primary.current));
-    fn_8017375C((s32) (&sp70), arg1->primary.parentData + 0x224, (s32) (arg1->primary.node->transform));
+    fn_8017375C((s32) (&sp70), (s32) arg1->primary.parentData->worldMtx, (s32) (arg1->primary.node->transform));
     fn_801734E4((s32) (arg1->primary.current), (s32) (&sp70));
     fn_80018AF8((s32) (&sp60), (s32) (arg1->primary.current), (s32) (arg4));
     fn_80018AF8((s32) (&sp50), (s32) (arg1->primary.previous), (s32) (arg4));
@@ -223,9 +222,9 @@ s32 fn_80050DA8(s32 arg0, ZkoEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     fn_80020D20((s32 *) (&sp30), lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
     fn_80020D20((s32 *) (&sp20), lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
     fn_80020D20((s32 *) (&sp10), lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
-    fn_80018B0C(&arg1->tracks[0].joint.node->unk_10, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
+    fn_80018B0C(&arg1->tracks[0].joint.node->translation, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
     fn_801734E4((s32) (arg1->tracks[0].joint.previous), (s32) (arg1->tracks[0].joint.current));
-    fn_8017375C((s32) (&sp70), arg1->tracks[0].joint.parentData + 0x224, (s32) (arg1->tracks[0].joint.node->transform));
+    fn_8017375C((s32) (&sp70), (s32) arg1->tracks[0].joint.parentData->worldMtx, (s32) (arg1->tracks[0].joint.node->transform));
     fn_801734E4((s32) (arg1->tracks[0].joint.current), (s32) (&sp70));
     fn_80018AF8((s32) (&sp60), (s32) (arg1->tracks[0].joint.current), (s32) (arg4));
     fn_80018AF8((s32) (&sp50), (s32) (arg1->tracks[0].joint.previous), (s32) (arg4));
@@ -267,7 +266,7 @@ s32 fn_80050DA8(s32 arg0, ZkoEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
         if (arg1->chains[1].nodes[2]->rotation.z >= M2C_FIELD(&lbl_8049EBF8, f32 *, 0x3C)) {
             arg1->tracks[0].offset = (f32) (arg1->tracks[0].offset + M2C_FIELD(&lbl_8049EBF8, f32 *, 0x28));
         }
-        arg1->tracks[0].joint.node->unk_10.x = (f32) arg1->tracks[0].offset;
+        arg1->tracks[0].joint.node->translation.x = (f32) arg1->tracks[0].offset;
         sp10.f_0 = M2C_FIELD(&lbl_8049EBF8, f32 *, 0x20);
         if (sp10.f_4 <= M2C_FIELD(&lbl_8049EBF8, f32 *, 0x44)) {
             sp10.f_4 = M2C_FIELD(&lbl_8049EBF8, f32 *, 0x44);
@@ -311,9 +310,9 @@ s32 fn_800511C0(s32 arg0, ZkoEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     fn_80020D20((s32 *) (&sp30), lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
     fn_80020D20((s32 *) (&sp20), lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
     fn_80020D20((s32 *) (&sp10), lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
-    fn_80018B0C(&arg1->tracks[1].joint.node->unk_10, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
+    fn_80018B0C(&arg1->tracks[1].joint.node->translation, lbl_8049EBF8, lbl_8049EBF8, lbl_8049EBF8);
     fn_801734E4((s32) (arg1->tracks[1].joint.previous), (s32) (arg1->tracks[1].joint.current));
-    fn_8017375C((s32) (&sp70), arg1->tracks[1].joint.parentData + 0x224, (s32) (arg1->tracks[1].joint.node->transform));
+    fn_8017375C((s32) (&sp70), (s32) arg1->tracks[1].joint.parentData->worldMtx, (s32) (arg1->tracks[1].joint.node->transform));
     fn_801734E4((s32) (arg1->tracks[1].joint.current), (s32) (&sp70));
     fn_80018AF8((s32) (&sp60), (s32) (arg1->tracks[1].joint.current), (s32) (arg4));
     fn_80018AF8((s32) (&sp50), (s32) (arg1->tracks[1].joint.previous), (s32) (arg4));
@@ -355,7 +354,7 @@ s32 fn_800511C0(s32 arg0, ZkoEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
         if (arg1->chains[0].nodes[2]->rotation.z >= M2C_FIELD(&lbl_8049EBF8, f32 *, 0x3C)) {
             arg1->tracks[1].offset = (f32) (arg1->tracks[1].offset + M2C_FIELD(&lbl_8049EBF8, f32 *, 0x24));
         }
-        arg1->tracks[1].joint.node->unk_10.x = (f32) arg1->tracks[1].offset;
+        arg1->tracks[1].joint.node->translation.x = (f32) arg1->tracks[1].offset;
         sp10.f_0 = M2C_FIELD(&lbl_8049EBF8, f32 *, 0x20);
         if (sp10.f_4 <= M2C_FIELD(&lbl_8049EBF8, f32 *, 0x54)) {
             sp10.f_4 = M2C_FIELD(&lbl_8049EBF8, f32 *, 0x54);

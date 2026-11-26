@@ -2,15 +2,16 @@
 #define ITA_EYE_TYPES_H
 
 #include "types.h"
+#include "model.h"
 
 struct ItaEyeNode;
 
 /* Raiz y cuatro nodos con matrices actuales y del cuadro anterior. */
 struct ItaEyeChain {
     ItaEyeNode* root;
-    s32 rootData;
+    GlibModelNode *rootData;
     ItaEyeNode* nodes[4];
-    s32 nodeData[4];
+    GlibModelNode *nodeData[4];
     f32 current[4][3][4];
     f32 previous[4][3][4];
 };

@@ -138,7 +138,6 @@ void fn_80068524(Chara *chara);
 f32 fn_8001D9AC(Vec *a, Vec *b);
 f32 fn_800674B8(f32 x, f32 z);
 f32 fn_80172688(f32 angle);
-void fn_80182220(s32 model, f32 angle);
 void fn_8006A020(Chara *chara, s32 value);
 void fn_8006EA1C(Chara *chara, s32 arg1, s32 value);
 void fn_80094AB4(Chara *chara, Chara *other, s32 value);
@@ -158,9 +157,6 @@ void fn_8007600C(s8 *arg0);
 s32 * fn_8009A09C(s32 arg0, s32 arg1);
 s32 fn_801728DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 fn_8017CF8C(s8 *arg0, s32 arg1, f32 *arg2, f32 farg0);
-s32 fn_80181568(s8 *arg0, s32 arg1);
-void fn_80182518(s8 *arg0, s8 *arg1);
-void fn_80182744(s32 model, Vec *pos);
 
 void fn_80060918(s32 arg0, s32 arg1) {
     fn_80060848((Chara *) (fn_8005E4D4((s8 *) (arg0), (s32) (arg1))));
@@ -183,7 +179,7 @@ void fn_80060D74(s8 *arg0) {
     chara->unk_70 = (s32) ((chara->unk_70 & 0xFFFFFFDF));
     fn_800674E4((s8 *) (arg0));
     chara->pos.y = (f32) chara->groundY;
-    fn_80182518((s8 *) (chara->model), (s8 *) &chara->pos);
+    fn_80182518(chara->model, &chara->pos);
 }
 
 void fn_80060EDC(s8 *arg0) {
@@ -576,7 +572,7 @@ void fn_80060C24(s8 *arg0, s32 arg1) {
     chara->unk_38C4 = (s32) (0);
     fn_80061FA0((Vec *) (&sp8));
     f32 f = lbl_8049EDA8[2];
-    fn_8017CF8C((s8 *) (arg0 + 0x98C), (s32) (fn_80181568((s8 *) (chara->model), (s32) (3))), (f32 *) ((f32 *) &sp8), f);
+    fn_8017CF8C((s8 *) (arg0 + 0x98C), (s32) (fn_80181568(chara->model, 3)), (f32 *) ((f32 *) &sp8), f);
 }
 #pragma dont_inline reset
 #pragma opt_common_subs reset
@@ -593,8 +589,8 @@ void fn_800619B0(s8 *arg0) {
         temp_r3 = (S_fn_800619B0_temp_r3 *) (fn_8005E4A4((s8 *) (arg0)));
         if (((s32) (temp_r3->f_58 & 1) == 0) && ((s32) (temp_r3->f_68 & 0x800000) == 0)) {
             if ((s32) (((temp_r3->f_50) & 0x8000 & ~0x100000) | ((temp_r3->f_50) & 0x100000)) == 0) {
-                fn_80182744((s32) (chara->model), (Vec *) (&sp20));
-                fn_80182744((s32) (temp_r3->f_377C), &sp14);
+                fn_80182744(chara->model, (Vec *) (&sp20));
+                fn_80182744((ModelObject *) (temp_r3->f_377C), &sp14);
                 f32 y = sp20.f_4;
                 fn_8001B8B8(&sp8, (Vec *) &sp20, &sp14);
                 sp8.y = y;
@@ -605,8 +601,8 @@ void fn_800619B0(s8 *arg0) {
                     sp8.y = y;
                     sp8.z += sp14.z;
                     fn_8001D9D0((Vec *) &sp20, (Vec *) &sp20, &sp8, lbl_8049EDA8[11]);
-                    fn_80182518((s8 *) ((s8 *) chara->model), (s8 *) (&sp20));
-                    fn_80182744((s32) (chara->model), &((Chara *) arg0)->pos);
+                    fn_80182518(chara->model, (Vec *) (&sp20));
+                    fn_80182744(chara->model, &((Chara *) arg0)->pos);
                 }
             }
         }
@@ -807,7 +803,7 @@ s32 fn_80062D40(s8 *arg0) {
         if (var_r3 != 0) {
             fn_8001D9D0(&chara->pos, &chara->pos, &chara->unk_3884, lbl_8049EDE0[2]);
             chara->pos.y = (f32) chara->unk_3880;
-            fn_80182518((s8 *) (chara->model), (s8 *) &chara->pos);
+            fn_80182518(chara->model, &chara->pos);
             chara->grab = NULL;
             lbl_8049D500 = var_r30;
             return (s32) (var_r30);
@@ -972,7 +968,7 @@ void fn_80061B60(Chara *chara) {
 s32 fn_80060B30(Chara *chara, f32 dist) {
     CharaTeamNode *member;
     CharaHitEntry *entry;
-    s32 node = fn_80019E14(chara->model, 0);
+    s32 node = fn_80019E14((s32) chara->model, 0);
     Vec v;
 
     for (s32 i = 0; i < 4; i++) {
@@ -1127,11 +1123,11 @@ s32 fn_80062F34(Chara *chara) {
     }
     if (chara->unk_F4 < lbl_8049EDE0[4] && (chara->state & 0x20000) != 0) {
         if ((u32) (chara->unk_18 - 0x2D) <= 1) {
-            fn_80173580(&a, 3, fn_80181568((s8 *) chara->model, 3));
-            fn_80173580(&b, 3, fn_80181568((s8 *) chara->model, 3));
+            fn_80173580(&a, 3, (s32) fn_80181568(chara->model, 3));
+            fn_80173580(&b, 3, (s32) fn_80181568(chara->model, 3));
         } else {
-            fn_80173580(&a, 3, fn_80181568((s8 *) chara->model, 0x14));
-            fn_80173580(&b, 3, fn_80181568((s8 *) chara->model, 0x14));
+            fn_80173580(&a, 3, (s32) fn_80181568(chara->model, 0x14));
+            fn_80173580(&b, 3, (s32) fn_80181568(chara->model, 0x14));
         }
         y = b.y;
         limit = lbl_8049EDE0[5] + chara->groundY;

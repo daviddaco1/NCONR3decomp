@@ -93,7 +93,6 @@ MtxP fn_80019E18(s32 alternate, s32 model, s32 joint);
 void fn_8001B8B0(Vec *out, const Vec *v);
 void fn_8001B8B8(Vec *out, const Vec *a, const Vec *b);
 f32 fn_8001B8BC(const Vec *v);
-CamModel *fn_80181504(s32 model, s32 arg1);
 void fn_8002211C(void *object);
 s32 fn_80028064(s32 *arg0);
 f32 fn_80041264(s32 arg0, s32 arg1);
@@ -812,7 +811,7 @@ f32 fn_8008A4FC(Chara *target, f32 *dist, f32 *angle) {
     if (fn_800868D0() == 0) {
         return lbl_8049F330[35];
     }
-    jointMtx = fn_80181504(target->model, 0)->mtx;
+    jointMtx = fn_80181504(target->model, 0)->worldMtx;
     best = lbl_8049F330[36];
     d = lbl_8049F330[1];
     *dist = d;

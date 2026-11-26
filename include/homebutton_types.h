@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "rvl_mtx.h"
+#include "model.h"
 
 /* Collision shapes: common header shared by every shape kind. */
 struct CollShape {

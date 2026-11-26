@@ -2,25 +2,14 @@
 #define KGR_EYE_TYPES_H
 
 #include "types.h"
-
-struct KgrEyeRotation {
-    f32 x, y, z, w;
-};
-
-struct KgrEyeNode {
-    u32 flags;
-    u8 unknown_04[0x2C];
-    KgrEyeRotation rotation;
-    u8 unknown_40[0x10];
-    f32 transform[3][4];
-};
+#include "model.h"
 
 /* Par de nodos padre/hijo con la matriz mundial actual y la del cuadro anterior. */
 struct KgrEyeJoint {
-    KgrEyeNode* parent;
-    s32 parentData;
-    KgrEyeNode* node;
-    s32 nodeData;
+    ModelNodeXform* parent;
+    GlibModelNode *parentData;
+    ModelNodeXform* node;
+    GlibModelNode *nodeData;
     f32 current[3][4];
     f32 previous[3][4];
 };

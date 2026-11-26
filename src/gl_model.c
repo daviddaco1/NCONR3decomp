@@ -1,5 +1,6 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "model.h"
 #include "rvl_mtx.h"
 #include "gl_model_types.h"
 
@@ -134,20 +135,7 @@ struct ModelAnim {
     s32 jointCount;
     void **slots;
     s32 slotCount;
-    void *model;
-    s32 heap;
-};
-
-struct ModelSkeleton {
-    s32 jointCount;
-};
-
-/* Modelo: esqueleto, cantidad de nodos y heap propio. */
-struct GlModel {
-    u8 pad_0[0x38];
-    ModelSkeleton *skeleton;
-    s32 nodeCount;
-    u8 pad_40[0xD0];
+    ModelObject *model;
     s32 heap;
 };
 
@@ -174,7 +162,6 @@ void *fn_80019D70(void *pool);
 void fn_8001D9A4(void *obj, void *link, void *list);
 void fn_80185DE4(AnimRes *res, s32 arg1);
 s32 fn_80061FB8(f32 x);
-void *fn_8018149C(void *model, s32 index);
 void *fn_80170E2C(s32 heap, u32 size, s32 align);
 void fn_8018495C(ModelAnim *set, s32 arg1);
 void fn_801839C8(ModelAnim *anim, s32 arg1);
@@ -1104,14 +1091,14 @@ void fn_80185BDC(ModelAnim *anim) {
 
 
 
-ModelAnim *fn_80182FE0(GlModel *model, s32 n, s32 m, s32 arg3, void *mem) {
+ModelAnim *fn_80182FE0(ModelObject *model, s32 n, s32 m, s32 arg3, void *mem) {
     s32 size;
     s32 hdr;
     s32 i;
     ModelAnim *buf;
     s32 jc;
     s32 jsize;
-    jc = model->skeleton->jointCount;
+    jc = model->nodeTable[0];
     buf = (ModelAnim *)mem;
     if (model->nodeCount <= 0) {
         return NULL;

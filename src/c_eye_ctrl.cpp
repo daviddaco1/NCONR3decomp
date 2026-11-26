@@ -18,6 +18,7 @@ struct EyeData {
     s8 count;
 };
 #include "m2c_macros.h"
+#include "model.h"
 #include "system_work.h"
 #include "rvl_mtx.h"
 
@@ -51,7 +52,6 @@ void fn_80018B00(s32 arg0, s32 arg1, s32 arg2);
 s32 fn_80018B0C(s32 *arg0, f32 farg0, f32 farg1, f32 farg2);
 s32 fn_80019DAC(s8 *arg0, f32 *arg1);
 void fn_8001B8B8(s32 arg0, s32 arg1, s32 arg2);
-s32 fn_800341DC(s32 *arg0);
 s32 fn_8003F82C(s32 arg0, s32 arg1, s32 *arg2);
 s32 fn_8003F8A0(s32 arg0, s8 *arg1);
 s32 fn_8003FA5C(s32 arg0, s32 arg1, s32 *arg2);

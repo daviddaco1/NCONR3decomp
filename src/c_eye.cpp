@@ -1,9 +1,9 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "model.h"
 
 extern "C" {
 
-struct S_fn_800F5BE0_arg0 { u8 pad_0[0x104]; s8 * f_104; };
 __declspec(section ".sdata2") extern const f32 lbl_804A0478[];
 
 void fn_800F52BC(s32 arg0, s32 arg1, s8 *arg2);
@@ -12,10 +12,8 @@ void fn_800F55B8(s8 *arg0);
 void fn_800F5B14(s8 *arg0, s8 *arg1, s32 arg2, s32 arg3);
 s8 * fn_800F5B78(s8 *arg0, s32 arg1, s32 arg2);
 void fn_800F5BC8(s8 *arg0);
-void fn_800F5BE0(S_fn_800F5BE0_arg0 *arg0);
+void fn_800F5BE0(ModelObject *arg0);
 void fn_80170E84(s32 arg0, s8 *arg1);
-s32 fn_80181438(s8 *arg0);
-s32 * fn_8018149C(s8 *arg0, s32 arg1);
 
 void fn_800F52B4(s32 arg0, s32 arg1) {
     fn_800F52BC(arg0, arg1, NULL);
@@ -89,17 +87,17 @@ void fn_800F55B8(s8 *arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_800F5BE0(S_fn_800F5BE0_arg0 *arg0) {
+void fn_800F5BE0(ModelObject *arg0) {
     s32 temp_r31;
     s8 *temp_r30;
     s32 var_r29;
     s32 *temp_r3;
 
-    temp_r30 = (s8 *) (arg0->f_104);
+    temp_r30 = arg0->eyeCtrl;
     if (temp_r30 != NULL) {
-        temp_r31 = (s32) (fn_80181438((s8 *) (arg0)));
+        temp_r31 = (s32) (fn_80181438(arg0));
         for (var_r29 = 0; var_r29 < temp_r31; var_r29++) {
-            temp_r3 = (s32 *) (fn_8018149C((s8 *) (arg0), (s32) (var_r29)));
+            temp_r3 = (s32 *) (fn_8018149C(arg0, var_r29));
             if (temp_r3 != NULL) {
                 *temp_r3 &= 0xFFFFFFFE;
             }

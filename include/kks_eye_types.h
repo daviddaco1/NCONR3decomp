@@ -2,13 +2,14 @@
 #define KKS_EYE_TYPES_H
 
 #include "types.h"
+#include "model.h"
 
 /* Par de nodos con matrices actual y del cuadro anterior. */
 struct KksEyePair {
     s8* root;
-    s32 rootData;
+    GlibModelNode *rootData;
     s8* node;
-    s32 nodeData;
+    GlibModelNode *nodeData;
     f32 current[3][4];
     f32 previous[3][4];
 };

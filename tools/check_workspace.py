@@ -20,13 +20,16 @@ Higiene del repositorio:
 Uso (desde la raiz, tras `python configure.py && ninja`):
   python tools/check_workspace.py          # exit 1 si hay problemas
   python tools/check_workspace.py --clean  # ademas borra los .o huerfanos
+  python tools/check_workspace.py --protos # lista las firmas contradictorias
 """
 import json, os, re, subprocess, sys
 
 # Trinquete de macros de m2c (Etapa 1) en src/ e include/: solo puede bajar.
 # Actualizarlo a la baja al cerrar cada lote de refactor; meta 0.
-M2C_MAX = 6016
-CAST_MAX = 1718
+M2C_MAX = 5878
+CAST_MAX = 1643
+# Funciones declaradas con firmas distintas en fuentes activas de src/ (prototipos locales).
+PROTO_MAX = 527
 M2C_RE = re.compile(r'\bM2C_(?:FIELD|UNK|ERROR|CARRY)\b')
 LOCAL_PATH_RE = r'[A-Za-z]:[\\/](Users|Proyectos)|/home/[a-z]'
 # Lista local de palabras prohibidas (una por linea, sin versionar).
@@ -132,6 +135,44 @@ def game_cast_counts(units):
     return result
 
 
+PROTO_DECL_RE = re.compile(r'^[ \t]*(?:extern\s+(?:"C"\s+)?)?([A-Za-z_][\w \t*&:]*?[\s*&])'
+                           r'([A-Za-z_]\w*)\s*\(([^;{}()]*)\)\s*;', re.M)
+PROTO_QUAL = {'const', 'volatile', 'struct', 'class', 'unsigned', 'signed', 'long', 'short'}
+
+
+def proto_signature(ret, params):
+    """Firma normalizada: tipos sin nombres de parámetro ni espacios."""
+    out = []
+    for p in params.split(','):
+        p = re.sub(r'\[[^\]]*\]', '*', p).strip()
+        m = re.match(r'^(.*?[\s*&])([A-Za-z_]\w*)$', p)
+        if m and m[2] not in PROTO_QUAL and (set(re.findall(r'\w+', m[1])) - PROTO_QUAL - {'long', 'short'}
+                                             or {'long', 'short'} & set(m[1].split()) or '*' in m[1]):
+            p = m[1]
+        out.append(re.sub(r'\s+', '', p))
+    return re.sub(r'\s+', '', ret) + '(' + ','.join(out) + ')'
+
+
+def proto_conflicts(units):
+    """Nombres declarados con firmas distintas entre fuentes activas de src/."""
+    sources = {u['metadata'].get('source_path', '').replace('\\', '/') for u in units}
+    sources |= {'include/' + f for f in os.listdir('include') if f.endswith('.h')}
+    sigs = {}
+    for source in sorted(sources):
+        if not (source.startswith(('src/', 'include/')) and os.path.isfile(source)):
+            continue
+        with open(source, encoding='utf-8', errors='replace') as f:
+            text = C_LITERAL_RE.sub(lambda m: re.sub(r'[^\n]', ' ', m[0]), f.read())
+        for m in PROTO_DECL_RE.finditer(text):
+            ret, name, params = m.groups()
+            # Se omiten macros (ALIGN, AT_ADDRESS) y `f()` sin parámetros declarados.
+            if ret.split()[0] in ('return', 'else', 'typedef', 'case', 'goto', 'delete', 'new') \
+                    or re.fullmatch(r'[A-Z_][A-Z0-9_]*', name) or not params.strip():
+                continue
+            sigs.setdefault(name, {}).setdefault(proto_signature(ret, params), set()).add(source)
+    return {n: v for n, v in sigs.items() if len(v) > 1}
+
+
 def hygiene(err):
     # 6. Objetos de configure.py sin split: configure.py los descarta en silencio.
     cfg = open('configure.py', encoding='utf-8').read()
@@ -229,6 +270,14 @@ def main():
         err(f'CAST         {cast_total} accesos/offsets (máximo {CAST_MAX})')
     elif cast_total < CAST_MAX:
         print(f'CAST: {cast_total} accesos/offsets (bajar CAST_MAX a {cast_total})')
+    protos = proto_conflicts(units)
+    if '--protos' in sys.argv:
+        for name in sorted(protos):
+            print(f'  {name}: ' + ' | '.join(sorted(protos[name])))
+    if len(protos) > PROTO_MAX:
+        err(f'PROTO        {len(protos)} funciones con firmas contradictorias (máximo {PROTO_MAX})')
+    elif len(protos) < PROTO_MAX:
+        print(f'PROTO: {len(protos)} funciones (bajar PROTO_MAX a {len(protos)})')
 
     orphans = []
     for root, _, files in os.walk('build/RNEPDA/src'):

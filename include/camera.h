@@ -122,7 +122,6 @@ struct CamNode {
     s32 unk_118;
     s32 unk_11C;
 };
-struct CamModel { u8 pad_0[0x224]; Mtx mtx; };
 struct CamLink { void *obj; CamLink *prev; CamLink *next; };
 
 struct CamResourceSlot { s32 key; s32 resource; }; // 0x8

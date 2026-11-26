@@ -3,28 +3,14 @@
 
 #include "types.h"
 #include "rvl_mtx.h"
-
-struct HntEyeRotation {
-    f32 x, y, z, w;
-};
-
-/* Nodo de esqueleto devuelto por fn_8018149C. */
-struct HntEyeNode {
-    s32 flags;
-    u8 unknown_04[0x0C];
-    Vec translation;
-    u8 unknown_1C[0x14];
-    HntEyeRotation rotation;
-    u8 unknown_40[0x10];
-    Mtx transform;
-};
+#include "model.h"
 
 /* Par de nodos padre/hijo con la matriz mundial actual y la del cuadro anterior. */
 struct HntEyeJoint {
-    HntEyeNode* parent;
-    s32 parentData;
-    HntEyeNode* node;
-    s32 nodeData;
+    ModelNodeXform* parent;
+    GlibModelNode *parentData;
+    ModelNodeXform* node;
+    GlibModelNode *nodeData;
     Mtx current;
     Mtx previous;
 };
@@ -36,10 +22,10 @@ struct HntEyeTrack {
 
 /* Nodo base y tres nodos consultados para corregir el desplazamiento. */
 struct HntEyeChain {
-    HntEyeNode* root;
-    s32 rootData;
-    HntEyeNode* nodes[3];
-    s32 nodeData[3];
+    ModelNodeXform* root;
+    GlibModelNode *rootData;
+    ModelNodeXform* nodes[3];
+    GlibModelNode *nodeData[3];
 };
 
 struct HntEyeChainBlock {
@@ -49,10 +35,10 @@ struct HntEyeChainBlock {
 
 /* Nodo base y cuatro nodos de la cadena. */
 struct HntEyeChain4 {
-    HntEyeNode* root;
-    s32 rootData;
-    HntEyeNode* nodes[4];
-    s32 nodeData[4];
+    ModelNodeXform* root;
+    GlibModelNode *rootData;
+    ModelNodeXform* nodes[4];
+    GlibModelNode *nodeData[4];
 };
 
 struct HntEyeChain4Block {

@@ -2,6 +2,7 @@
 #define CHARA_H
 
 #include "rvl_mtx.h"
+#include "model.h"
 
 /* Tarea de personaje (una por luchador, slots en lbl_803906E0) */
 struct CharaHitObj {
@@ -218,7 +219,7 @@ struct Chara {
     s32 unk_1650;
     CharaMoveSet moves[10];
     u8 pad_3774[0x8];
-    s32 model;
+    ModelObject *model;
     union { CharaMotion *motion; s32 modelAlt; };
     f32 rangeMin;
     f32 rangeMax;
