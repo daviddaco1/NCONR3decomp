@@ -1,6 +1,8 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "model.h"
+#include "chara.h"
+#include "kkz_eye_types.h"
 
 
 extern "C" {
@@ -13,25 +15,6 @@ struct SK_fn_800550CC_40 { f32 v[4]; } __attribute__((aligned(16)));
 struct SK_fn_800550CC_30 { f32 v[4]; } __attribute__((aligned(16)));
 struct SK_fn_800550CC_20 { f32 v[4]; } __attribute__((aligned(16)));
 struct SK_fn_800550CC_10 { f32 v[4]; } __attribute__((aligned(16)));
-struct S_fn_800550CC_temp_r3 {
-    u8 pad_0[0x30];
-    f32 f_30;
-};
-struct S_fn_800550CC_temp_r3_2 {
-    u8 pad_0[0x34];
-    f32 f_34;
-};
-struct S_fn_800550CC_temp_r3_3 {
-    u8 pad_0[0x38];
-    f32 f_38;
-};
-struct S_fn_800550CC_temp_r3_4 {
-    u8 pad_0[0x3C];
-    f32 f_3C;
-};
-struct S_fn_800550CC_temp_r3_6 {
-    s32 f_0;
-};
 
 __declspec(section ".sdata2") extern const f32 lbl_8049ED18[];
 
@@ -48,9 +31,9 @@ void fn_8001B8B8(s32 arg0, s32 arg1, s32 arg2);
 void fn_80020D20(s32 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 void fn_80054EF0(ModelObject *arg0, s32 arg1);
 s32 fn_80054EF8(ModelObject *arg0, s32 arg1, s8 *arg2);
-s32 fn_80055004(s32 arg0, s8 *arg1, s32 arg2);
+s32 fn_80055004(s32 arg0, Chara *arg1, KkzEyeWork *arg2);
 struct Vec4 { f32 x, y, z, w; };
-s32 fn_800550CC(s32 arg0, s32 arg1, s32 arg2, Vec4 arg3, Vec4 arg4, f32 farg0, f32 farg1);
+s32 fn_800550CC(s32 arg0, KkzEyeWork *arg1, s32 arg2, Vec4 arg3, Vec4 arg4, f32 farg0, f32 farg1);
 void fn_800F5B14(s8 *arg0, s8 *arg1, s32 arg2, s32 arg3);
 s8 * fn_800F5B78(s8 *arg0, s32 arg1, s32 arg2);
 s32 fn_80170E2C(s32 arg0, s32 arg1, s32 arg2);
@@ -66,30 +49,30 @@ void fn_80054EF0(ModelObject *arg0, s32 arg1) {
 
 s32 fn_80054EF8(ModelObject *arg0, s32 arg1, s8 *arg2) {
     s8 *temp_r3;
-    s8 *var_r31;
+    KkzEyeWork *work;
 
-    var_r31 = (s8 *) (arg2);
+    work = (KkzEyeWork *) (arg2);
     temp_r3 = (s8 *) (fn_800F5B78((s8 *) (arg0), (s32) (0x5E), (s32) (0)));
     if (temp_r3 == NULL) {
-        var_r31 = (s8 *) (var_r31 ? var_r31 : fn_80170E2C((s32) (arg0->heap), (s32) (0x88), (s32) (0)));
-        memset((s32) (var_r31), (s32) (0), (s32) (0x88));
-        M2C_FIELD(var_r31, s8 **, 0x18) = (s8 *) (fn_8018149C(arg0, (s32) (3)));
-        M2C_FIELD(var_r31, s32 *, 0x1C) = (s32) (fn_80181504(arg0, (s32) (3)));
-        M2C_FIELD(var_r31, s8 **, 0x20) = (s8 *) (fn_8018149C(arg0, (s32) (0xC8)));
-        M2C_FIELD(var_r31, s32 *, 0x24) = (s32) (fn_80181504(arg0, (s32) (0xC8)));
-        fn_8017375C((s32) ((var_r31 + 0x28)), (s32) (M2C_FIELD(var_r31, s32 *, 0x1C) + 0x224), (s32) ((M2C_FIELD(var_r31, s8 **, 0x20) + 0x50)));
-        fn_801734E4((s32) ((var_r31 + 0x58)), (s32) ((var_r31 + 0x28)));
-        fn_800F5B14((s8 *) (arg0), (s8 *) (var_r31), (s32) (0x5E), (s32) (0));
+        work = work ? work : (KkzEyeWork *) fn_80170E2C((s32) (arg0->heap), (s32) (0x88), (s32) (0));
+        memset((s32) (work), (s32) (0), (s32) (0x88));
+        work->head.root = fn_8018149C(arg0, (s32) (3));
+        work->head.rootData = fn_80181504(arg0, (s32) (3));
+        work->head.nodes[0] = fn_8018149C(arg0, (s32) (0xC8));
+        work->head.nodeData[0] = fn_80181504(arg0, (s32) (0xC8));
+        fn_8017375C((s32) (work->head.current[0]), (s32) (work->head.rootData->worldMtx), (s32) (work->head.nodes[0]->transform));
+        fn_801734E4((s32) (work->head.previous[0]), (s32) (work->head.current[0]));
+        fn_800F5B14((s8 *) (arg0), (s8 *) (work), (s32) (0x5E), (s32) (0));
         return (s32) (0);
     }
-    return (s32) (fn_80055004((s32) (arg0), (s8 *) ((s8 *) arg1), (s32) (temp_r3)));
+    return (s32) (fn_80055004((s32) (arg0), (Chara *) (arg1), (KkzEyeWork *) (temp_r3)));
 }
 
-s32 fn_80055004(s32 arg0, s8 *arg1, s32 arg2) {
+s32 fn_80055004(s32 arg0, Chara *arg1, KkzEyeWork *arg2) {
     Vec4 a;
     Vec4 b __attribute__((aligned(16)));
     f32 f2 = lbl_8049ED18[0];
-    s32 val = *(s32*)(*(s32*)(arg1 + 0x3780) + 0x20);
+    s32 val = arg1->motion->drawParameter;
     f32 f1;
 
     a.x = f2;
@@ -109,7 +92,7 @@ s32 fn_80055004(s32 arg0, s8 *arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_800550CC(s32 arg0, s32 arg1, s32 arg2, Vec4 arg3, Vec4 arg4, f32 farg0, f32 farg1) {
+s32 fn_800550CC(s32 arg0, KkzEyeWork *arg1, s32 arg2, Vec4 arg3, Vec4 arg4, f32 farg0, f32 farg1) {
     SK_fn_800550CC_A0 spA0;
     SK_fn_800550CC_70 sp70;
     SK_fn_800550CC_60 sp60;
@@ -119,12 +102,12 @@ s32 fn_800550CC(s32 arg0, s32 arg1, s32 arg2, Vec4 arg3, Vec4 arg4, f32 farg0, f
     SK_fn_800550CC_20 sp20;
     SK_fn_800550CC_10 sp10;
     f32 temp_f31;
-    S_fn_800550CC_temp_r3 *temp_r3;
-    S_fn_800550CC_temp_r3_2 *temp_r3_2;
-    S_fn_800550CC_temp_r3_3 *temp_r3_3;
-    S_fn_800550CC_temp_r3_4 *temp_r3_4;
-    s8 *temp_r3_5;
-    S_fn_800550CC_temp_r3_6 *temp_r3_6;
+    ModelNodeXform *temp_r3;
+    ModelNodeXform *temp_r3_2;
+    ModelNodeXform *temp_r3_3;
+    ModelNodeXform *temp_r3_4;
+    ModelQuat *temp_r3_5;
+    ModelNodeXform *temp_r3_6;
 
     temp_f31 = farg1;
     fn_80020D20((s32 *) (&sp60), lbl_8049ED18[0], lbl_8049ED18[0], lbl_8049ED18[0], lbl_8049ED18[0]);
@@ -133,11 +116,11 @@ s32 fn_800550CC(s32 arg0, s32 arg1, s32 arg2, Vec4 arg3, Vec4 arg4, f32 farg0, f
     fn_80020D20((s32 *) (&sp30), lbl_8049ED18[0], lbl_8049ED18[0], lbl_8049ED18[0], lbl_8049ED18[0]);
     fn_80020D20((s32 *) (&sp20), lbl_8049ED18[0], lbl_8049ED18[0], lbl_8049ED18[0], lbl_8049ED18[0]);
     fn_80020D20((s32 *) (&sp10), lbl_8049ED18[0], lbl_8049ED18[0], lbl_8049ED18[0], lbl_8049ED18[0]);
-    fn_801734E4((s32) (arg1 + 0x58), (s32) (arg1 + 0x28));
-    fn_8017375C((s32) (&sp70), (s32) (M2C_FIELD(arg1, s32 *, 0x1C) + 0x224), (s32) (M2C_FIELD(arg1, s8 **, 0x20) + 0x50));
-    fn_801734E4((s32) (arg1 + 0x28), (s32) (&sp70));
-    fn_80018AF8((s32) (&sp60), (s32) (arg1 + 0x28), (s32) (&arg4));
-    fn_80018AF8((s32) (&sp50), (s32) (arg1 + 0x58), (s32) (&arg4));
+    fn_801734E4((s32) arg1->head.previous[0], (s32) arg1->head.current[0]);
+    fn_8017375C((s32) (&sp70), (s32) (arg1->head.rootData->worldMtx), (s32) (arg1->head.nodes[0]->transform));
+    fn_801734E4((s32) arg1->head.current[0], (s32) (&sp70));
+    fn_80018AF8((s32) (&sp60), (s32) arg1->head.current[0], (s32) (&arg4));
+    fn_80018AF8((s32) (&sp50), (s32) arg1->head.previous[0], (s32) (&arg4));
     fn_8001B8B8((s32) (&sp40), (s32) (&sp50), (s32) (&sp60));
     fn_80018B08((s32) (&sp30), (s32) (&sp40), farg0);
     fn_80018B00((s32) (&sp30), (s32) (&sp30), (s32) (&arg3));
@@ -194,18 +177,18 @@ s32 fn_800550CC(s32 arg0, s32 arg1, s32 arg2, Vec4 arg3, Vec4 arg4, f32 farg0, f
         }
         break;
     }
-    temp_r3 = (S_fn_800550CC_temp_r3 *) (M2C_FIELD(arg1, s8 **, 0x20));
-    temp_r3->f_30 = (f32) (temp_r3->f_30 + (temp_f31 * (sp10.v[0] - temp_r3->f_30)));
-    temp_r3_2 = (S_fn_800550CC_temp_r3_2 *) (M2C_FIELD(arg1, s8 **, 0x20));
-    temp_r3_2->f_34 = (f32) (temp_r3_2->f_34 + (temp_f31 * (sp10.v[1] - temp_r3_2->f_34)));
-    temp_r3_3 = (S_fn_800550CC_temp_r3_3 *) (M2C_FIELD(arg1, s8 **, 0x20));
-    temp_r3_3->f_38 = (f32) (temp_r3_3->f_38 + (temp_f31 * (sp10.v[2] - temp_r3_3->f_38)));
-    temp_r3_4 = (S_fn_800550CC_temp_r3_4 *) (M2C_FIELD(arg1, s8 **, 0x20));
-    temp_r3_4->f_3C = (f32) (temp_r3_4->f_3C + (temp_f31 * (sp10.v[3] - temp_r3_4->f_3C)));
-    temp_r3_5 = (s8 *) ((s8 *) M2C_FIELD(arg1, s8 **, 0x20) + 0x30);
+    temp_r3 = arg1->head.nodes[0];
+    temp_r3->rotation.x = (f32) (temp_r3->rotation.x + (temp_f31 * (sp10.v[0] - temp_r3->rotation.x)));
+    temp_r3_2 = arg1->head.nodes[0];
+    temp_r3_2->rotation.y = (f32) (temp_r3_2->rotation.y + (temp_f31 * (sp10.v[1] - temp_r3_2->rotation.y)));
+    temp_r3_3 = arg1->head.nodes[0];
+    temp_r3_3->rotation.z = (f32) (temp_r3_3->rotation.z + (temp_f31 * (sp10.v[2] - temp_r3_3->rotation.z)));
+    temp_r3_4 = arg1->head.nodes[0];
+    temp_r3_4->rotation.w = (f32) (temp_r3_4->rotation.w + (temp_f31 * (sp10.v[3] - temp_r3_4->rotation.w)));
+    temp_r3_5 = &arg1->head.nodes[0]->rotation;
     fn_8001B8B0((s32) (temp_r3_5), (s32) (temp_r3_5));
-    temp_r3_6 = (S_fn_800550CC_temp_r3_6 *) (M2C_FIELD(arg1, s8 **, 0x20));
-    temp_r3_6->f_0 = (s32) (temp_r3_6->f_0 | 0xE01);
+    temp_r3_6 = arg1->head.nodes[0];
+    temp_r3_6->flags = temp_r3_6->flags | 0xE01;
     return (s32) (1);
 }
 

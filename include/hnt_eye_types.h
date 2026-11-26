@@ -4,6 +4,7 @@
 #include "types.h"
 #include "rvl_mtx.h"
 #include "model.h"
+#include "eye_ctrl.h"
 
 /* Par de nodos padre/hijo con la matriz mundial actual y la del cuadro anterior. */
 struct HntEyeJoint {
@@ -51,7 +52,7 @@ struct HntEyeChain4Block {
 
 /* Bloque de trabajo de 0x5D0 bytes asociado al recurso 0x48 del personaje. */
 struct HntEyeWork {
-    u8 unknown_00[0x18];
+    EyeWorkHeader header;
     HntEyeTrack tracks[2];
     HntEyeChainBlock blocks[2];
     HntEyeChain4Block primary;

@@ -1,5 +1,7 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "chara.h"
+#include "hdn_eye_types.h"
 
 extern "C" {
 
@@ -15,9 +17,6 @@ struct SK_fn_800D01C0_40 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; } __attribute__((
 struct SK_fn_800D01C0_30 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; } __attribute__((aligned(16)));
 struct SK_fn_800D01C0_20 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; } __attribute__((aligned(16)));
 struct SK_fn_800D01C0_10 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; } __attribute__((aligned(16)));
-struct S_fn_800D01C0_temp_r4_4 { u8 pad_0[0x450]; s8 * f_450; };
-struct S_fn_800D01C0_temp_r4_5 { u8 pad_0[0x450]; s8 * f_450; };
-struct S_fn_800D01C0_temp_r5_2 { u8 pad_0[0x450]; s8 * f_450; };
 struct SK_fn_800D1A34_100 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; } __attribute__((aligned(16)));
 struct SK_fn_800D1A34_D0 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; } __attribute__((aligned(16)));
 struct SK_fn_800D1A34_A0 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; } __attribute__((aligned(16)));
@@ -30,9 +29,6 @@ struct SK_fn_800D1A34_40 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; } __attribute__((
 struct SK_fn_800D1A34_30 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; } __attribute__((aligned(16)));
 struct SK_fn_800D1A34_20 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; } __attribute__((aligned(16)));
 struct SK_fn_800D1A34_10 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; } __attribute__((aligned(16)));
-struct S_fn_800D1A34_temp_r4_4 { u8 pad_0[0x948]; s8 * f_948; };
-struct S_fn_800D1A34_temp_r4_5 { u8 pad_0[0x948]; s8 * f_948; };
-struct S_fn_800D1A34_temp_r5_2 { u8 pad_0[0x948]; s8 * f_948; };
 __declspec(section ".sdata2") extern const f32 lbl_8049FD28[];
 
 void fn_80018AF4(s32 arg0, s32 arg1, s32 arg2);
@@ -46,8 +42,8 @@ f32 fn_800515D8(s32 arg0, s32 arg1);
 void fn_800515DC(s32 arg0, s32 arg1, f32 farg0);
 void fn_800CE610(s32 arg0, s32 arg1);
 s32 fn_800CE618(s8 *arg0, s32 arg1, s8 *arg2);
-s32 fn_800D01C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1);
-s32 fn_800D1A34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1);
+s32 fn_800D01C0(Chara *arg0, HdnEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1);
+s32 fn_800D1A34(Chara *arg0, HdnEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1);
 s32 fn_800D217C(s32 arg0, s32 arg1, s32 arg2);
 void fn_801734E4(s32 arg0, s32 arg1);
 void fn_80173754(s32 arg0, s32 arg1);
@@ -64,7 +60,7 @@ s32 fn_800D217C(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline on
-s32 fn_800D01C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1) {
+s32 fn_800D01C0(Chara *arg0, HdnEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1) {
     SK_fn_800D01C0_100 sp100;
     SK_fn_800D01C0_D0 spD0;
     SK_fn_800D01C0_A0 spA0;
@@ -93,9 +89,9 @@ s32 fn_800D01C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     f32 temp_f21;
     f32 temp_f20;
     s32 var_r31;
-    S_fn_800D01C0_temp_r4_4 *temp_r4_4;
-    S_fn_800D01C0_temp_r4_5 *temp_r4_5;
-    S_fn_800D01C0_temp_r5_2 *temp_r5_2;
+    ModelNodeXform **temp_r4_4;
+    ModelNodeXform **temp_r4_5;
+    ModelNodeXform **temp_r5_2;
 
     fn_80020D20((s32 *) (&sp90), lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0]);
     fn_80020D20((s32 *) (&sp80), lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0]);
@@ -117,31 +113,29 @@ s32 fn_800D01C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     temp_f31 = lbl_8049FD28[16];
     temp_f26 = lbl_8049FD28[10];
     do {
-        fn_80018B0C((s32 *) ((s8 *) M2C_FIELD((arg1 + (var_r31 * 4)), s32 *, 0x450) + 0x10), lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0]);
+        fn_80018B0C((s32 *) (&arg1->chains[2].nodes[var_r31]->translation), lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0]);
         if (var_r31 == 0) {
-            { s8 *tx_matrix1 = (s8 *) (arg1 + (var_r31 * 0x30));
-            fn_801734E4((s32) (tx_matrix1 + 0x530), (s32) (tx_matrix1 + 0x470)); }
-            fn_8017375C((s32) (&spD0), (s32) (M2C_FIELD(arg1, s32 *, 0x44C) + 0x224), (s32) (M2C_FIELD((arg1 + (var_r31 * 4)), s32 *, 0x450) + 0x50));
-            fn_801734E4((s32) (arg1 + (var_r31 * 0x30) + 0x470), (s32) (&spD0));
+            fn_801734E4((s32) (arg1->chains[2].previous[var_r31]), (s32) (arg1->chains[2].current[var_r31]));
+            fn_8017375C((s32) (&spD0), (s32) (arg1->chains[2].rootData->worldMtx), (s32) (arg1->chains[2].nodes[var_r31]->transform));
+            fn_801734E4((s32) (arg1->chains[2].current[var_r31]), (s32) (&spD0));
         } else {
-            { s8 *tx_matrix2 = (s8 *) (arg1 + (var_r31 * 0x30));
-            fn_801734E4((s32) (tx_matrix2 + 0x530), (s32) (tx_matrix2 + 0x470)); }
-            fn_8017375C((s32) (&spD0), (s32) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s32 *, 0x460) + 0x224), (s32) (M2C_FIELD((arg1 + (var_r31 * 4)), s32 *, 0x450) + 0x50));
+            fn_801734E4((s32) (arg1->chains[2].previous[var_r31]), (s32) (arg1->chains[2].current[var_r31]));
+            fn_8017375C((s32) (&spD0), (s32) (arg1->chains[2].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->chains[2].nodes[var_r31]->transform));
             if (var_r31 >= 2) {
-                fn_80190874((s8 *) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s8 **, 0x450)), (s32) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s32 *, 0x460)));
-                fn_8017375C((s32) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s32 *, 0x460) + 0x224), (s32) (M2C_FIELD((arg1 + ((var_r31 - 2) * 4)), s32 *, 0x460) + 0x224), (s32) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s32 *, 0x450) + 0xE0));
+                fn_80190874((s8 *) (arg1->chains[2].nodes[(u32) (var_r31 - 1)]), (s32) (arg1->chains[2].nodeData[(u32) (var_r31 - 1)]));
+                fn_8017375C((s32) (arg1->chains[2].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->chains[2].nodeData[(u32) (var_r31 - 2)]->worldMtx), (s32) (arg1->chains[2].nodes[(u32) (var_r31 - 1)]->baseTransform));
             }
-            fn_801734E4((s32) (arg1 + (var_r31 * 0x30) + 0x470), (s32) (&spD0));
+            fn_801734E4((s32) (arg1->chains[2].current[var_r31]), (s32) (&spD0));
         }
-        fn_80018AF8((s32) (&sp90), (s32) (arg1 + (var_r31 * 0x30) + 0x470), (s32) (arg4));
-        fn_80018AF8((s32) (&sp80), (s32) (arg1 + (var_r31 * 0x30) + 0x530), (s32) (arg4));
+        fn_80018AF8((s32) (&sp90), (s32) (arg1->chains[2].current[var_r31]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp80), (s32) (arg1->chains[2].previous[var_r31]), (s32) (arg4));
         fn_80018AFC((s32) (&sp60), (s32) (&sp80), (s32) (&sp90));
         fn_800515DC((s32) (&sp50), (s32) (&sp60), farg0);
         fn_80018AF4((s32) (&sp50), (s32) (&sp50), (s32) (arg3));
         fn_80173754((s32) (&sp100), (s32) (&spD0));
         fn_80018B04((s32) (&sp20), (s32) (&sp100), (s32) (&sp50));
         fn_800515D8((s32) (&sp20), (s32) (&sp20));
-        fn_801734E4((s32) (&spA0), (s32) (M2C_FIELD(arg1, s32 *, 0xB04) + 0x224));
+        fn_801734E4((s32) (&spA0), (s32) (arg1->links[0].nodeData[2]->worldMtx));
         sp10.f_0 = spA0.f_C - spD0.f_C;
         sp10.f_4 = spA0.f_1C - spD0.f_1C;
         sp10.f_8 = spA0.f_2C - spD0.f_2C;
@@ -212,11 +206,11 @@ s32 fn_800D01C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             }
             switch (arg2) {
             case 5:
-                if (((*M2C_FIELD(arg0, s32 **, 0x3780) & 4) != 0) && (var_r31 == 0)) {
-                    temp_r4_4 = (S_fn_800D01C0_temp_r4_4 *) (arg1 + (var_r31 * 4));
-                    M2C_FIELD(temp_r4_4->f_450, f32 *, 0x10) = temp_f31;
-                    M2C_FIELD(temp_r4_4->f_450, f32 *, 0x14) = temp_f31;
-                    M2C_FIELD(temp_r4_4->f_450, f32 *, 0x18) = temp_f31;
+                if (((arg0->motion->flags & 4) != 0) && (var_r31 == 0)) {
+                    temp_r4_4 = &arg1->chains[2].nodes[var_r31];
+                    (*temp_r4_4)->translation.x = temp_f31;
+                    (*temp_r4_4)->translation.y = temp_f31;
+                    (*temp_r4_4)->translation.z = temp_f31;
                 }
                 break;
             }
@@ -238,16 +232,16 @@ s32 fn_800D01C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         if (temp_f1 > temp_f0_2) {
             sp20.f_8 = temp_f0_2;
         }
-        temp_r4_5 = (S_fn_800D01C0_temp_r4_5 *) (arg1 + (var_r31 * 4));
-        M2C_FIELD((temp_r4_5->f_450), f32 *, 0x30) = (f32) ((M2C_FIELD((temp_r4_5->f_450), f32 *, 0x30)) + (farg1 * (sp20.f_0 - (M2C_FIELD((temp_r4_5->f_450), f32 *, 0x30)))));
-        M2C_FIELD((temp_r4_5->f_450), f32 *, 0x34) = (f32) ((M2C_FIELD((temp_r4_5->f_450), f32 *, 0x34)) + (farg1 * (sp20.f_4 - (M2C_FIELD((temp_r4_5->f_450), f32 *, 0x34)))));
-        M2C_FIELD((temp_r4_5->f_450), f32 *, 0x38) = (f32) ((M2C_FIELD((temp_r4_5->f_450), f32 *, 0x38)) + (farg1 * (sp20.f_8 - (M2C_FIELD((temp_r4_5->f_450), f32 *, 0x38)))));
-        M2C_FIELD((temp_r4_5->f_450), f32 *, 0x3C) = (f32) ((M2C_FIELD((temp_r4_5->f_450), f32 *, 0x3C)) + (farg1 * (sp20.f_C - (M2C_FIELD((temp_r4_5->f_450), f32 *, 0x3C)))));
-        fn_800515D8((s32) ((temp_r4_5->f_450 + 0x30)), (s32) ((temp_r4_5->f_450 + 0x30)));
-        temp_r5_2 = (S_fn_800D01C0_temp_r5_2 *) (arg1 + (var_r31 * 4));
-        *(s32 *)(temp_r5_2->f_450) |= 0xE01;
+        temp_r4_5 = &arg1->chains[2].nodes[var_r31];
+        (*temp_r4_5)->rotation.x = (f32) (((*temp_r4_5)->rotation.x) + (farg1 * (sp20.f_0 - ((*temp_r4_5)->rotation.x))));
+        (*temp_r4_5)->rotation.y = (f32) (((*temp_r4_5)->rotation.y) + (farg1 * (sp20.f_4 - ((*temp_r4_5)->rotation.y))));
+        (*temp_r4_5)->rotation.z = (f32) (((*temp_r4_5)->rotation.z) + (farg1 * (sp20.f_8 - ((*temp_r4_5)->rotation.z))));
+        (*temp_r4_5)->rotation.w = (f32) (((*temp_r4_5)->rotation.w) + (farg1 * (sp20.f_C - ((*temp_r4_5)->rotation.w))));
+        fn_800515D8((s32) (&(*temp_r4_5)->rotation), (s32) (&(*temp_r4_5)->rotation));
+        temp_r5_2 = &arg1->chains[2].nodes[var_r31];
+        (*temp_r5_2)->flags |= 0xE01;
         if (var_r31 < 3) {
-            fn_80018B04((s32) (&sp40), (s32) (&spD0), (s32) ((temp_r5_2->f_450 + 0x30)));
+            fn_80018B04((s32) (&sp40), (s32) (&spD0), (s32) (&(*temp_r5_2)->rotation));
             fn_800515D8((s32) (&sp40), (s32) (&sp40));
         }
         var_r31 += 1;
@@ -259,7 +253,7 @@ s32 fn_800D01C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
 
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline on
-s32 fn_800D1A34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1) {
+s32 fn_800D1A34(Chara *arg0, HdnEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 farg0, f32 farg1) {
     SK_fn_800D1A34_100 sp100;
     SK_fn_800D1A34_D0 spD0;
     SK_fn_800D1A34_A0 spA0;
@@ -289,9 +283,9 @@ s32 fn_800D1A34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     f32 temp_f20;
     f32 temp_f19;
     s32 var_r31;
-    S_fn_800D1A34_temp_r4_4 *temp_r4_4;
-    S_fn_800D1A34_temp_r4_5 *temp_r4_5;
-    S_fn_800D1A34_temp_r5_2 *temp_r5_2;
+    ModelNodeXform **temp_r4_4;
+    ModelNodeXform **temp_r4_5;
+    ModelNodeXform **temp_r5_2;
 
     fn_80020D20((s32 *) (&sp90), lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0]);
     fn_80020D20((s32 *) (&sp80), lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0]);
@@ -314,31 +308,29 @@ s32 fn_800D1A34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     temp_f31 = lbl_8049FD28[29];
     temp_f25 = lbl_8049FD28[10];
     do {
-        fn_80018B0C((s32 *) ((s8 *) M2C_FIELD((arg1 + (var_r31 * 4)), s32 *, 0x948) + 0x10), lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0]);
+        fn_80018B0C((s32 *) (&arg1->chains[5].nodes[var_r31]->translation), lbl_8049FD28[0], lbl_8049FD28[0], lbl_8049FD28[0]);
         if (var_r31 == 0) {
-            { s8 *tx_matrix1 = (s8 *) (arg1 + (var_r31 * 0x30));
-            fn_801734E4((s32) (tx_matrix1 + 0xA28), (s32) (tx_matrix1 + 0x968)); }
-            fn_8017375C((s32) (&spD0), (s32) (M2C_FIELD(arg1, s32 *, 0x944) + 0x224), (s32) (M2C_FIELD((arg1 + (var_r31 * 4)), s32 *, 0x948) + 0x50));
-            fn_801734E4((s32) (arg1 + (var_r31 * 0x30) + 0x968), (s32) (&spD0));
+            fn_801734E4((s32) (arg1->chains[5].previous[var_r31]), (s32) (arg1->chains[5].current[var_r31]));
+            fn_8017375C((s32) (&spD0), (s32) (arg1->chains[5].rootData->worldMtx), (s32) (arg1->chains[5].nodes[var_r31]->transform));
+            fn_801734E4((s32) (arg1->chains[5].current[var_r31]), (s32) (&spD0));
         } else {
-            { s8 *tx_matrix2 = (s8 *) (arg1 + (var_r31 * 0x30));
-            fn_801734E4((s32) (tx_matrix2 + 0xA28), (s32) (tx_matrix2 + 0x968)); }
+            fn_801734E4((s32) (arg1->chains[5].previous[var_r31]), (s32) (arg1->chains[5].current[var_r31]));
             if (var_r31 >= 2) {
-                fn_80190874((s8 *) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s8 **, 0x948)), (s32) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s32 *, 0x958)));
-                fn_8017375C((s32) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s32 *, 0x958) + 0x224), (s32) (M2C_FIELD((arg1 + ((var_r31 - 2) * 4)), s32 *, 0x958) + 0x224), (s32) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s32 *, 0x948) + 0xE0));
+                fn_80190874((s8 *) (arg1->chains[5].nodes[(u32) (var_r31 - 1)]), (s32) (arg1->chains[5].nodeData[(u32) (var_r31 - 1)]));
+                fn_8017375C((s32) (arg1->chains[5].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->chains[5].nodeData[(u32) (var_r31 - 2)]->worldMtx), (s32) (arg1->chains[5].nodes[(u32) (var_r31 - 1)]->baseTransform));
             }
-            fn_8017375C((s32) (&spD0), (s32) (M2C_FIELD((arg1 + ((var_r31 - 1) * 4)), s32 *, 0x958) + 0x224), (s32) (M2C_FIELD((arg1 + (var_r31 * 4)), s32 *, 0x948) + 0x50));
-            fn_801734E4((s32) (arg1 + (var_r31 * 0x30) + 0x968), (s32) (&spD0));
+            fn_8017375C((s32) (&spD0), (s32) (arg1->chains[5].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->chains[5].nodes[var_r31]->transform));
+            fn_801734E4((s32) (arg1->chains[5].current[var_r31]), (s32) (&spD0));
         }
-        fn_80018AF8((s32) (&sp90), (s32) (arg1 + (var_r31 * 0x30) + 0x968), (s32) (arg4));
-        fn_80018AF8((s32) (&sp80), (s32) (arg1 + (var_r31 * 0x30) + 0xA28), (s32) (arg4));
+        fn_80018AF8((s32) (&sp90), (s32) (arg1->chains[5].current[var_r31]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp80), (s32) (arg1->chains[5].previous[var_r31]), (s32) (arg4));
         fn_80018AFC((s32) (&sp60), (s32) (&sp80), (s32) (&sp90));
         fn_800515DC((s32) (&sp50), (s32) (&sp60), farg0);
         fn_80018AF4((s32) (&sp50), (s32) (&sp50), (s32) (arg3));
         fn_80173754((s32) (&sp100), (s32) (&spD0));
         fn_80018B04((s32) (&sp20), (s32) (&sp100), (s32) (&sp50));
         fn_800515D8((s32) (&sp20), (s32) (&sp20));
-        fn_801734E4((s32) (&spA0), (s32) (M2C_FIELD(arg1, s32 *, 0xB24) + 0x224));
+        fn_801734E4((s32) (&spA0), (s32) (arg1->links[1].nodeData[2]->worldMtx));
         sp10.f_0 = spA0.f_C - spD0.f_C;
         sp10.f_4 = spA0.f_1C - spD0.f_1C;
         sp10.f_8 = spA0.f_2C - spD0.f_2C;
@@ -409,11 +401,11 @@ s32 fn_800D1A34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             }
             switch (arg2) {
             case 5:
-                if (((*M2C_FIELD(arg0, s32 **, 0x3780) & 4) == 0) && (var_r31 == 0)) {
-                    temp_r4_4 = (S_fn_800D1A34_temp_r4_4 *) (arg1 + (var_r31 * 4));
-                    M2C_FIELD(temp_r4_4->f_948, f32 *, 0x10) = temp_f30;
-                    M2C_FIELD(temp_r4_4->f_948, f32 *, 0x14) = temp_f30;
-                    M2C_FIELD(temp_r4_4->f_948, f32 *, 0x18) = temp_f31;
+                if (((arg0->motion->flags & 4) == 0) && (var_r31 == 0)) {
+                    temp_r4_4 = &arg1->chains[5].nodes[var_r31];
+                    (*temp_r4_4)->translation.x = temp_f30;
+                    (*temp_r4_4)->translation.y = temp_f30;
+                    (*temp_r4_4)->translation.z = temp_f31;
                 }
                 break;
             }
@@ -435,16 +427,16 @@ s32 fn_800D1A34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         if (temp_f1 < temp_f0_2) {
             sp20.f_8 = temp_f0_2;
         }
-        temp_r4_5 = (S_fn_800D1A34_temp_r4_5 *) (arg1 + (var_r31 * 4));
-        M2C_FIELD((temp_r4_5->f_948), f32 *, 0x30) = (f32) ((M2C_FIELD((temp_r4_5->f_948), f32 *, 0x30)) + (farg1 * (sp20.f_0 - (M2C_FIELD((temp_r4_5->f_948), f32 *, 0x30)))));
-        M2C_FIELD((temp_r4_5->f_948), f32 *, 0x34) = (f32) ((M2C_FIELD((temp_r4_5->f_948), f32 *, 0x34)) + (farg1 * (sp20.f_4 - (M2C_FIELD((temp_r4_5->f_948), f32 *, 0x34)))));
-        M2C_FIELD((temp_r4_5->f_948), f32 *, 0x38) = (f32) ((M2C_FIELD((temp_r4_5->f_948), f32 *, 0x38)) + (farg1 * (sp20.f_8 - (M2C_FIELD((temp_r4_5->f_948), f32 *, 0x38)))));
-        M2C_FIELD((temp_r4_5->f_948), f32 *, 0x3C) = (f32) ((M2C_FIELD((temp_r4_5->f_948), f32 *, 0x3C)) + (farg1 * (sp20.f_C - (M2C_FIELD((temp_r4_5->f_948), f32 *, 0x3C)))));
-        fn_800515D8((s32) ((temp_r4_5->f_948 + 0x30)), (s32) ((temp_r4_5->f_948 + 0x30)));
-        temp_r5_2 = (S_fn_800D1A34_temp_r5_2 *) (arg1 + (var_r31 * 4));
-        *(s32 *)(temp_r5_2->f_948) |= 0xE01;
+        temp_r4_5 = &arg1->chains[5].nodes[var_r31];
+        (*temp_r4_5)->rotation.x = (f32) (((*temp_r4_5)->rotation.x) + (farg1 * (sp20.f_0 - ((*temp_r4_5)->rotation.x))));
+        (*temp_r4_5)->rotation.y = (f32) (((*temp_r4_5)->rotation.y) + (farg1 * (sp20.f_4 - ((*temp_r4_5)->rotation.y))));
+        (*temp_r4_5)->rotation.z = (f32) (((*temp_r4_5)->rotation.z) + (farg1 * (sp20.f_8 - ((*temp_r4_5)->rotation.z))));
+        (*temp_r4_5)->rotation.w = (f32) (((*temp_r4_5)->rotation.w) + (farg1 * (sp20.f_C - ((*temp_r4_5)->rotation.w))));
+        fn_800515D8((s32) (&(*temp_r4_5)->rotation), (s32) (&(*temp_r4_5)->rotation));
+        temp_r5_2 = &arg1->chains[5].nodes[var_r31];
+        (*temp_r5_2)->flags |= 0xE01;
         if (var_r31 < 3) {
-            fn_80018B04((s32) (&sp40), (s32) (&spD0), (s32) ((temp_r5_2->f_948 + 0x30)));
+            fn_80018B04((s32) (&sp40), (s32) (&spD0), (s32) (&(*temp_r5_2)->rotation));
             fn_800515D8((s32) (&sp40), (s32) (&sp40));
         }
         var_r31 += 1;

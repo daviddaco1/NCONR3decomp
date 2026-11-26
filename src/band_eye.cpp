@@ -1,5 +1,5 @@
 #include "types.h"
-#include "band_eye.h"
+#include "chara.h"
 
 extern "C" {
 
@@ -8,7 +8,7 @@ __declspec(section ".sdata2") extern const f32 lbl_804A07E8[];
 
 void fn_8010C34C(s32 arg0, s32 arg1);
 s32 fn_8010C354(s8 *arg0, s32 arg1, s8 *arg2);
-s32 fn_8010C6E0(s32 arg0, s32 arg1, s32 arg2);
+s32 fn_8010C6E0(s32 arg0, Chara *arg1, s32 arg2);
 s32 fn_8010C7C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 fn_8010CD30(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 fn_8010D054(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -18,14 +18,14 @@ void fn_8010C34C(s32 arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-s32 fn_8010C6E0(s32 arg0, s32 arg1, s32 arg2) {
+s32 fn_8010C6E0(s32 arg0, Chara *arg1, s32 arg2) {
     volatile SK_fn_8010C6E0_V sp20;
     volatile SK_fn_8010C6E0_V sp10;
     s32 temp_r30;
     f32 temp_f1;
 
     temp_f1 = lbl_804A07E8[0];
-    temp_r30 = reinterpret_cast<BandOwner*>(arg1)->renderData->drawParameter;
+    temp_r30 = arg1->motion->drawParameter;
     sp20.f_0 = temp_f1;
     sp20.f_4 = lbl_804A07E8[1];
     sp20.f_8 = lbl_804A07E8[0];

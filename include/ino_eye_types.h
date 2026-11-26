@@ -2,46 +2,16 @@
 #define INO_EYE_TYPES_H
 
 #include "types.h"
-#include "rvl_mtx.h"
-#include "model.h"
+#include "eye_chain.h"
 
-struct InoEyeRotation {
-    f32 x, y, z, w;
-};
-
-/* Nodo de esqueleto: traslaciA3n local y rotaciA3n interpolada. */
-struct InoEyeNode {
-    u8 unknown_00[0x10];
-    Vec translation;
-    u8 unknown_1C[0x14];
-    InoEyeRotation rotation;
-};
-
-/* Vista de los nodos de cada cadena en el bloque de trabajo ocular. */
-struct InoEyePrimaryChain {
-    u8 unknown_00[0x3E8];
-    InoEyeNode* node;
-};
-
-struct InoEyeSecondaryChain {
-    u8 unknown_00[0x670];
-    InoEyeNode* node;
-};
-
+/* Work block of the ino eye controller (0x7A8 bytes, allocated from the model heap). */
 struct InoEyeWork {
-    u8 unknown_00[0x740];
-    InoEyeNode* branchARoot;
-    GlibModelNode *branchARootPose;
-    InoEyeNode* branchANodes[3];
-    GlibModelNode *branchANodePoses[3];
-    InoEyeNode* branchBRoot;
-    GlibModelNode *branchBRootPose;
-    InoEyeNode* branchBNodes[3];
-    GlibModelNode *branchBNodePoses[3];
-    InoEyeNode* branchCRoot;
-    GlibModelNode *branchCRootPose;
-    InoEyeNode* branchCNodes[4];
-    GlibModelNode *branchCNodePoses[4];
+    EyeWorkHeader header;
+    EyeChain<4> fan;            /* 0x018 */
+    EyeChain<1> pair;           /* 0x1C0 */
+    EyeChain<2> pairs[6];       /* 0x230 */
+    EyeNodeChain<3> links[2];   /* 0x740 */
+    EyeNodeChain<4> spine;      /* 0x780 */
 };
 
 #endif

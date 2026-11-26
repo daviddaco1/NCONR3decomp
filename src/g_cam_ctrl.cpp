@@ -1,4 +1,5 @@
 #include "types.h"
+#include "g_cam_ctrl_types.h"
 #include "m2c_macros.h"
 
 extern "C" {
@@ -20,35 +21,12 @@ struct S_fn_800917D8_temp_r31 {
     u8 pad_50[0x30];
     s32 f_80;
 };
-struct SK_fn_80091A58_C { s32 f_0; f32 f_4; f32 f_8; f32 f_C; };
 
-struct C_917B4 { u8 pad[0x28]; s32 f_28; u8 pad2[0x4C]; };
-struct S_91884 { u8 pad[0xDC8]; s8 a[1]; };
-struct S_fn_8009199C { u8 pad[0xCF8]; s8 a[1]; };
-struct S_fn_80091AF0 { u8 pad[0xE98]; s8 a[1]; };
-struct S_fn_80091C30 { u8 pad[0xF28]; s8 a[1]; };
-struct S_fn_80091D70 { u8 pad[0xF80]; s8 a[1]; };
-/* Rangos por personaje (10 por slot, 0 = mejor) */
-struct RankSlot { s32 rank[16]; };
-struct S_92080 { u8 pad[0x11C8]; RankSlot ranks[1]; };
-/* Datos de progreso (lbl_80395728) */
-struct CtrlGlobal {
-    u8 pad_0[0x28];
-    s32 unk_28;
-    u8 pad_2C[0xC10 - 0x2C];
-    s32 unk_C10;
-    s32 unk_C14;
-    s32 unk_C18;
-    u8 pad_C1C[0xCAC - 0xC1C];
-    s32 unk_CAC;
-    s32 unk_CB0;
-    u8 pad_CB4[0x10C4 - 0xCB4];
-    s32 unk_10C4[1];
-};
+
 /* Reglas de la partida (lbl_80390580) */
 struct CtrlRules { u8 pad_0[0x2C]; s32 unk_2C; s32 unk_30; };
 struct CtrlStat { u8 pad_0[0x24]; s32 unk_24; };
-extern CtrlGlobal lbl_80395728;
+extern GameProgress lbl_80395728;
 extern CtrlRules lbl_80390580;
 extern s32 lbl_8034C3F8[];
 extern s32 lbl_8034C420[];
@@ -57,12 +35,12 @@ extern s32 lbl_8034C470[];
 extern s32 lbl_8034C588[];
 extern s32 lbl_8034C5B0[];
 extern u8 lbl_8039A000[];
-extern u8 lbl_8039A0D0[];
-extern s32 lbl_8049C300;
+extern SaveData lbl_8039A0D0;
+extern SaveContext *lbl_8049C300;
 extern s32 lbl_8049D5B0;
 __declspec(section ".sdata2") extern const f32 lbl_8049F4D0[];
 
-void fn_8009161C(u8 *arg0, s32 arg1);
+void fn_8009161C(SaveRecord *arg0, s32 arg1);
 void fn_80091698(void);
 void fn_80091708(void);
 void fn_80091778(void);
@@ -102,16 +80,16 @@ void fn_80096328(s32 arg0);
 s32 memcpy(s32 arg0, s32 arg1, s32 arg2);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8009161C(u8 *arg0, s32 arg1) {
+void fn_8009161C(SaveRecord *arg0, s32 arg1) {
     s32 temp_r31;
 
     temp_r31 = (s32) (fn_800961EC());
     fn_80096228((s32) (arg0));
-    memset((s32) ((arg0 + 0x350)), (s32) (0), (s32) (0x1DE0));
-    memset((s32) (arg0), (s32) (0x20), (s32) (0xF));
-    M2C_FIELD(arg0, s32 *, 0x21B8) = (s32) (-1);
+    memset((s32) (arg0->body), (s32) (0), (s32) (0x1DE0));
+    memset((s32) (arg0->name), (s32) (0x20), (s32) (0xF));
+    arg0->unk_21B8 = -1;
     fn_80096328((s32) (arg1));
-    fn_80096228((s32) ((u8 *) temp_r31));
+    fn_80096228((s32) (temp_r31));
 }
 
 void fn_80091778(void) {
@@ -460,7 +438,7 @@ s32 fn_8009177C(void) {
 
     var_r3 = (s32) (0);
     for (i_ctr = 0; i_ctr < 0x19; i_ctr++) {
-        if ((s32) M2C_FIELD(((s8 *) &lbl_80395728 + (i_ctr * 0x78)), s32 *, 0x28) != 0) {
+        if (lbl_80395728.slots[i_ctr].unk_10 != 0) {
             var_r3 += 1;
         }
     }
@@ -476,7 +454,7 @@ f32 fn_80091FAC(s32 arg0) {
 
     var_r6 = (s32) (0);
     for (i_ctr = 0; i_ctr < 0xA; i_ctr++) {
-        temp_r0 = (s32) (M2C_FIELD(((s8 *) &lbl_80395728 + (arg0 << 6) + (i_ctr * 4)), s32 *, 0x11C8));
+        temp_r0 = lbl_80395728.records.ranks[arg0].rank[i_ctr];
         if (temp_r0 == 6) {
             var_r6 += 1;
         }
@@ -508,17 +486,17 @@ f32 fn_80091FAC(s32 arg0) {
 
 #pragma dont_inline on
 void fn_80091698(void) {
-    memcpy((s32) (((s8 *) &lbl_8039A0D0 + 0x4C)), (s32) (((s8 *) &lbl_80395728 + 0xC98)), (s32) (0x340));
-    memcpy((s32) (((s8 *) &lbl_8039A0D0 + 0x38C)), (s32) (((s8 *) &lbl_80395728 + 0xFD8)), (s32) (0x173C));
-    memcpy((s32) (((s8 *) &lbl_8039A0D0 + 0x1AD0)), (s32) (lbl_8049C300 + 0x2718), (s32) (0x21BC));
+    memcpy((s32) &lbl_8039A0D0.options, (s32) &lbl_80395728.options, 0x340);
+    memcpy((s32) &lbl_8039A0D0.progress, (s32) &lbl_80395728.records, 0x173C);
+    memcpy((s32) lbl_8039A0D0.profiles, (s32) lbl_8049C300->profiles, 0x21BC);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_80091708(void) {
-    memcpy((s32) (((s8 *) &lbl_80395728 + 0xC98)), (s32) (((s8 *) &lbl_8039A0D0 + 0x4C)), (s32) (0x340));
-    memcpy((s32) (((s8 *) &lbl_80395728 + 0xFD8)), (s32) (((s8 *) &lbl_8039A0D0 + 0x38C)), (s32) (0x173C));
-    memcpy((s32) (lbl_8049C300 + 0x2718), (s32) (((s8 *) &lbl_8039A0D0 + 0x1AD0)), (s32) (0x21BC));
+    memcpy((s32) &lbl_80395728.options, (s32) &lbl_8039A0D0.options, 0x340);
+    memcpy((s32) &lbl_80395728.records, (s32) &lbl_8039A0D0.progress, 0x173C);
+    memcpy((s32) lbl_8049C300->profiles, (s32) lbl_8039A0D0.profiles, 0x21BC);
 }
 #pragma dont_inline reset
 
@@ -546,20 +524,20 @@ f32 fn_80092724(void) {
 #pragma dont_inline reset
 
 s32 fn_800917B4(s32 arg0) {
-    C_917B4 *t;
+    GameProgress *progress;
     s32 v;
 
-    t = (C_917B4 *) &lbl_80395728;
-    v = t[arg0].f_28;
+    progress = &lbl_80395728;
+    v = progress->slots[arg0].unk_10;
     return v ? v : 0;
 }
 
 s32 fn_80094700(void) {
-    u8 *base = (u8 *)&lbl_80395728 + 0xfd8;
+    ProgressRecords *records = &lbl_80395728.records;
     s32 sum = 0;
     s32 i;
     for (i = 0; i < 0x33; i++) {
-        sum += *(s32 *)(base + 0x20 + i * 4);
+        sum += records->unk_20[i];
     }
     return sum;
 }
@@ -591,52 +569,52 @@ void fn_800917D8(void) {
 void fn_80092618(void) {
     lbl_8049D5B0 = 0;
     memset((s32) (&lbl_8039A000), (s32) (0), (s32) (0xD0));
-    M2C_FIELD(&lbl_8039A000, s8 *, 5) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xC) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x10) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x93) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xC9) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xC8) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x96) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xAC) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x97) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x99) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xA8) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x9D) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x9E) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xA0) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x98) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x9C) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xB2) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xB4) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xB5) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xAD) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x9A) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x9B) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xA6) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xA9) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xAE) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xA3) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xCE) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0xCF) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x82) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x81) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x6C) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x6F) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x70) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x3C) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x3D) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x47) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x44) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x4A) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x3E) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x41) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x3F) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x56) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x55) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x4E) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x4F) = (s8) (1);
-    M2C_FIELD(&lbl_8039A000, s8 *, 0x14) = (s8) (1);
+    lbl_8039A000[5] = 1;
+    lbl_8039A000[0xC] = 1;
+    lbl_8039A000[0x10] = 1;
+    lbl_8039A000[0x93] = 1;
+    lbl_8039A000[0xC9] = 1;
+    lbl_8039A000[0xC8] = 1;
+    lbl_8039A000[0x96] = 1;
+    lbl_8039A000[0xAC] = 1;
+    lbl_8039A000[0x97] = 1;
+    lbl_8039A000[0x99] = 1;
+    lbl_8039A000[0xA8] = 1;
+    lbl_8039A000[0x9D] = 1;
+    lbl_8039A000[0x9E] = 1;
+    lbl_8039A000[0xA0] = 1;
+    lbl_8039A000[0x98] = 1;
+    lbl_8039A000[0x9C] = 1;
+    lbl_8039A000[0xB2] = 1;
+    lbl_8039A000[0xB4] = 1;
+    lbl_8039A000[0xB5] = 1;
+    lbl_8039A000[0xAD] = 1;
+    lbl_8039A000[0x9A] = 1;
+    lbl_8039A000[0x9B] = 1;
+    lbl_8039A000[0xA6] = 1;
+    lbl_8039A000[0xA9] = 1;
+    lbl_8039A000[0xAE] = 1;
+    lbl_8039A000[0xA3] = 1;
+    lbl_8039A000[0xCE] = 1;
+    lbl_8039A000[0xCF] = 1;
+    lbl_8039A000[0x82] = 1;
+    lbl_8039A000[0x81] = 1;
+    lbl_8039A000[0x6C] = 1;
+    lbl_8039A000[0x6F] = 1;
+    lbl_8039A000[0x70] = 1;
+    lbl_8039A000[0x3C] = 1;
+    lbl_8039A000[0x3D] = 1;
+    lbl_8039A000[0x47] = 1;
+    lbl_8039A000[0x44] = 1;
+    lbl_8039A000[0x4A] = 1;
+    lbl_8039A000[0x3E] = 1;
+    lbl_8039A000[0x41] = 1;
+    lbl_8039A000[0x3F] = 1;
+    lbl_8039A000[0x56] = 1;
+    lbl_8039A000[0x55] = 1;
+    lbl_8039A000[0x4E] = 1;
+    lbl_8039A000[0x4F] = 1;
+    lbl_8039A000[0x14] = 1;
     lbl_8049D5B0 += 0x2E;
 }
 #pragma dont_inline reset
@@ -647,7 +625,8 @@ void fn_80091A58(s32 arg0) {
     s32 sp8;
 
     if (fn_8009185C((u32) ((u32) arg0), (u32 *) (&spC), (s32 *) (&sp8)) == 0) {
-        { s8 *p = (s8 *) &lbl_80395728; p[spC + 0xCF8] &= ~(1 << sp8); }
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock0[spC] &= ~(1 << sp8);
         fn_80091940((s32) (arg0));
     }
 }
@@ -662,8 +641,8 @@ s32 fn_80091884(s32 arg0) {
         return (s32) (0);
     }
     {
-    S_91884 *t = (S_91884 *) &lbl_80395728;
-    return (s32) ((1 << sp8) & t->a[spC]);
+    GameProgress *t = &lbl_80395728;
+    return (s32) ((1 << sp8) & t->options.unlock1[spC]);
     }
 }
 #pragma dont_inline reset
@@ -677,8 +656,8 @@ s32 fn_8009199C(s32 arg0) {
         return (s32) (0);
     }
     {
-    S_fn_8009199C *t = (S_fn_8009199C *) &lbl_80395728;
-    return (s32) ((1 << sp8) & t->a[spC]);
+    GameProgress *t = &lbl_80395728;
+    return (s32) ((1 << sp8) & t->options.unlock0[spC]);
     }
 }
 #pragma dont_inline reset
@@ -692,8 +671,8 @@ s32 fn_80091AF0(s32 arg0) {
         return (s32) (0);
     }
     {
-    S_fn_80091AF0 *t = (S_fn_80091AF0 *) &lbl_80395728;
-    return (s32) ((1 << sp8) & t->a[spC]);
+    GameProgress *t = &lbl_80395728;
+    return (s32) ((1 << sp8) & t->options.unlock2[spC]);
     }
 }
 #pragma dont_inline reset
@@ -707,8 +686,8 @@ s32 fn_80091C30(s32 arg0) {
         return (s32) (0);
     }
     {
-    S_fn_80091C30 *t = (S_fn_80091C30 *) &lbl_80395728;
-    return (s32) ((1 << sp8) & t->a[spC]);
+    GameProgress *t = &lbl_80395728;
+    return (s32) ((1 << sp8) & t->options.unlock3[spC]);
     }
 }
 #pragma dont_inline reset
@@ -722,8 +701,8 @@ s32 fn_80091D70(s32 arg0) {
         return (s32) (0);
     }
     {
-    S_fn_80091D70 *t = (S_fn_80091D70 *) &lbl_80395728;
-    return (s32) ((1 << sp8) & t->a[spC]);
+    GameProgress *t = &lbl_80395728;
+    return (s32) ((1 << sp8) & t->options.unlock4[spC]);
     }
 }
 #pragma dont_inline reset
@@ -734,8 +713,8 @@ void fn_800918E4(s32 arg0) {
     s32 sp8;
 
     if (fn_8009185C((u32) arg0, &spC, &sp8) == 0) {
-        S_91884 *t = (S_91884 *) &lbl_80395728;
-        t->a[spC] |=(1 << sp8);
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock1[spC] |=(1 << sp8);
     }
 }
 
@@ -744,8 +723,8 @@ void fn_80091940(s32 arg0) {
     s32 sp8;
 
     if (fn_8009185C((u32) arg0, &spC, &sp8) == 0) {
-        S_91884 *t = (S_91884 *) &lbl_80395728;
-        t->a[spC] &= ~(1 << sp8);
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock1[spC] &= ~(1 << sp8);
     }
 }
 
@@ -754,8 +733,8 @@ void fn_800919FC(s32 arg0) {
     s32 sp8;
 
     if (fn_8009185C((u32) arg0, &spC, &sp8) == 0) {
-        S_fn_8009199C *t = (S_fn_8009199C *) &lbl_80395728;
-        t->a[spC] |=(1 << sp8);
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock0[spC] |=(1 << sp8);
     }
 }
 
@@ -764,8 +743,8 @@ void fn_80091B50(s32 arg0) {
     s32 sp8;
 
     if (fn_80091AC8((u32) arg0, &spC, &sp8) == 0) {
-        S_fn_80091AF0 *t = (S_fn_80091AF0 *) &lbl_80395728;
-        t->a[spC] |=(1 << sp8);
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock2[spC] |=(1 << sp8);
     }
 }
 
@@ -774,8 +753,8 @@ void fn_80091BAC(s32 arg0) {
     s32 sp8;
 
     if (fn_80091AC8((u32) arg0, &spC, &sp8) == 0) {
-        S_fn_80091AF0 *t = (S_fn_80091AF0 *) &lbl_80395728;
-        t->a[spC] &= ~(1 << sp8);
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock2[spC] &= ~(1 << sp8);
     }
 }
 
@@ -784,8 +763,8 @@ void fn_80091C90(s32 arg0) {
     s32 sp8;
 
     if (fn_80091C08((u32) arg0, &spC, &sp8) == 0) {
-        S_fn_80091C30 *t = (S_fn_80091C30 *) &lbl_80395728;
-        t->a[spC] |=(1 << sp8);
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock3[spC] |=(1 << sp8);
     }
 }
 
@@ -794,8 +773,8 @@ void fn_80091CEC(s32 arg0) {
     s32 sp8;
 
     if (fn_80091C08((u32) arg0, &spC, &sp8) == 0) {
-        S_fn_80091C30 *t = (S_fn_80091C30 *) &lbl_80395728;
-        t->a[spC] &= ~(1 << sp8);
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock3[spC] &= ~(1 << sp8);
     }
 }
 
@@ -804,8 +783,8 @@ void fn_80091DD0(s32 arg0) {
     s32 sp8;
 
     if (fn_80091D48((u32) arg0, &spC, &sp8) == 0) {
-        S_fn_80091D70 *t = (S_fn_80091D70 *) &lbl_80395728;
-        t->a[spC] |=(1 << sp8);
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock4[spC] |=(1 << sp8);
     }
 }
 
@@ -814,8 +793,8 @@ void fn_80091E2C(s32 arg0) {
     s32 sp8;
 
     if (fn_80091D48((u32) arg0, &spC, &sp8) == 0) {
-        S_fn_80091D70 *t = (S_fn_80091D70 *) &lbl_80395728;
-        t->a[spC] &= ~(1 << sp8);
+        GameProgress *t = &lbl_80395728;
+        t->options.unlock4[spC] &= ~(1 << sp8);
     }
 }
 #pragma dont_inline reset
@@ -991,7 +970,7 @@ f32 fn_80092080(void) {
         count++;
         score = 0;
         for (j = 0; j < 10; j++) {
-            rank = ((S_92080 *) &lbl_80395728)->ranks[i].rank[j];
+            rank = lbl_80395728.records.ranks[i].rank[j];
             if (rank == 0) score += 7;
             if (rank == 1) score += 6;
             if (rank == 2) score += 5;
@@ -1215,7 +1194,7 @@ void fn_80094228(s32 arg0) {
         if (lbl_80395728.unk_C10 > lbl_8034C3F8[0]) {
             fn_80091B50(0x4D);
         }
-        lbl_80395728.unk_10C4[lbl_80395728.unk_28]++;
+        lbl_80395728.records.unk_EC[lbl_80395728.slots[0].unk_10]++;
         break;
     case 4:
         if (lbl_80395728.unk_C18 < 10) break;
@@ -1227,7 +1206,7 @@ void fn_80094228(s32 arg0) {
             fn_80091B50(0x4F);
         }
         if (lbl_80395728.unk_C14 <= 28800) {
-            switch (lbl_80395728.unk_28) {
+            switch (lbl_80395728.slots[0].unk_10) {
             case 1:
                 fn_80091B50(0x50);
                 break;
@@ -1385,7 +1364,7 @@ void fn_80094228(s32 arg0) {
         if (lbl_80395728.unk_C18 > lbl_8034C448[0]) {
             fn_80091B50(0x83);
         }
-        if (lbl_80395728.unk_CB0 == 2 && lbl_80395728.unk_C18 >= 30) {
+        if (lbl_80395728.options.unk_18 == 2 && lbl_80395728.unk_C18 >= 30) {
             fn_80091B50(0x84);
         }
         break;
@@ -1415,7 +1394,7 @@ void fn_80094228(s32 arg0) {
     case 18:
         a = lbl_80390580.unk_2C;
         if (a != 0) {
-            fn_80091B50(lbl_80395728.unk_CAC + (a - 1) * 4);
+            fn_80091B50(lbl_80395728.options.unk_14 + (a - 1) * 4);
         }
         break;
     }

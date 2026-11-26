@@ -2,38 +2,20 @@
 #define ZKO_EYE_TYPES_H
 
 #include "types.h"
-#include "rvl_mtx.h"
-#include "model.h"
+#include "eye_chain.h"
 
-/* Par de nodos padre/hijo con la matriz mundial actual y la del cuadro anterior. */
-struct ZkoEyeJoint {
-    ModelNodeXform* parent;
-    GlibModelNode *parentData;
-    ModelNodeXform* node;
-    GlibModelNode *nodeData;
-    Mtx current;
-    Mtx previous;
-};
-
+/* Single-node chain with a blend offset. */
 struct ZkoEyeTrack {
-    ZkoEyeJoint joint;
+    EyeChain<1> joint;
     f32 offset;
 };
 
-/* Nodo base y tres nodos consultados para corregir el desplazamiento. */
-struct ZkoEyeChain {
-    ModelNodeXform* root;
-    GlibModelNode *rootData;
-    ModelNodeXform* nodes[3];
-    GlibModelNode *nodeData[3];
-};
-
-/* Bloque de trabajo de 0x1B0 bytes asociado al recurso 0x5A del personaje. */
+/* Work block of the zko eye controller (0x1B0 bytes, resource 0x5A of the character). */
 struct ZkoEyeWork {
-    u8 unknown_00[0x18];
-    ZkoEyeTrack tracks[2];
-    ZkoEyeJoint primary;
-    ZkoEyeChain chains[2];
+    EyeWorkHeader header;
+    ZkoEyeTrack tracks[2];      /* 0x018 */
+    EyeChain<1> primary;        /* 0x100 */
+    EyeNodeChain<3> chains[2];  /* 0x170 */
 };
 
 #endif

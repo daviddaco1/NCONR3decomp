@@ -2,23 +2,16 @@
 #define ITA_EYE_TYPES_H
 
 #include "types.h"
-#include "model.h"
+#include "eye_chain.h"
 
-struct ItaEyeNode;
-
-/* Raiz y cuatro nodos con matrices actuales y del cuadro anterior. */
-struct ItaEyeChain {
-    ItaEyeNode* root;
-    GlibModelNode *rootData;
-    ItaEyeNode* nodes[4];
-    GlibModelNode *nodeData[4];
-    f32 current[4][3][4];
-    f32 previous[4][3][4];
-};
-
+/* Work block of the ita eye controller (0xC60 bytes, allocated from the model heap). */
 struct ItaEyeWork {
-    u8 reserved[0x18];
-    ItaEyeChain chains[6];
+    EyeWorkHeader header;
+    EyeChain<4> chains[6];      /* 0x018 */
+    EyeNodeChain<3> links[2];   /* 0xA08 */
+    EyeChain<5> fan;            /* 0xA48 */
+    ModelNodeXform *anchor;     /* 0xC58 */
+    GlibModelNode *anchorData;  /* 0xC5C */
 };
 
 #endif

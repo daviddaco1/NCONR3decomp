@@ -16,6 +16,17 @@ struct CharaHitEntry {
 };
 struct Chara;
 struct CharaTeam;
+/* Link of a character group list (head at Chara::group). */
+struct CharaLink {
+    Chara *chara;
+    CharaLink *prev;
+    CharaLink *next;
+};
+/* Character slot table entry (lbl_803906E0, 25 entries). */
+struct CharaSlot {
+    u8 used;
+    Chara *chara;
+};
 struct CharaTeamNode {
     Chara *chara;
     u8 pad_4[0x8];
@@ -32,6 +43,7 @@ struct CharaMotion {
     f32 speed;
     u8 pad_14[0x8];
     CharaMotion *next;
+    s32 drawParameter; // 0x20
 };
 struct CamCtrl;
 struct CamTcgList;
@@ -130,12 +142,15 @@ struct CharaMoveSet {
 };
 struct Chara {
     u32 flags;
-    s32 index;
-    u8 pad_8[8];
-    s32 type;
-    u8 pad_14[4];
-    u32 unk_18;
-    u8 pad_1C[0x34];
+    s32 index;          // 0x04: slot in lbl_803906E0
+    s32 unk_8;          // 0x08: player number
+    s32 unk_C;
+    s32 type;           // 0x10: team
+    s32 unk_14;
+    u32 unk_18;         // 0x18: character id
+    u8 pad_1C[0x20];
+    s32 unk_3C;
+    u8 pad_40[0x10];
     u32 state;
     u32 state2;
     u32 unk_58;
@@ -148,18 +163,21 @@ struct Chara {
     u32 unk_74;
     u32 unk_78;
     s32 unk_7C;
-    u8 pad_80[0x4];
+    u32 unk_80;         // 0x80: mask of characters already met
     Vec pos;
     Vec prevPos;
-    u8 pad_9C[0x4];
+    f32 unk_9C;
     f32 rotY;
-    u8 pad_A4[0x1C];
+    u8 pad_A4[0x8];
+    s32 targetSlot;     // 0xAC: index of link
+    u8 pad_B0[0x10];
     u32 unk_C0;
     u8 pad_C4[0x28];
     f32 unk_EC;
     f32 unk_F0;
     f32 unk_F4;
-    u8 pad_F8[0x34];
+    f32 unk_F8;
+    u8 pad_FC[0x30];
     f32 unk_12C;
     f32 unk_130;
     s32 unk_134;
@@ -172,7 +190,9 @@ struct Chara {
     u8 pad_154[0x4];
     s32 unk_158;
     s32 unk_15C;
-    u8 unk_160[0x844];
+    u8 unk_160[0x1C];
+    u32 unk_17C;
+    u8 pad_180[0x824];
     f32 unk_9A4;
     u8 pad_9A8[0x4];
     s32 unk_9AC;
@@ -199,11 +219,13 @@ struct Chara {
     s32 unk_A04;
     s32 unk_A08;
     f32 unk_A0C;
-    u8 pad_A10[0x10];
+    s32 unk_A10;
+    u8 pad_A14[0xC];
     f32 groundY;
     u8 pad_A24[0x170];
     u32 unk_B94;
-    u8 pad_B98[0x84C];
+    u32 unk_B98;
+    u8 pad_B9C[0x848];
     s32 unk_13E4;
     s32 unk_13E8;
     s32 unk_13EC;
@@ -227,21 +249,31 @@ struct Chara {
     u8 pad_3790[0x34];
     CharaHitEntry *hitList;
     u8 pad_37C8[0x8C];
-    Chara *link;
-    u8 pad_3858[0xC];
+    Chara *link;        // 0x3854: target
+    s32 unk_3858;
+    s32 unk_385C;
+    s32 unk_3860;
     Chara *unk_3864;
-    u8 pad_3868[0x10];
+    s32 unk_3868;
+    s32 unk_386C;
+    s32 unk_3870;
+    s32 unk_3874;
     CharaGrab *grab;
-    u8 pad_387C[0x4];
+    f32 unk_387C;       // 0x387C: distance to grab position
     f32 unk_3880;
     Vec unk_3884;
     f32 unk_3890;
-    u8 pad_3894[0x2C];
+    Vec unk_3894;
+    u8 pad_38A0[0x20];
     s32 unk_38C0;
     s32 unk_38C4;
     u32 unk_38C8;
-    u8 pad_38CC[0x40];
-    CharaTeam *team;
+    s32 unk_38CC;
+    s32 unk_38D0;
+    s32 unk_38D4;
+    u8 pad_38D8[0x30];
+    CharaLink *group;   // 0x3908
+    CharaTeam *team;    // 0x390C
 };
 
 #endif

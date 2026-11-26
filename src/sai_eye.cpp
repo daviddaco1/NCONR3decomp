@@ -89,134 +89,132 @@ void fn_800BCC98(ModelObject *arg0, s32 arg1) {
 
 s32 fn_800BCCA0(ModelObject *arg0, s32 arg1, s8 *arg2) {
     s8 *temp_r3;
-    s8 *var_r31;
     SaiEyeWork *work;
 
-    var_r31 = (s8 *) (arg2);
+    work = (SaiEyeWork *) (arg2);
     temp_r3 = (s8 *) (fn_800F5B78((s8 *) (arg0), (s32) (0x14), (s32) (0)));
     if (temp_r3 == NULL) {
-        var_r31 = (s8 *) (var_r31 ? var_r31 : fn_80170E2C((s32) (arg0->heap), (s32) (0xE08), (s32) (0)));
-        memset((s32) (var_r31), (s32) (0), (s32) (0xE08));
-        work = (SaiEyeWork *) var_r31;
-        work->chains[0].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (6)));
+        work = work ? work : (SaiEyeWork *) fn_80170E2C((s32) (arg0->heap), (s32) (0xE08), (s32) (0));
+        memset((s32) (work), (s32) (0), (s32) (0xE08));
+        work->chains[0].root = fn_8018149C(arg0, (s32) (6));
         work->chains[0].rootData = fn_80181504(arg0, (s32) (6));
-        work->chains[0].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA0)));
-        work->chains[0].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA1)));
-        work->chains[0].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA2)));
+        work->chains[0].nodes[0] = fn_8018149C(arg0, (s32) (0xA0));
+        work->chains[0].nodes[1] = fn_8018149C(arg0, (s32) (0xA1));
+        work->chains[0].nodes[2] = fn_8018149C(arg0, (s32) (0xA2));
         work->chains[0].nodeData[0] = fn_80181504(arg0, (s32) (0xA0));
         work->chains[0].nodeData[1] = fn_80181504(arg0, (s32) (0xA1));
         work->chains[0].nodeData[2] = fn_80181504(arg0, (s32) (0xA2));
         fn_8017375C((s32) (work->chains[0].current), (s32) (work->chains[0].rootData->worldMtx), (s32) (work->chains[0].nodes[0]->transform));
         fn_801734E4((s32) (work->chains[0].previous), (s32) (work->chains[0].current));
-        work->chains[1].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (6)));
+        work->chains[1].root = fn_8018149C(arg0, (s32) (6));
         work->chains[1].rootData = fn_80181504(arg0, (s32) (6));
-        work->chains[1].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA3)));
-        work->chains[1].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA4)));
-        work->chains[1].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA5)));
+        work->chains[1].nodes[0] = fn_8018149C(arg0, (s32) (0xA3));
+        work->chains[1].nodes[1] = fn_8018149C(arg0, (s32) (0xA4));
+        work->chains[1].nodes[2] = fn_8018149C(arg0, (s32) (0xA5));
         work->chains[1].nodeData[0] = fn_80181504(arg0, (s32) (0xA3));
         work->chains[1].nodeData[1] = fn_80181504(arg0, (s32) (0xA4));
         work->chains[1].nodeData[2] = fn_80181504(arg0, (s32) (0xA5));
         fn_8017375C((s32) (work->chains[1].current), (s32) (work->chains[1].rootData->worldMtx), (s32) (work->chains[1].nodes[0]->transform));
         fn_801734E4((s32) (work->chains[1].previous), (s32) (work->chains[1].current));
-        work->chains[2].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (6)));
+        work->chains[2].root = fn_8018149C(arg0, (s32) (6));
         work->chains[2].rootData = fn_80181504(arg0, (s32) (6));
-        work->chains[2].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA6)));
-        work->chains[2].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA7)));
-        work->chains[2].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA8)));
+        work->chains[2].nodes[0] = fn_8018149C(arg0, (s32) (0xA6));
+        work->chains[2].nodes[1] = fn_8018149C(arg0, (s32) (0xA7));
+        work->chains[2].nodes[2] = fn_8018149C(arg0, (s32) (0xA8));
         work->chains[2].nodeData[0] = fn_80181504(arg0, (s32) (0xA6));
         work->chains[2].nodeData[1] = fn_80181504(arg0, (s32) (0xA7));
         work->chains[2].nodeData[2] = fn_80181504(arg0, (s32) (0xA8));
         fn_8017375C((s32) (work->chains[2].current), (s32) (work->chains[2].rootData->worldMtx), (s32) (work->chains[2].nodes[0]->transform));
         fn_801734E4((s32) (work->chains[2].previous), (s32) (work->chains[2].current));
-        work->quadChains[0].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (3)));
+        work->quadChains[0].root = fn_8018149C(arg0, (s32) (3));
         work->quadChains[0].rootData = fn_80181504(arg0, (s32) (3));
-        work->quadChains[0].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xAF)));
-        work->quadChains[0].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB0)));
-        work->quadChains[0].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB1)));
-        work->quadChains[0].nodes[3] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB2)));
+        work->quadChains[0].nodes[0] = fn_8018149C(arg0, (s32) (0xAF));
+        work->quadChains[0].nodes[1] = fn_8018149C(arg0, (s32) (0xB0));
+        work->quadChains[0].nodes[2] = fn_8018149C(arg0, (s32) (0xB1));
+        work->quadChains[0].nodes[3] = fn_8018149C(arg0, (s32) (0xB2));
         work->quadChains[0].nodeData[0] = fn_80181504(arg0, (s32) (0xAF));
         work->quadChains[0].nodeData[1] = fn_80181504(arg0, (s32) (0xB0));
         work->quadChains[0].nodeData[2] = fn_80181504(arg0, (s32) (0xB1));
         work->quadChains[0].nodeData[3] = fn_80181504(arg0, (s32) (0xB2));
         fn_8017375C((s32) (work->quadChains[0].current), (s32) (work->quadChains[0].rootData->worldMtx), (s32) (work->quadChains[0].nodes[0]->transform));
         fn_801734E4((s32) (work->quadChains[0].previous), (s32) (work->quadChains[0].current));
-        work->quadChains[1].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (3)));
+        work->quadChains[1].root = fn_8018149C(arg0, (s32) (3));
         work->quadChains[1].rootData = fn_80181504(arg0, (s32) (3));
-        work->quadChains[1].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xA9)));
-        work->quadChains[1].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xAA)));
-        work->quadChains[1].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xAB)));
-        work->quadChains[1].nodes[3] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xAE)));
+        work->quadChains[1].nodes[0] = fn_8018149C(arg0, (s32) (0xA9));
+        work->quadChains[1].nodes[1] = fn_8018149C(arg0, (s32) (0xAA));
+        work->quadChains[1].nodes[2] = fn_8018149C(arg0, (s32) (0xAB));
+        work->quadChains[1].nodes[3] = fn_8018149C(arg0, (s32) (0xAE));
         work->quadChains[1].nodeData[0] = fn_80181504(arg0, (s32) (0xA9));
         work->quadChains[1].nodeData[1] = fn_80181504(arg0, (s32) (0xAA));
         work->quadChains[1].nodeData[2] = fn_80181504(arg0, (s32) (0xAB));
         work->quadChains[1].nodeData[3] = fn_80181504(arg0, (s32) (0xAE));
         fn_8017375C((s32) (work->quadChains[1].current), (s32) (work->quadChains[1].rootData->worldMtx), (s32) (work->quadChains[1].nodes[0]->transform));
         fn_801734E4((s32) (work->quadChains[1].previous), (s32) (work->quadChains[1].current));
-        work->quadChains[2].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (3)));
+        work->quadChains[2].root = fn_8018149C(arg0, (s32) (3));
         work->quadChains[2].rootData = fn_80181504(arg0, (s32) (3));
-        work->quadChains[2].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB3)));
-        work->quadChains[2].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB4)));
-        work->quadChains[2].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB5)));
-        work->quadChains[2].nodes[3] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB6)));
+        work->quadChains[2].nodes[0] = fn_8018149C(arg0, (s32) (0xB3));
+        work->quadChains[2].nodes[1] = fn_8018149C(arg0, (s32) (0xB4));
+        work->quadChains[2].nodes[2] = fn_8018149C(arg0, (s32) (0xB5));
+        work->quadChains[2].nodes[3] = fn_8018149C(arg0, (s32) (0xB6));
         work->quadChains[2].nodeData[0] = fn_80181504(arg0, (s32) (0xB3));
         work->quadChains[2].nodeData[1] = fn_80181504(arg0, (s32) (0xB4));
         work->quadChains[2].nodeData[2] = fn_80181504(arg0, (s32) (0xB5));
         work->quadChains[2].nodeData[3] = fn_80181504(arg0, (s32) (0xB6));
         fn_8017375C((s32) (work->quadChains[2].current), (s32) (work->quadChains[2].rootData->worldMtx), (s32) (work->quadChains[2].nodes[0]->transform));
         fn_801734E4((s32) (work->quadChains[2].previous), (s32) (work->quadChains[2].current));
-        work->quadChains[3].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (3)));
+        work->quadChains[3].root = fn_8018149C(arg0, (s32) (3));
         work->quadChains[3].rootData = fn_80181504(arg0, (s32) (3));
-        work->quadChains[3].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xBB)));
-        work->quadChains[3].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xBC)));
-        work->quadChains[3].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xBD)));
-        work->quadChains[3].nodes[3] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xBE)));
+        work->quadChains[3].nodes[0] = fn_8018149C(arg0, (s32) (0xBB));
+        work->quadChains[3].nodes[1] = fn_8018149C(arg0, (s32) (0xBC));
+        work->quadChains[3].nodes[2] = fn_8018149C(arg0, (s32) (0xBD));
+        work->quadChains[3].nodes[3] = fn_8018149C(arg0, (s32) (0xBE));
         work->quadChains[3].nodeData[0] = fn_80181504(arg0, (s32) (0xBB));
         work->quadChains[3].nodeData[1] = fn_80181504(arg0, (s32) (0xBC));
         work->quadChains[3].nodeData[2] = fn_80181504(arg0, (s32) (0xBD));
         work->quadChains[3].nodeData[3] = fn_80181504(arg0, (s32) (0xBE));
         fn_8017375C((s32) (work->quadChains[3].current), (s32) (work->quadChains[3].rootData->worldMtx), (s32) (work->quadChains[3].nodes[0]->transform));
         fn_801734E4((s32) (work->quadChains[3].previous), (s32) (work->quadChains[3].current));
-        work->quadChains[4].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (3)));
+        work->quadChains[4].root = fn_8018149C(arg0, (s32) (3));
         work->quadChains[4].rootData = fn_80181504(arg0, (s32) (3));
-        work->quadChains[4].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB7)));
-        work->quadChains[4].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB8)));
-        work->quadChains[4].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xB9)));
-        work->quadChains[4].nodes[3] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xBA)));
+        work->quadChains[4].nodes[0] = fn_8018149C(arg0, (s32) (0xB7));
+        work->quadChains[4].nodes[1] = fn_8018149C(arg0, (s32) (0xB8));
+        work->quadChains[4].nodes[2] = fn_8018149C(arg0, (s32) (0xB9));
+        work->quadChains[4].nodes[3] = fn_8018149C(arg0, (s32) (0xBA));
         work->quadChains[4].nodeData[0] = fn_80181504(arg0, (s32) (0xB7));
         work->quadChains[4].nodeData[1] = fn_80181504(arg0, (s32) (0xB8));
         work->quadChains[4].nodeData[2] = fn_80181504(arg0, (s32) (0xB9));
         work->quadChains[4].nodeData[3] = fn_80181504(arg0, (s32) (0xBA));
         fn_8017375C((s32) (work->quadChains[4].current), (s32) (work->quadChains[4].rootData->worldMtx), (s32) (work->quadChains[4].nodes[0]->transform));
         fn_801734E4((s32) (work->quadChains[4].previous), (s32) (work->quadChains[4].current));
-        work->quadChains[5].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (3)));
+        work->quadChains[5].root = fn_8018149C(arg0, (s32) (3));
         work->quadChains[5].rootData = fn_80181504(arg0, (s32) (3));
-        work->quadChains[5].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xBF)));
-        work->quadChains[5].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xC0)));
-        work->quadChains[5].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xC1)));
-        work->quadChains[5].nodes[3] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xC2)));
+        work->quadChains[5].nodes[0] = fn_8018149C(arg0, (s32) (0xBF));
+        work->quadChains[5].nodes[1] = fn_8018149C(arg0, (s32) (0xC0));
+        work->quadChains[5].nodes[2] = fn_8018149C(arg0, (s32) (0xC1));
+        work->quadChains[5].nodes[3] = fn_8018149C(arg0, (s32) (0xC2));
         work->quadChains[5].nodeData[0] = fn_80181504(arg0, (s32) (0xBF));
         work->quadChains[5].nodeData[1] = fn_80181504(arg0, (s32) (0xC0));
         work->quadChains[5].nodeData[2] = fn_80181504(arg0, (s32) (0xC1));
         work->quadChains[5].nodeData[3] = fn_80181504(arg0, (s32) (0xC2));
         fn_8017375C((s32) (work->quadChains[5].current), (s32) (work->quadChains[5].rootData->worldMtx), (s32) (work->quadChains[5].nodes[0]->transform));
         fn_801734E4((s32) (work->quadChains[5].previous), (s32) (work->quadChains[5].current));
-        work->nodeChains[0].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (3)));
+        work->nodeChains[0].root = fn_8018149C(arg0, (s32) (3));
         work->nodeChains[0].rootData = fn_80181504(arg0, (s32) (3));
-        work->nodeChains[0].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0x12)));
-        work->nodeChains[0].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0x13)));
-        work->nodeChains[0].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0x14)));
+        work->nodeChains[0].nodes[0] = fn_8018149C(arg0, (s32) (0x12));
+        work->nodeChains[0].nodes[1] = fn_8018149C(arg0, (s32) (0x13));
+        work->nodeChains[0].nodes[2] = fn_8018149C(arg0, (s32) (0x14));
         work->nodeChains[0].nodeData[0] = fn_80181504(arg0, (s32) (0x12));
         work->nodeChains[0].nodeData[1] = fn_80181504(arg0, (s32) (0x13));
         work->nodeChains[0].nodeData[2] = fn_80181504(arg0, (s32) (0x14));
-        work->nodeChains[1].root = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (3)));
+        work->nodeChains[1].root = fn_8018149C(arg0, (s32) (3));
         work->nodeChains[1].rootData = fn_80181504(arg0, (s32) (3));
-        work->nodeChains[1].nodes[0] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0xF)));
-        work->nodeChains[1].nodes[1] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0x10)));
-        work->nodeChains[1].nodes[2] = (ModelNodeXform *) (fn_8018149C(arg0, (s32) (0x11)));
+        work->nodeChains[1].nodes[0] = fn_8018149C(arg0, (s32) (0xF));
+        work->nodeChains[1].nodes[1] = fn_8018149C(arg0, (s32) (0x10));
+        work->nodeChains[1].nodes[2] = fn_8018149C(arg0, (s32) (0x11));
         work->nodeChains[1].nodeData[0] = fn_80181504(arg0, (s32) (0xF));
         work->nodeChains[1].nodeData[1] = fn_80181504(arg0, (s32) (0x10));
         work->nodeChains[1].nodeData[2] = fn_80181504(arg0, (s32) (0x11));
-        fn_800F5B14((s8 *) (arg0), (s8 *) (var_r31), (s32) (0x14), (s32) (0));
+        fn_800F5B14((s8 *) (arg0), (s8 *) (work), (s32) (0x14), (s32) (0));
         return (s32) (0);
     }
     return (s32) (fn_800BD4CC((s32) (arg0), (s32) (arg1), (s32) (temp_r3)));
@@ -240,7 +238,7 @@ s32 fn_800C0B0C(s32 arg0, SaiEyeWork *arg1, s32 arg2, f32 *arg3, f32 *arg4, s32 
     f32 temp_f27;
     f32 temp_f26;
     f32 temp_f25;
-    s32 var_r31;
+    s32 work;
     ModelNodeXform **temp_r4_3;
 
     fn_80020D20((s32 *) (&sp60), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
@@ -249,7 +247,7 @@ s32 fn_800C0B0C(s32 arg0, SaiEyeWork *arg1, s32 arg2, f32 *arg3, f32 *arg4, s32 
     fn_80020D20((s32 *) (&sp30), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp20), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp10), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
-    var_r31 = (s32) (0);
+    work = (s32) (0);
     temp_f25 = lbl_8049F910[1];
     temp_f26 = lbl_8049F910[9];
     temp_f28 = lbl_8049F910[12];
@@ -258,17 +256,17 @@ s32 fn_800C0B0C(s32 arg0, SaiEyeWork *arg1, s32 arg2, f32 *arg3, f32 *arg4, s32 
     temp_f31 = lbl_8049F910[19];
     temp_f27 = lbl_8049F910[33];
     do {
-        if (var_r31 == 0) {
-            fn_801734E4((s32) (arg1->chains[0].previous[var_r31]), (s32) (arg1->chains[0].current[var_r31]));
-            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[0].rootData->worldMtx), (s32) (arg1->chains[0].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->chains[0].current[var_r31]), (s32) (&sp70));
+        if (work == 0) {
+            fn_801734E4((s32) (arg1->chains[0].previous[work]), (s32) (arg1->chains[0].current[work]));
+            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[0].rootData->worldMtx), (s32) (arg1->chains[0].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->chains[0].current[work]), (s32) (&sp70));
         } else {
-            fn_801734E4((s32) (arg1->chains[0].previous[var_r31]), (s32) (arg1->chains[0].current[var_r31]));
-            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[0].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->chains[0].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->chains[0].current[var_r31]), (s32) (&sp70));
+            fn_801734E4((s32) (arg1->chains[0].previous[work]), (s32) (arg1->chains[0].current[work]));
+            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[0].nodeData[(u32) (work - 1)]->worldMtx), (s32) (arg1->chains[0].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->chains[0].current[work]), (s32) (&sp70));
         }
-        fn_80018AF8((s32) (&sp60), (s32) (arg1->chains[0].current[var_r31]), (s32) (arg4));
-        fn_80018AF8((s32) (&sp50), (s32) (arg1->chains[0].previous[var_r31]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp60), (s32) (arg1->chains[0].current[work]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp50), (s32) (arg1->chains[0].previous[work]), (s32) (arg4));
         fn_8001B8B8((s32) (&sp40), (s32) (&sp50), (s32) (&sp60));
         fn_80018B08((s32) (&sp30), (s32) (&sp40), farg0_x);
         fn_80018B00((s32) (&sp30), (s32) (&sp30), (s32) (arg3));
@@ -306,15 +304,15 @@ s32 fn_800C0B0C(s32 arg0, SaiEyeWork *arg1, s32 arg2, f32 *arg3, f32 *arg4, s32 
             }
             break;
         }
-        temp_r4_3 = &arg1->chains[0].nodes[var_r31];
+        temp_r4_3 = &arg1->chains[0].nodes[work];
         (*temp_r4_3)->rotation.x = (f32) (((*temp_r4_3)->rotation.x) + (farg1_x * (sp10.f_0 - ((*temp_r4_3)->rotation.x))));
         (*temp_r4_3)->rotation.y = (f32) (((*temp_r4_3)->rotation.y) + (farg1_x * (sp10.f_4 - ((*temp_r4_3)->rotation.y))));
         (*temp_r4_3)->rotation.z = (f32) (((*temp_r4_3)->rotation.z) + (farg1_x * (sp10.f_8 - ((*temp_r4_3)->rotation.z))));
         (*temp_r4_3)->rotation.w = (f32) (((*temp_r4_3)->rotation.w) + (farg1_x * (sp10.f_C - ((*temp_r4_3)->rotation.w))));
         fn_8001B8B0((s32) (&(*temp_r4_3)->rotation), (s32) (&(*temp_r4_3)->rotation));
-        arg1->chains[0].nodes[var_r31]->flags |= 0xE01;
-        var_r31 += 1;
-    } while (var_r31 < 3);
+        arg1->chains[0].nodes[work]->flags |= 0xE01;
+        work += 1;
+    } while (work < 3);
     return (s32) (1);
 }
 #pragma dont_inline reset
@@ -338,7 +336,7 @@ s32 fn_800C0F40(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     f32 temp_f27;
     f32 temp_f26;
     f32 temp_f25;
-    s32 var_r31;
+    s32 work;
     ModelNodeXform **temp_r4_3;
 
     fn_80020D20((s32 *) (&sp60), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
@@ -347,7 +345,7 @@ s32 fn_800C0F40(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     fn_80020D20((s32 *) (&sp30), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp20), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp10), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
-    var_r31 = (s32) (0);
+    work = (s32) (0);
     temp_f25 = lbl_8049F910[1];
     temp_f26 = lbl_8049F910[9];
     temp_f28 = lbl_8049F910[12];
@@ -356,17 +354,17 @@ s32 fn_800C0F40(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     temp_f31 = lbl_8049F910[10];
     temp_f27 = lbl_8049F910[33];
     do {
-        if (var_r31 == 0) {
-            fn_801734E4((s32) (arg1->chains[1].previous[var_r31]), (s32) (arg1->chains[1].current[var_r31]));
-            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[1].rootData->worldMtx), (s32) (arg1->chains[1].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->chains[1].current[var_r31]), (s32) (&sp70));
+        if (work == 0) {
+            fn_801734E4((s32) (arg1->chains[1].previous[work]), (s32) (arg1->chains[1].current[work]));
+            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[1].rootData->worldMtx), (s32) (arg1->chains[1].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->chains[1].current[work]), (s32) (&sp70));
         } else {
-            fn_801734E4((s32) (arg1->chains[1].previous[var_r31]), (s32) (arg1->chains[1].current[var_r31]));
-            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[1].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->chains[1].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->chains[1].current[var_r31]), (s32) (&sp70));
+            fn_801734E4((s32) (arg1->chains[1].previous[work]), (s32) (arg1->chains[1].current[work]));
+            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[1].nodeData[(u32) (work - 1)]->worldMtx), (s32) (arg1->chains[1].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->chains[1].current[work]), (s32) (&sp70));
         }
-        fn_80018AF8((s32) (&sp60), (s32) (arg1->chains[1].current[var_r31]), (s32) (arg4));
-        fn_80018AF8((s32) (&sp50), (s32) (arg1->chains[1].previous[var_r31]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp60), (s32) (arg1->chains[1].current[work]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp50), (s32) (arg1->chains[1].previous[work]), (s32) (arg4));
         fn_8001B8B8((s32) (&sp40), (s32) (&sp50), (s32) (&sp60));
         fn_80018B08((s32) (&sp30), (s32) (&sp40), farg0_x);
         fn_80018B00((s32) (&sp30), (s32) (&sp30), (s32) (arg3));
@@ -404,15 +402,15 @@ if (sp10.f_0 <= temp_f28) {
             }
                     break;
         }
-        temp_r4_3 = &arg1->chains[1].nodes[var_r31];
+        temp_r4_3 = &arg1->chains[1].nodes[work];
         (*temp_r4_3)->rotation.x = (f32) (((*temp_r4_3)->rotation.x) + (farg1_x * (sp10.f_0 - ((*temp_r4_3)->rotation.x))));
         (*temp_r4_3)->rotation.y = (f32) (((*temp_r4_3)->rotation.y) + (farg1_x * (sp10.f_4 - ((*temp_r4_3)->rotation.y))));
         (*temp_r4_3)->rotation.z = (f32) (((*temp_r4_3)->rotation.z) + (farg1_x * (sp10.f_8 - ((*temp_r4_3)->rotation.z))));
         (*temp_r4_3)->rotation.w = (f32) (((*temp_r4_3)->rotation.w) + (farg1_x * (sp10.f_C - ((*temp_r4_3)->rotation.w))));
         fn_8001B8B0((s32) (&(*temp_r4_3)->rotation), (s32) (&(*temp_r4_3)->rotation));
-        arg1->chains[1].nodes[var_r31]->flags |= 0xE01;
-        var_r31 += 1;
-    } while (var_r31 < 3);
+        arg1->chains[1].nodes[work]->flags |= 0xE01;
+        work += 1;
+    } while (work < 3);
     return (s32) (1);
 }
 #pragma dont_inline reset
@@ -437,7 +435,7 @@ s32 fn_800C1374(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     f32 temp_f26;
     f32 temp_f25;
     f32 temp_f0;
-    s32 var_r31;
+    s32 work;
     ModelNodeXform **temp_r4_3;
 
     fn_80020D20((s32 *) (&sp60), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
@@ -446,7 +444,7 @@ s32 fn_800C1374(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     fn_80020D20((s32 *) (&sp30), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp20), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp10), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
-    var_r31 = (s32) (0);
+    work = (s32) (0);
     temp_f25 = lbl_8049F910[1];
     temp_f26 = lbl_8049F910[9];
     temp_f28 = lbl_8049F910[12];
@@ -455,17 +453,17 @@ s32 fn_800C1374(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     temp_f31 = lbl_8049F910[19];
     temp_f27 = lbl_8049F910[33];
     do {
-        if (var_r31 == 0) {
-            fn_801734E4((s32) (arg1->chains[2].previous[var_r31]), (s32) (arg1->chains[2].current[var_r31]));
-            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[2].rootData->worldMtx), (s32) (arg1->chains[2].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->chains[2].current[var_r31]), (s32) (&sp70));
+        if (work == 0) {
+            fn_801734E4((s32) (arg1->chains[2].previous[work]), (s32) (arg1->chains[2].current[work]));
+            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[2].rootData->worldMtx), (s32) (arg1->chains[2].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->chains[2].current[work]), (s32) (&sp70));
         } else {
-            fn_801734E4((s32) (arg1->chains[2].previous[var_r31]), (s32) (arg1->chains[2].current[var_r31]));
-            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[2].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->chains[2].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->chains[2].current[var_r31]), (s32) (&sp70));
+            fn_801734E4((s32) (arg1->chains[2].previous[work]), (s32) (arg1->chains[2].current[work]));
+            fn_8017375C((s32) (&sp70), (s32) (arg1->chains[2].nodeData[(u32) (work - 1)]->worldMtx), (s32) (arg1->chains[2].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->chains[2].current[work]), (s32) (&sp70));
         }
-        fn_80018AF8((s32) (&sp60), (s32) (arg1->chains[2].current[var_r31]), (s32) (arg4));
-        fn_80018AF8((s32) (&sp50), (s32) (arg1->chains[2].previous[var_r31]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp60), (s32) (arg1->chains[2].current[work]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp50), (s32) (arg1->chains[2].previous[work]), (s32) (arg4));
         fn_8001B8B8((s32) (&sp40), (s32) (&sp50), (s32) (&sp60));
         fn_80018B08((s32) (&sp30), (s32) (&sp40), farg0_x);
         fn_80018B00((s32) (&sp30), (s32) (&sp30), (s32) (arg3));
@@ -505,15 +503,15 @@ if (sp10.f_0 <= temp_f28) {
             }
                     break;
         }
-        temp_r4_3 = &arg1->chains[2].nodes[var_r31];
+        temp_r4_3 = &arg1->chains[2].nodes[work];
         (*temp_r4_3)->rotation.x = (f32) (((*temp_r4_3)->rotation.x) + (farg1_x * (sp10.f_0 - ((*temp_r4_3)->rotation.x))));
         (*temp_r4_3)->rotation.y = (f32) (((*temp_r4_3)->rotation.y) + (farg1_x * (sp10.f_4 - ((*temp_r4_3)->rotation.y))));
         (*temp_r4_3)->rotation.z = (f32) (((*temp_r4_3)->rotation.z) + (farg1_x * (sp10.f_8 - ((*temp_r4_3)->rotation.z))));
         (*temp_r4_3)->rotation.w = (f32) (((*temp_r4_3)->rotation.w) + (farg1_x * (sp10.f_C - ((*temp_r4_3)->rotation.w))));
         fn_8001B8B0((s32) (&(*temp_r4_3)->rotation), (s32) (&(*temp_r4_3)->rotation));
-        arg1->chains[2].nodes[var_r31]->flags |= 0xE01;
-        var_r31 += 1;
-    } while (var_r31 < 3);
+        arg1->chains[2].nodes[work]->flags |= 0xE01;
+        work += 1;
+    } while (work < 3);
     return (s32) (1);
 }
 #pragma dont_inline reset
@@ -550,7 +548,7 @@ s32 fn_800BEAA0(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     f32 temp_f21;
     f32 temp_f20;
     f32 temp_f19;
-    s32 var_r31;
+    s32 work;
     ModelNodeXform **temp_r4_4;
 
     fn_80020D20((s32 *) (&sp80), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
@@ -559,7 +557,7 @@ s32 fn_800BEAA0(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     fn_80020D20((s32 *) (&sp50), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp40), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp20), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
-    var_r31 = (s32) (0);
+    work = (s32) (0);
     temp_f20 = lbl_8049F910[1];
     temp_f21 = lbl_8049F910[26];
     temp_f23 = lbl_8049F910[9];
@@ -574,29 +572,29 @@ s32 fn_800BEAA0(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     temp_f24 = lbl_8049F910[11];
     temp_f22 = lbl_8049F910[12];
     do {
-        fn_80018B0C((s32 *) (&arg1->quadChains[2].nodes[var_r31]->translation), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
-        if (var_r31 == 0) {
-            fn_801734E4((s32) (arg1->quadChains[2].previous[var_r31]), (s32) (arg1->quadChains[2].current[var_r31]));
-            fn_8017375C((s32) (&spC0), (s32) (arg1->quadChains[2].rootData->worldMtx), (s32) (arg1->quadChains[2].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->quadChains[2].current[var_r31]), (s32) (&spC0));
+        fn_80018B0C((s32 *) (&arg1->quadChains[2].nodes[work]->translation), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
+        if (work == 0) {
+            fn_801734E4((s32) (arg1->quadChains[2].previous[work]), (s32) (arg1->quadChains[2].current[work]));
+            fn_8017375C((s32) (&spC0), (s32) (arg1->quadChains[2].rootData->worldMtx), (s32) (arg1->quadChains[2].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->quadChains[2].current[work]), (s32) (&spC0));
         } else {
-            fn_801734E4((s32) (arg1->quadChains[2].previous[var_r31]), (s32) (arg1->quadChains[2].current[var_r31]));
-            if (var_r31 >= 2) {
-                fn_80190874((s8 *) (arg1->quadChains[2].nodes[(u32) (var_r31 - 1)]), (s32) (arg1->quadChains[2].nodeData[(u32) (var_r31 - 1)]));
-                fn_8017375C((s32) (arg1->quadChains[2].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->quadChains[2].nodeData[(u32) (var_r31 - 2)]->worldMtx), (s32) (arg1->quadChains[2].nodes[(u32) (var_r31 - 1)]->baseTransform));
+            fn_801734E4((s32) (arg1->quadChains[2].previous[work]), (s32) (arg1->quadChains[2].current[work]));
+            if (work >= 2) {
+                fn_80190874((s8 *) (arg1->quadChains[2].nodes[(u32) (work - 1)]), (s32) (arg1->quadChains[2].nodeData[(u32) (work - 1)]));
+                fn_8017375C((s32) (arg1->quadChains[2].nodeData[(u32) (work - 1)]->worldMtx), (s32) (arg1->quadChains[2].nodeData[(u32) (work - 2)]->worldMtx), (s32) (arg1->quadChains[2].nodes[(u32) (work - 1)]->baseTransform));
             }
-            fn_8017375C((s32) (&spC0), (s32) (arg1->quadChains[2].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->quadChains[2].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->quadChains[2].current[var_r31]), (s32) (&spC0));
+            fn_8017375C((s32) (&spC0), (s32) (arg1->quadChains[2].nodeData[(u32) (work - 1)]->worldMtx), (s32) (arg1->quadChains[2].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->quadChains[2].current[work]), (s32) (&spC0));
         }
-        fn_80018AF8((s32) (&sp80), (s32) (arg1->quadChains[2].current[var_r31]), (s32) (arg4));
-        fn_80018AF8((s32) (&sp70), (s32) (arg1->quadChains[2].previous[var_r31]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp80), (s32) (arg1->quadChains[2].current[work]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp70), (s32) (arg1->quadChains[2].previous[work]), (s32) (arg4));
         fn_80018AFC((s32) (&sp50), (s32) (&sp70), (s32) (&sp80));
         fn_800515DC((s32) (&sp40), (s32) (&sp50), farg0);
         fn_80018AF4((s32) (&sp40), (s32) (&sp40), (s32) (arg3));
         fn_80173754((s32) (&spF0), (s32) (&spC0));
         fn_80018B04((s32) (&sp20), (s32) (&spF0), (s32) (&sp40));
         fn_800515D8((s32) (&sp20), (s32) (&sp20));
-        switch (var_r31) {
+        switch (work) {
         case 0:
         case 1:
             fn_801734E4((s32) (&sp90), (s32) (arg1->nodeChains[0].nodeData[1]->worldMtx));
@@ -715,15 +713,15 @@ s32 fn_800BEAA0(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
             }
             break;
         }
-        temp_r4_4 = &arg1->quadChains[2].nodes[var_r31];
+        temp_r4_4 = &arg1->quadChains[2].nodes[work];
         (*temp_r4_4)->rotation.x = (f32) (((*temp_r4_4)->rotation.x) + (farg1 * (sp20.f_0 - ((*temp_r4_4)->rotation.x))));
         (*temp_r4_4)->rotation.y = (f32) (((*temp_r4_4)->rotation.y) + (farg1 * (sp20.f_4 - ((*temp_r4_4)->rotation.y))));
         (*temp_r4_4)->rotation.z = (f32) (((*temp_r4_4)->rotation.z) + (farg1 * (sp20.f_8 - ((*temp_r4_4)->rotation.z))));
         (*temp_r4_4)->rotation.w = (f32) (((*temp_r4_4)->rotation.w) + (farg1 * (sp20.f_C - ((*temp_r4_4)->rotation.w))));
         fn_800515D8((s32) (&(*temp_r4_4)->rotation), (s32) (&(*temp_r4_4)->rotation));
-        arg1->quadChains[2].nodes[var_r31]->flags |= 0xE01;
-        var_r31 += 1;
-    } while (var_r31 < 4);
+        arg1->quadChains[2].nodes[work]->flags |= 0xE01;
+        work += 1;
+    } while (work < 4);
     return (s32) (1);
 }
 #pragma dont_inline reset
@@ -761,7 +759,7 @@ s32 fn_800C038C(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     f32 temp_f20;
     f32 temp_f19;
     f32 temp_f18;
-    s32 var_r31;
+    s32 work;
     ModelNodeXform **temp_r4_4;
 
     fn_80020D20((s32 *) (&sp80), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
@@ -770,7 +768,7 @@ s32 fn_800C038C(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     fn_80020D20((s32 *) (&sp50), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp40), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
     fn_80020D20((s32 *) (&sp20), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
-    var_r31 = (s32) (0);
+    work = (s32) (0);
     temp_f19 = lbl_8049F910[1];
     temp_f20 = lbl_8049F910[26];
     temp_f22 = lbl_8049F910[9];
@@ -786,29 +784,29 @@ s32 fn_800C038C(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     temp_f23 = lbl_8049F910[11];
     temp_f21 = lbl_8049F910[12];
     do {
-        fn_80018B0C((s32 *) (&arg1->quadChains[5].nodes[var_r31]->translation), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
-        if (var_r31 == 0) {
-            fn_801734E4((s32) (arg1->quadChains[5].previous[var_r31]), (s32) (arg1->quadChains[5].current[var_r31]));
-            fn_8017375C((s32) (&spC0), (s32) (arg1->quadChains[5].rootData->worldMtx), (s32) (arg1->quadChains[5].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->quadChains[5].current[var_r31]), (s32) (&spC0));
+        fn_80018B0C((s32 *) (&arg1->quadChains[5].nodes[work]->translation), lbl_8049F910[0], lbl_8049F910[0], lbl_8049F910[0]);
+        if (work == 0) {
+            fn_801734E4((s32) (arg1->quadChains[5].previous[work]), (s32) (arg1->quadChains[5].current[work]));
+            fn_8017375C((s32) (&spC0), (s32) (arg1->quadChains[5].rootData->worldMtx), (s32) (arg1->quadChains[5].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->quadChains[5].current[work]), (s32) (&spC0));
         } else {
-            fn_801734E4((s32) (arg1->quadChains[5].previous[var_r31]), (s32) (arg1->quadChains[5].current[var_r31]));
-            if (var_r31 >= 2) {
-                fn_80190874((s8 *) (arg1->quadChains[5].nodes[(u32) (var_r31 - 1)]), (s32) (arg1->quadChains[5].nodeData[(u32) (var_r31 - 1)]));
-                fn_8017375C((s32) (arg1->quadChains[5].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->quadChains[5].nodeData[(u32) (var_r31 - 2)]->worldMtx), (s32) (arg1->quadChains[5].nodes[(u32) (var_r31 - 1)]->baseTransform));
+            fn_801734E4((s32) (arg1->quadChains[5].previous[work]), (s32) (arg1->quadChains[5].current[work]));
+            if (work >= 2) {
+                fn_80190874((s8 *) (arg1->quadChains[5].nodes[(u32) (work - 1)]), (s32) (arg1->quadChains[5].nodeData[(u32) (work - 1)]));
+                fn_8017375C((s32) (arg1->quadChains[5].nodeData[(u32) (work - 1)]->worldMtx), (s32) (arg1->quadChains[5].nodeData[(u32) (work - 2)]->worldMtx), (s32) (arg1->quadChains[5].nodes[(u32) (work - 1)]->baseTransform));
             }
-            fn_8017375C((s32) (&spC0), (s32) (arg1->quadChains[5].nodeData[(u32) (var_r31 - 1)]->worldMtx), (s32) (arg1->quadChains[5].nodes[var_r31]->transform));
-            fn_801734E4((s32) (arg1->quadChains[5].current[var_r31]), (s32) (&spC0));
+            fn_8017375C((s32) (&spC0), (s32) (arg1->quadChains[5].nodeData[(u32) (work - 1)]->worldMtx), (s32) (arg1->quadChains[5].nodes[work]->transform));
+            fn_801734E4((s32) (arg1->quadChains[5].current[work]), (s32) (&spC0));
         }
-        fn_80018AF8((s32) (&sp80), (s32) (arg1->quadChains[5].current[var_r31]), (s32) (arg4));
-        fn_80018AF8((s32) (&sp70), (s32) (arg1->quadChains[5].previous[var_r31]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp80), (s32) (arg1->quadChains[5].current[work]), (s32) (arg4));
+        fn_80018AF8((s32) (&sp70), (s32) (arg1->quadChains[5].previous[work]), (s32) (arg4));
         fn_80018AFC((s32) (&sp50), (s32) (&sp70), (s32) (&sp80));
         fn_800515DC((s32) (&sp40), (s32) (&sp50), farg0);
         fn_80018AF4((s32) (&sp40), (s32) (&sp40), (s32) (arg3));
         fn_80173754((s32) (&spF0), (s32) (&spC0));
         fn_80018B04((s32) (&sp20), (s32) (&spF0), (s32) (&sp40));
         fn_800515D8((s32) (&sp20), (s32) (&sp20));
-        switch (var_r31) {
+        switch (work) {
         case 0:
         case 1:
             fn_801734E4((s32) (&sp90), (s32) (arg1->nodeChains[1].nodeData[1]->worldMtx));
@@ -927,15 +925,15 @@ s32 fn_800C038C(s32 arg0, SaiEyeWork *arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
             }
             break;
         }
-        temp_r4_4 = &arg1->quadChains[5].nodes[var_r31];
+        temp_r4_4 = &arg1->quadChains[5].nodes[work];
         (*temp_r4_4)->rotation.x = (f32) (((*temp_r4_4)->rotation.x) + (farg1 * (sp20.f_0 - ((*temp_r4_4)->rotation.x))));
         (*temp_r4_4)->rotation.y = (f32) (((*temp_r4_4)->rotation.y) + (farg1 * (sp20.f_4 - ((*temp_r4_4)->rotation.y))));
         (*temp_r4_4)->rotation.z = (f32) (((*temp_r4_4)->rotation.z) + (farg1 * (sp20.f_8 - ((*temp_r4_4)->rotation.z))));
         (*temp_r4_4)->rotation.w = (f32) (((*temp_r4_4)->rotation.w) + (farg1 * (sp20.f_C - ((*temp_r4_4)->rotation.w))));
         fn_800515D8((s32) (&(*temp_r4_4)->rotation), (s32) (&(*temp_r4_4)->rotation));
-        arg1->quadChains[5].nodes[var_r31]->flags |= 0xE01;
-        var_r31 += 1;
-    } while (var_r31 < 4);
+        arg1->quadChains[5].nodes[work]->flags |= 0xE01;
+        work += 1;
+    } while (work < 4);
     return (s32) (1);
 }
 #pragma dont_inline reset

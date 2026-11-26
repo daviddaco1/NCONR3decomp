@@ -2,21 +2,14 @@
 #define SSR_EYE_TYPES_H
 
 #include "types.h"
-#include "model.h"
+#include "eye_chain.h"
 
-/* Par de nodos con matrices actual y del cuadro anterior. */
-struct SsrEyePair {
-    s8* root;
-    GlibModelNode *rootData;
-    s8* node;
-    GlibModelNode *nodeData;
-    f32 current[3][4];
-    f32 previous[3][4];
-};
-
+/* Work block of the ssr eye controller (0xD20 bytes, allocated from the model heap). */
 struct SsrEyeWork {
-    u8 reserved[0x18];
-    SsrEyePair pairs[5];
+    EyeWorkHeader header;
+    EyeChain<1> pairs[11];      /* 0x018 */
+    EyeChain<14> fan;           /* 0x4E8 */
+    EyeChain<3> sides[2];       /* 0xAA0 */
 };
 
 #endif

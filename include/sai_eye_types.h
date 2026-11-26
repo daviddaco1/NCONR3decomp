@@ -2,38 +2,15 @@
 #define SAI_EYE_TYPES_H
 
 #include "types.h"
-#include "model.h"
+#include "eye_chain.h"
+#include "eye_ctrl.h"
 
-struct SaiEyeTripleChain {
-    ModelNodeXform* root;
-    GlibModelNode *rootData;
-    ModelNodeXform* nodes[3];
-    GlibModelNode *nodeData[3];
-    f32 current[3][3][4];
-    f32 previous[3][3][4];
-};
-
-struct SaiEyeQuadChain {
-    ModelNodeXform* root;
-    GlibModelNode *rootData;
-    ModelNodeXform* nodes[4];
-    GlibModelNode *nodeData[4];
-    f32 current[4][3][4];
-    f32 previous[4][3][4];
-};
-
-struct ModelNodeXformChain {
-    ModelNodeXform* root;
-    GlibModelNode *rootData;
-    ModelNodeXform* nodes[3];
-    GlibModelNode *nodeData[3];
-};
-
+/* Work block of the sai eye controller (0xE08 bytes, allocated from the model heap). */
 struct SaiEyeWork {
-    u8 unknown_00[0x18];
-    SaiEyeTripleChain chains[3];
-    SaiEyeQuadChain quadChains[6];
-    ModelNodeXformChain nodeChains[2];
+    EyeWorkHeader header;       /* 0x000 */
+    EyeChain<3> chains[3];      /* 0x018 */
+    EyeChain<4> quadChains[6];  /* 0x3D8 */
+    EyeNodeChain<3> nodeChains[2]; /* 0xDC8 */
 };
 
 #endif

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "model.h"
+#include "eye_ctrl.h"
 
 /* Par de nodos padre/hijo con la matriz mundial actual y la del cuadro anterior. */
 struct KgrEyeJoint {
@@ -20,7 +21,7 @@ struct KgrEyeJoint {
  * (0-2, 3-5, 9-10, 11-12, 13-14, 15-16); 6, 7 y 8 son independientes.
  */
 struct KgrEyeWork {
-    u8 unknown_00[0x18];
+    EyeWorkHeader header;
     KgrEyeJoint joints[17];
 };
 

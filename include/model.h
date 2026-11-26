@@ -21,11 +21,13 @@ struct ModelNodeXform {
     ModelQuat rotation; /* 0x30 */
     u8 unk40[0x10];
     Mtx transform;      /* 0x50 */
-    u8 unk80[0x60];
+    Mtx unk80;          /* 0x80 */
+    u8 unkB0[0x30];
     Mtx baseTransform;  /* 0xE0 */
 };
 
 struct ModelObject;
+struct EyeController;
 
 /* Intrusive list link (0x0C); a link whose owner is 1 terminates the list. */
 struct ModelLink {
@@ -57,7 +59,7 @@ struct ModelObject {
     s32 nodeCount;      /* 0x3C */
     Mtx mtx[4];         /* 0x40 */
     s32 unk100;         /* 0x100 */
-    s8 *eyeCtrl;        /* 0x104: eye controller (c_eye) */
+    EyeController *eyeCtrl; /* 0x104: eye controller (c_eye) */
     f32 unk108;         /* 0x108 */
     f32 unk10C;         /* 0x10C */
     s32 heap;           /* 0x110 */

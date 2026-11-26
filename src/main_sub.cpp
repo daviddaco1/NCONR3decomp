@@ -36,7 +36,9 @@ struct MS_Obj {
     s32 f_60;
     s32 f_64;
     s32 f_68;
-    u8 pad_6C[0x37EC];
+    u8 pad_6C[0x370C];
+    s32 unk_3778;
+    u8 pad_377C[0xDC];
     struct MS_ObjExt *ext;
     u8 pad_385C[0x70];
     s32 unk_38CC;
@@ -45,22 +47,39 @@ struct MS_ObjExt { u8 pad_0[0x161C]; f32 unk_161C; };
 struct MS_Node { MS_Obj *obj; s32 f_4; s32 f_8; MS_Node *next; };
 
 struct MainTask { s32 state; s32 unk_4; };
+/* Link block embedded in a match state; `owner` points back to the state. */
+struct MatchLink {
+    struct MatchState *owner;
+    u32 flags;
+    s32 unk_8;
+};
+
+/* Match state block (0x12C bytes, cleared by fn_800586E8). */
 struct MatchState {
     u32 flags;
-    u8 pad_4[0xC];
+    u8 pad_4[0x8];
+    s32 unk_C;
     s32 state;
     s32 unk_14[4];
     u8 unk_24[4];
-    u8 pad_28[0xC];
+    s32 stage;
+    s32 unk_2C;
+    s32 unk_30;
     s32 unk_34;
     s32 unk_38;
     s32 unk_3C;
     s32 unk_40;
     s32 unk_44[4];
-    u8 pad_54[0x8];
+    u8 pad_54[0x4];
+    s32 unk_58;
     s32 unk_5C;
     s32 unk_60;
-    u8 pad_64[0xB4];
+    s32 unk_64;
+    s32 unk_68;
+    s32 unk_6C;
+    s32 unk_70;
+    MatchLink link;
+    u8 pad_80[0x98];
     u32 type;
     u8 pad_11C[0x10];
 };
@@ -85,7 +104,14 @@ struct MainWork {
     s32 unk_CC[3][2];
     u8 pad_E4[0x4];
 };
+/* Video and frame state (lbl_803C22B0). */
+struct VideoState {
+    u8 pad_0[0x40];
+    bool unk_40;
+    u8 pad_41[0x1B];
+};
 struct GameSlot { u8 pad_0[0x28]; s32 id; s32 unk_2C; u8 pad_30[0x4]; s32 unk_34; u8 pad_38[0x40]; };
+/* Global game options (lbl_80395728). The per-slot table overlaps the header words. */
 struct GameOption {
     u8 pad_0[0x4];
     u32 mode;
@@ -96,16 +122,19 @@ struct GameOption {
     s32 unk_BE8;
     s32 unk_BEC;
     s32 unk_BF0[4];
-    u8 pad_C00[0x18];
+    s32 unk_C00;
+    s32 unk_C04;
+    u8 pad_C08[0xC];
+    s32 unk_C14;
     s32 unk_C18;
-    u8 pad_C1C[0x10];
+    s32 unk_C1C[4];
     f32 unk_C2C[4];
     f32 unk_C3C[4];
     u8 pad_C4C[0x50];
     s32 unk_C9C;
     s32 unk_CA0;
     s32 unk_CA4;
-    u8 pad_CA8[0x4];
+    s32 unk_CA8;
     s32 unk_CAC;
     u8 pad_CB0[0x328];
     s32 playTime;
@@ -146,10 +175,10 @@ void fn_800586E8(s32 arg0);
 void fn_80058A48(MatchState *m);
 s32 fn_80059CB8(s32 arg0);
 void fn_80059D70(S_fn_80059D70_arg0 *arg0);
-void fn_80059F6C(s8 *arg0);
-s32 fn_80059F8C(s8 *arg0);
-s32 fn_80059FF8(s8 *arg0);
-s32 fn_8005A050(s8 *arg0);
+void fn_80059F6C(MatchState *arg0);
+s32 fn_80059F8C(MatchState *arg0);
+s32 fn_80059FF8(MatchState *arg0);
+s32 fn_8005A050(MatchState *arg0);
 void fn_8005A3AC(s32 arg0);
 s32 fn_8005AD04(s8 *arg0);
 s32 fn_8005C748(void);
@@ -425,7 +454,7 @@ s32 fn_80058D0C(MatchState *m) {
             ret = fn_80058E2C(m);
             break;
         case 9:
-            ret = fn_80059F8C((s8 *) m);
+            ret = fn_80059F8C(m);
             break;
         }
     }
@@ -634,25 +663,25 @@ s32 fn_80059CB8(s32 arg0) {
     return (s32) (fn_800A0768((s8 *) ((s8 *) arg0)));
 }
 
-void fn_80059F6C(s8 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0) & 0xFF7FFFFF));
-    M2C_FIELD(arg0, s32 *, 0x58) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0x64) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0x68) = (s32) (0);
+void fn_80059F6C(MatchState *arg0) {
+    arg0->flags = (s32) ((arg0->flags & 0xFF7FFFFF));
+    arg0->unk_58 = (s32) (0);
+    arg0->unk_64 = (s32) (0);
+    arg0->unk_68 = (s32) (0);
 }
 
-s32 fn_80059F8C(s8 *arg0) {
+s32 fn_80059F8C(MatchState *arg0) {
     s32 temp_r3;
     s32 temp_r4;
 
-    temp_r4 = (s32) (M2C_FIELD(arg0, s32 *, 0));
+    temp_r4 = (s32) (arg0->flags);
     if ((s32) (temp_r4 & 0x01000000) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x58) = (s32) (-1);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) ((temp_r4 & 0xFEFFFFFF));
+        arg0->unk_58 = (s32) (-1);
+        arg0->flags = (s32) ((temp_r4 & 0xFEFFFFFF));
         return (s32) (4);
     }
-    if ((s32) (M2C_FIELD(arg0, s32 *, 0x78) & 2) != 0) {
-        temp_r3 = (s32) (fn_8009D038((s32) (arg0 + 0x74)));
+    if ((s32) (arg0->link.flags & 2) != 0) {
+        temp_r3 = (s32) (fn_8009D038((s32) &arg0->link));
         if (temp_r3 >= 0) {
             return (s32) (temp_r3);
         }
@@ -660,33 +689,33 @@ s32 fn_80059F8C(s8 *arg0) {
     return (s32) (-1);
 }
 
-s32 fn_80059FF8(s8 *arg0) {
+s32 fn_80059FF8(MatchState *arg0) {
     s32 temp_r0;
 
-    temp_r0 = (s32) (M2C_FIELD(arg0, s32 *, 0x64));
+    temp_r0 = (s32) (arg0->unk_64);
     switch (temp_r0) {                              /* irregular */
     case 0:
         return (s32) (0);
     case 1:
-        return (s32) ((M2C_FIELD(arg0, s32 *, 0x68) - 1) != 0);
+        return (s32) ((arg0->unk_68 - 1) != 0);
     case 2:
-        return (s32) ((M2C_FIELD(arg0, s32 *, 0x68) - 2) != 0);
+        return (s32) ((arg0->unk_68 - 2) != 0);
     default:
         return (s32) (0);
     }
 }
 
-s32 fn_8005A050(s8 *arg0) {
+s32 fn_8005A050(MatchState *arg0) {
     s32 temp_r0;
 
-    temp_r0 = (s32) (M2C_FIELD(arg0, s32 *, 0x68));
+    temp_r0 = (s32) (arg0->unk_68);
     switch (temp_r0) {                              /* irregular */
     case 0:
         return (s32) (0);
     case 1:
-        return (s32) ((M2C_FIELD(arg0, s32 *, 0x64) - 1) == 0);
+        return (s32) ((arg0->unk_64 - 1) == 0);
     case 2:
-        return (s32) ((M2C_FIELD(arg0, s32 *, 0x64) - 2) == 0);
+        return (s32) ((arg0->unk_64 - 2) == 0);
     default:
         return (s32) (0);
     }
@@ -722,7 +751,7 @@ s32 fn_80057FFC(S_fn_80057FFC_arg0 *arg0) {
     case 3:
     case 24:
         if ((s32) (arg0->f_0 & 0x10) != 0) {
-            if ((s32) arg0->f_3778 != 0) {
+            if ((s32) M2C_FIELD(arg0, s32 *, 0x3778) != 0) {
                 lbl_80390580.score = (s32) ((lbl_80390580.score + 2));
             }
         } else {

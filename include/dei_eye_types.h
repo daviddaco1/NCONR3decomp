@@ -2,33 +2,14 @@
 #define DEI_EYE_TYPES_H
 
 #include "types.h"
-#include "model.h"
+#include "eye_chain.h"
 
-struct DeiEyeRotation {
-    f32 x, y, z, w;
-};
-
-struct DeiEyeNode {
-    s32 flags;
-    u8 unknown_04[0xC];
-    f32 translation[3];
-    u8 unknown_1C[0x14];
-    DeiEyeRotation rotation;
-};
-
-/* Raiz y cuatro nodos con matrices actuales y del cuadro anterior. */
-struct DeiEyeChain {
-    DeiEyeNode* root;
-    GlibModelNode *rootData;
-    DeiEyeNode* nodes[4];
-    GlibModelNode *nodeData[4];
-    f32 current[4][3][4];
-    f32 previous[4][3][4];
-};
-
+/* Work block of the dei eye controller (0xAB8 bytes, allocated from the model heap). */
 struct DeiEyeWork {
-    u8 reserved[0x18];
-    DeiEyeChain chains[3];
+    EyeWorkHeader header;
+    EyeChain<4> chains[6];      /* 0x018 */
+    EyeNodeChain<3> spine[2];   /* 0xA08 */
+    EyeChain<1> head;           /* 0xA48 */
 };
 
 #endif

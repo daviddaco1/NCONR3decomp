@@ -8214,3 +8214,58 @@ forzado y SHA-1 correcto, auditoría global con 0 destinos incorrectos, workspac
 problemas y 0 cambios por dirección. C real sin cambios: **50,63%**.
 Siguiente: estructuras de trabajo de los ojos (accesos `M2C_FIELD` sobre el bloque
 reservado en cada `fn_*` de inicio) y `fn_800F5B78` (lista del controlador de ojos).
+
+## Refactor de Etapa 2 — Bloques de trabajo de los ojos (2026-11-26)
+
+- `include/eye_chain.h`: plantillas `EyeChain<N>` (nodo raíz y N hijos, sus
+  `ModelNodeXform`/`GlibModelNode` y las matrices actual y del cuadro anterior) y
+  `EyeNodeChain<N>` (sin matrices). Los bloques de trabajo de todas las unidades de ojos
+  son secuencias de estas cadenas; cada tamaño coincide con su reserva.
+- `include/eye_ctrl.h`: `EyeWorkHeader` (0x18, cabecera común de los bloques registrados
+  con `fn_800F5B14`), `EyeController` (`ModelObject::eyeCtrl`) y `EyeNodeState` (0x120,
+  tabla por nodo de `c_eye_tbl`).
+- Cabeceras de tipos nuevas o reescritas para 33 unidades de ojos, `ank_face` y
+  `c_eye_ctrl` (controlador de cámara `lbl_803A1D58`, `EyeCtrlSystem`). Se retiran las
+  copias locales de nodos, cadenas y giros, las vistas de relleno por offset y los
+  structs sintéticos de `c_eye_tbl` (36), `c_eye_ctrl`, `c_eye_sub` y `kkz_eye`.
+- `ModelNodeXform` gana la matriz en 0x80; `CharaMotion::drawParameter` (0x20) sustituye
+  a `BandOwner`/`BandRenderData` (`band_eye.h` eliminado); `Chara::unk_9C` es `f32`.
+- Patrón de codegen: un índice `a[i - 1]` dentro de un bucle debe escribirse
+  `a[(u32) (i - 1)]`; con índice firmado el compilador pliega el -1 en el desplazamiento.
+  Los structs anónimos consumen números de etiqueta `@N`: incluir una cabecera con
+  uniones anónimas puede renombrar las constantes locales de la TU.
+- Trinquetes: `M2C_MAX` 5.878 → 3.621, `CAST_MAX` 1.643 → 1.022, `PROTO_MAX` 527.
+
+Verificación: las 59 TUs afectadas generan objetos idénticos a la base (desensamblado,
+relocations y datos), build completo, enlace forzado y SHA-1 correcto, auditoría global
+con 0 destinos incorrectos, workspace con 0 problemas y 0 cambios por dirección. C real
+sin cambios: **50,63%**.
+Siguiente: sistema y red (`system_*`, `g_net_*`, `gl_*`, `main_sub`, `g_cam_fra`).
+
+
+## Refactor de Etapa 2 — Sistema, progreso y red (2026-11-26)
+
+- `include/chara.h`: campos y listas de personajes compartidos por `system_sub`,
+  `main_sub` y `glib_draw`; se recuperan los tipos de equipos, grupos, contactos,
+  movimientos y pares de tareas sin sustituirlos por offsets de punteros.
+- `include/g_net.h`: bloques de trabajo y puntuaciones, perfiles remotos y cabeceras
+  de paquetes firmados usados por `g_net_ctrl` y `g_net_data`.
+- `include/g_cam_ctrl_types.h`: registros de progreso, opciones, desbloqueos y datos
+  guardados usados por `g_cam_ctrl`. `include/glib_draw_types.h` describe los objetos
+  de estela y sus puntos.
+- Se completa la compilación de `system_sub` adaptando los límites de sus llamadas
+  a `fn_8005E680` y `fn_8005E808`, cuyos parámetros reciben personajes.
+- La inicialización `fn_800917D8` conserva su implementación previa: la variante
+  con `ProgressSlot` cambia la asignación de registros y pierde 132 bytes de C
+  coincidente. El acceso tipado de esta función queda pendiente.
+- Trinquetes: `M2C_MAX` 3.621 → 3.330 (-291), `CAST_MAX` 1.022 → 981 (-41);
+  `PROTO_MAX` permanece en 527.
+
+Verificación: las seis unidades conservan instrucciones y datos frente a los objetos
+base; `g_net_ctrl` solo cambia el nombre interno de una constante local, con igual
+contenido y destino. Recompilación de todos los objetos locales, enlace forzado y
+SHA-1 correcto, workspace con 0 problemas, auditoría global de destinos con 0 funciones
+y 0 pérdidas por unidad y dirección contra el reporte previo. C real sin cambios:
+**50,63%** (1.670.376 B; 9.161 funciones). Enlace: **12,66%** (208 unidades).
+Siguiente: continuar las estructuras y firmas de sistema, gráficos y cámaras;
+quedan 3.330 macros antes de reanudar la descompilación de funciones.

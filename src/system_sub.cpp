@@ -3,34 +3,11 @@
 #include "model.h"
 #include "system_work.h"
 #include "rvl_mtx.h"
+#include "chara.h"
 
 extern "C" {
 
-struct S_fn_8005E04C_temp_r6 {
-    u8 f_0;
-    u8 pad_1[0x3];
-    s8 * f_4;
-};
-struct Node_8005E4A4 {
-    void *item;
-    Node_8005E4A4 *next;
-};
-struct Node2_8005E520 {
-    void *item;
-    u8 pad[4];
-    Node2_8005E520 *next;
-};
-struct S_8005E16C_n { s32 *f_0; u8 pad_4[8]; S_8005E16C_n *f_C; };
-struct S_8005E1B0_n { s32 f_0; u8 pad_4[8]; S_8005E1B0_n *f_C; };
-struct S_8005ECCC_n { s32 *f_0; u8 pad_4[8]; S_8005ECCC_n *f_C; };
-struct E_5E2CC { u8 a; s8 *b; };
 
-struct S_fn_8005E5AC_temp_r5 { s32 f_0; u8 pad_4[0x54]; s32 f_58; u8 pad_5C[0x14]; s32 f_70; };
-struct S_fn_8005EAA8_temp_r3 { s32 f_0; u8 pad_4[0x38]; s32 f_3C; };
-struct S_fn_8005FB40_arg0 { s32 f_0; u8 pad_4[0x1638]; s32 f_163C; };
-struct Chara;
-struct CharaTeam;
-struct CharaLink;
 struct GameState {
     u8 pad_0[0x74];
     s32 phase;
@@ -62,108 +39,29 @@ struct SysWork {
     u8 pad_0[0xC];
     GameConfig *config;
 };
-struct CharaLink {
-    Chara *chara;
-    CharaLink *next;
-};
-struct Chara {
-    u32 flags;
-    s32 unk_4;
-    s32 unk_8;
-    u8 pad_C[0x4];
-    s32 unk_10;
-    s32 unk_14;
-    u32 unk_18;
-    u8 pad_1C[0x34];
-    u32 state;
-    u32 state2;
-    u32 unk_58;
-    u32 unk_5C;
-    u8 pad_60[0x8];
-    u32 unk_68;
-    u32 unk_6C;
-    u32 unk_70;
-    u32 unk_74;
-    u8 pad_78[0x8];
-    u32 unk_80;
-    Vec pos;
-    u8 pad_90[0x1C];
-    s32 targetSlot;
-    u8 pad_B0[0x84];
-    s32 unk_134;
-    u8 pad_138[0x8];
-    s32 unk_140;
-    u8 pad_144[0x38];
-    u32 unk_17C;
-    u8 pad_180[0x890];
-    s32 unk_A10;
-    u8 pad_A14[0x184];
-    u32 unk_B98;
-    u8 pad_B9C[0xAA0];
-    s32 unk_163C;
-    s32 unk_1640;
-    s32 unk_1644;
-    u8 pad_1648[0x4];
-    s32 moveIndex;
-    u8 pad_1650[0x212C];
-    ModelObject *model;
-    u8 pad_3780[0x4];
-    f32 rangeMin;
-    f32 rangeMax;
-    f32 rangeScale;
-    u8 pad_3790[0xC4];
-    Chara *target;
-    s32 unk_3858;
-    s32 unk_385C;
-    s32 unk_3860;
-    s32 unk_3864;
-    s32 unk_3868;
-    s32 unk_386C;
-    u8 pad_3870[0x58];
-    s32 unk_38C8;
-    s32 unk_38CC;
-    s32 unk_38D0;
-    s32 unk_38D4;
-    u8 pad_38D8[0x30];
-    CharaLink *group;
-    CharaTeam *team;
-};
-struct CharaTeamNode {
-    Chara *chara;
-    u8 pad_4[0x8];
-    CharaTeamNode *next;
-};
-struct CharaTeam {
-    u8 pad_0[0xC];
-    CharaTeamNode *head;
-};
-struct CharaSlot {
-    u8 used;
-    Chara *chara;
-};
-extern u8 lbl_80390580[];
-extern u8 lbl_803906D0[];
-extern u8 lbl_803906E0[];
+extern SysWork lbl_80390580;
+extern CharaTeam *lbl_803906D0[];
+extern CharaSlot lbl_803906E0[];
 extern GameInfo lbl_80395728;
 __declspec(section ".sdata2") extern const f32 lbl_8049ED98;
 extern u8 lbl_8049D4F8;
 
-void fn_8005E04C(s8 *arg0);
+void fn_8005E04C(Chara *arg0);
 void fn_8005E098(Chara *chara);
 s32 fn_8005E0BC(void);
 s32 fn_8005E16C(s32 arg0);
 s32 fn_8005E1B0(s32 arg0, s32 arg1);
-s32 * fn_8005E1F4(s32 arg0, s32 arg1);
-s8 * fn_8005E268(s32 arg0);
+Chara *fn_8005E1F4(s32 arg0, s32 arg1);
+Chara *fn_8005E268(s32 arg0);
 s8 * fn_8005E2CC(u32 arg0);
 s8 * fn_8005E2F4(s32 arg0);
-s8 * fn_8005E37C(s32 arg0);
+Chara *fn_8005E37C(s32 arg0);
 s8 * fn_8005E41C(u32 arg0);
 s32 * fn_8005E4A4(s8 *arg0);
 s32 fn_8005E4D4(s8 *arg0, s32 arg1);
-s8 * fn_8005E520(s8 *arg0);
+Chara *fn_8005E520(Chara *arg0);
 s8 * fn_8005E564(s8 *arg0, u32 arg1);
-s32 fn_8005E5A4(s8 *arg0);
+s32 fn_8005E5A4(Chara *chara);
 s32 fn_8005E5AC(void);
 Chara *fn_8005E680(Chara *self, s32 second);
 s32 fn_8005E7D4(s32 arg0, s32 arg1);
@@ -183,14 +81,14 @@ void fn_80060EDC(Chara *chara);
 void fn_80060A74(Chara *chara);
 void fn_80061B60(Chara *chara);
 void fn_800A50A4(Chara *chara);
-s8 * fn_8005EBD4(s8 *arg0, s32 arg1);
+Chara *fn_8005EBD4(Chara *arg0, s32 arg1);
 s32 fn_8005EC54(s32 arg0, s32 arg1);
 s32 * fn_8005ECCC(s32 arg0);
 void fn_8005ED18(void);
-void fn_8005F208(s8 *arg0);
-void fn_8005F8A4(s8 *arg0);
-void fn_8005FB40(S_fn_8005FB40_arg0 *arg0);
-void fn_8005FC24(s8 *arg0);
+void fn_8005F208(Chara *arg0);
+void fn_8005F8A4(Chara *arg0);
+void fn_8005FB40(Chara *arg0);
+void fn_8005FC24(Chara *arg0);
 void fn_800602FC(Chara *chara, Chara *target);
 void fn_80099FD8(s32 id, Vec *pos, s32 arg2);
 void fn_80071CA8(Chara *chara, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -223,7 +121,7 @@ s32 fn_80096630(s8 *arg0, s32 arg1);
 
 s8 * fn_8005E2F4(s32 arg0) {
     u32 var_r31;
-    s8 *temp_r3;
+    Chara *temp_r3;
 
     if (arg0 < 0) {
         return (s8 *) (NULL);
@@ -233,8 +131,8 @@ s8 * fn_8005E2F4(s32 arg0) {
     }
     var_r31 = (u32) (0);
 loop_5:
-    temp_r3 = (s8 *) (fn_8005E2CC((u32) (var_r31)));
-    if ((temp_r3 != NULL) && ((s32) M2C_FIELD(temp_r3, s32 *, 8) == arg0)) {
+    temp_r3 = (Chara *) (fn_8005E2CC((u32) (var_r31)));
+    if ((temp_r3 != NULL) && (temp_r3->unk_8 == arg0)) {
         return (s8 *) (temp_r3);
     }
     var_r31 += 1;
@@ -244,18 +142,18 @@ loop_5:
     goto loop_5;
 }
 
-s8 * fn_8005E37C(s32 arg0) {
+Chara *fn_8005E37C(s32 arg0) {
     if (arg0 < 0) {
         return 0;
     }
     if (lbl_8049D4F8 == 0) {
         return 0;
     }
-    s8 *ret = 0;
+    Chara *ret = 0;
     for (s32 i = 0; i < 25; i++) {
-        s8 *p = (s8 *)fn_8005E2CC(i);
-        if (p != 0 && *(s32 *)(p + 0xc) == arg0) {
-            if (!(*(u32 *)p & 0x08000000)) {
+        Chara *p = (Chara *)fn_8005E2CC(i);
+        if (p != 0 && p->unk_C == arg0) {
+            if (!(p->flags & 0x08000000)) {
                 return p;
             }
             ret = p;
@@ -266,7 +164,7 @@ s8 * fn_8005E37C(s32 arg0) {
 
 s8 * fn_8005E41C(u32 arg0) {
     u32 var_r31;
-    s8 *temp_r3;
+    Chara *temp_r3;
 
     if (arg0 > 0x32U) {
         return (s8 *) (NULL);
@@ -276,8 +174,8 @@ s8 * fn_8005E41C(u32 arg0) {
     }
     var_r31 = (u32) (0);
 loop_5:
-    temp_r3 = (s8 *) (fn_8005E2CC((u32) (var_r31)));
-    if ((temp_r3 != NULL) && ((u32) M2C_FIELD(temp_r3, u32 *, 0x18) == arg0)) {
+    temp_r3 = (Chara *) (fn_8005E2CC((u32) (var_r31)));
+    if ((temp_r3 != NULL) && (temp_r3->unk_18 == arg0)) {
         return (s8 *) (temp_r3);
     }
     var_r31 += 1;
@@ -287,26 +185,26 @@ loop_5:
     goto loop_5;
 }
 
-s32 fn_8005E5A4(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x3874));
+s32 fn_8005E5A4(Chara *chara) {
+    return chara->unk_3874;
 }
 
 s32 fn_8005E7D4(s32 arg0, s32 arg1) {
-    s8 *temp_r3;
+    Chara *temp_r3;
 
-    temp_r3 = (s8 *) (fn_8005E680((Chara *) (arg0), (s32) (arg1)));
+    temp_r3 = fn_8005E680((Chara *) arg0, (s32) (arg1));
     if (temp_r3 != NULL) {
-        return (s32) (M2C_FIELD(temp_r3, s32 *, 0x18));
+        return (s32) (temp_r3->unk_18);
     }
     return (s32) (0);
 }
 
 s32 fn_8005E8BC(s32 arg0, s32 arg1) {
-    s8 *temp_r3;
+    Chara *temp_r3;
 
-    temp_r3 = (s8 *) (fn_8005E808((Chara *) (arg0), (s32) (arg1)));
+    temp_r3 = fn_8005E808((Chara *) arg0, (s32) (arg1));
     if (temp_r3 != NULL) {
-        return (s32) (M2C_FIELD(temp_r3, s32 *, 0x18));
+        return (s32) (temp_r3->unk_18);
     }
     return (s32) (0);
 }
@@ -314,22 +212,22 @@ s32 fn_8005E8BC(s32 arg0, s32 arg1) {
 void fn_8005ED18(void) {
 }
 
-void fn_8005F208(s8 *arg0) {
+void fn_8005F208(Chara *arg0) {
     s32 var_r4;
 
     var_r4 = (s32) (1);
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x163C) != 0) {
+    if ((s32) arg0->unk_163C != 0) {
         var_r4 = (s32) (0);
     }
-    if ((s32) (M2C_FIELD(arg0, s32 *, 0x70) & 1) != 0) {
+    if ((s32) (arg0->unk_70 & 1) != 0) {
         var_r4 = (s32) (0);
     }
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0) & 0x08000000) != 0) && ((s32) (M2C_FIELD(arg0, s32 *, 0x58) & 2) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x38CC) <= 0)) {
+    if (((s32) (arg0->flags & 0x08000000) != 0) && ((s32) (arg0->unk_58 & 2) != 0) && ((s32) arg0->unk_38CC <= 0)) {
         var_r4 = (s32) (0);
     }
     if (var_r4 != 0) {
         fn_80074040((s8 *) (arg0));
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x1640) == 0) {
+        if ((s32) arg0->unk_1640 == 0) {
             fn_80061434((s8 *) (arg0));
             fn_80070280((s8 *) (arg0));
             fn_80067960((s8 *) (arg0));
@@ -337,149 +235,149 @@ void fn_8005F208(s8 *arg0) {
         }
     }
     fn_80067580((s8 *) (arg0));
-    M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0) & 0xFFFF7FFF));
+    arg0->flags = (s32) ((arg0->flags & 0xFFFF7FFF));
 }
 
-void fn_8005F8A4(s8 *arg0) {
+void fn_8005F8A4(Chara *arg0) {
     s32 temp_r0;
     s32 temp_r4;
     s32 temp_r5;
     s32 var_r4;
-    s8 *temp_r3;
+    Chara *temp_r3;
 
-    M2C_FIELD(arg0, s32 *, 0x38C8) = (s32) ((M2C_FIELD(arg0, s32 *, 0x38C8) & 0xFFFFFFDF));
-    M2C_FIELD(arg0, s32 *, 0x70) = (s32) ((M2C_FIELD(arg0, s32 *, 0x70) & 0xFFFFFBFF));
-    temp_r5 = (s32) (M2C_FIELD(arg0, s32 *, 0x58) & 0xFFFFF7FF);
-    M2C_FIELD(arg0, s32 *, 0x58) = (s32) (temp_r5);
-    temp_r4 = (s32) (M2C_FIELD(arg0, s32 *, 0x68));
+    arg0->unk_38C8 = (s32) ((arg0->unk_38C8 & 0xFFFFFFDF));
+    arg0->unk_70 = (s32) ((arg0->unk_70 & 0xFFFFFBFF));
+    temp_r5 = (s32) (arg0->unk_58 & 0xFFFFF7FF);
+    arg0->unk_58 = (s32) (temp_r5);
+    temp_r4 = (s32) (arg0->unk_68);
     if ((s32) (temp_r4 & 0x100000) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x58) = (s32) ((temp_r5 | 0x800));
-        M2C_FIELD(arg0, s32 *, 0x68) = (s32) ((temp_r4 & 0xFFEFFFFF));
+        arg0->unk_58 = (s32) ((temp_r5 | 0x800));
+        arg0->unk_68 = (s32) ((temp_r4 & 0xFFEFFFFF));
     }
     fn_8006760C((s8 *) (arg0));
-    temp_r0 = (s32) (M2C_FIELD(arg0, s32 *, 0x1644));
+    temp_r0 = (s32) (arg0->unk_1644);
     if (temp_r0 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x1640) = (s32) (temp_r0);
-        M2C_FIELD(arg0, s32 *, 0x1644) = (s32) (0);
+        arg0->unk_1640 = (s32) (temp_r0);
+        arg0->unk_1644 = (s32) (0);
     }
     fn_8005EAF4();
-    if ((s32) (M2C_FIELD(arg0, s32 *, 0x50) & 0x8000) == 0) {
-        temp_r3 = (s8 *) (M2C_FIELD(arg0, s8 **, 0x3864));
-        if ((temp_r3 != NULL) && ((s32) M2C_FIELD(temp_r3, s32 *, 0x9B0) > 0)) {
-            M2C_FIELD(arg0, s32 *, 0x64) = (s32) ((M2C_FIELD(arg0, s32 *, 0x64) | 4));
+    if ((s32) (arg0->state & 0x8000) == 0) {
+        temp_r3 = arg0->unk_3864;
+        if ((temp_r3 != NULL) && (temp_r3->unk_9B0 > 0)) {
+            arg0->unk_64 = (s32) ((arg0->unk_64 | 4));
         } else {
-            M2C_FIELD(arg0, s32 *, 0x64) = (s32) ((M2C_FIELD(arg0, s32 *, 0x64) & 0xFFFFFFFB));
+            arg0->unk_64 = (s32) ((arg0->unk_64 & 0xFFFFFFFB));
         }
     } else {
-        M2C_FIELD(arg0, s32 *, 0x64) = (s32) ((M2C_FIELD(arg0, s32 *, 0x64) | 4));
+        arg0->unk_64 = (s32) ((arg0->unk_64 | 4));
     }
-    if ((s32) (M2C_FIELD(arg0, s32 *, 0x70) & 1) != 0) {
+    if ((s32) (arg0->unk_70 & 1) != 0) {
         var_r4 = (s32) (0);
     } else {
         var_r4 = (s32) (fn_80096630((s8 *) (arg0), (s32) (0)));
     }
     fn_8008C630((s8 *) (arg0), (s32) (var_r4));
     fn_8008C058((s8 *) (arg0));
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0) & 2) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x1640) == 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x163C) == 0) && ((s32) (M2C_FIELD(arg0, s32 *, 0x70) & 1) == 0)) {
+    if (((s32) (arg0->flags & 2) != 0) && ((s32) arg0->unk_1640 == 0) && ((s32) arg0->unk_163C == 0) && ((s32) (arg0->unk_70 & 1) == 0)) {
         fn_8008C500((s8 *) (arg0));
         fn_8006137C((s8 *) (arg0));
         fn_80071FD8((s32) (arg0));
         fn_80072AC8((s32) (arg0));
         fn_800748A8((s32) (arg0));
     }
-    M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0) & 0xFFFEFFFF));
-    M2C_FIELD(arg0, s32 *, 0x80) = (s32) (0);
+    arg0->flags = (s32) ((arg0->flags & 0xFFFEFFFF));
+    arg0->unk_80 = (s32) (0);
 }
 
-void fn_8005FC24(s8 *arg0) {
+void fn_8005FC24(Chara *arg0) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
     s32 temp_r0_4;
 
     if (lbl_80395728.unk_14 == 1) {
-        if ((s32) M2C_FIELD(arg0, s32 *, 8) != 0) {
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (0))));
+        if ((s32) arg0->unk_8 != 0) {
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (0))));
             return;
         }
-        fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (1))));
+        fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (1))));
         return;
     }
-    temp_r0 = (s32) (M2C_FIELD(M2C_FIELD(&lbl_80390580, s8 **, 0xC), s32 *, 0x118));
+    temp_r0 = (s32) (lbl_80390580.config->rule);
     if (temp_r0 == 1) {
-        temp_r0_2 = (s32) (M2C_FIELD(arg0, s32 *, 8));
+        temp_r0_2 = (s32) (arg0->unk_8);
         switch (temp_r0_2) {                        /* switch 1; irregular */
         case 0:                                     /* switch 1 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (1))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (1))));
             return;
         case 1:                                     /* switch 1 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (0))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (0))));
             return;
         case 2:                                     /* switch 1 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (1))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (1))));
             return;
         case 3:                                     /* switch 1 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (0))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (0))));
             return;
         }
     } else if (temp_r0 == 2) {
-        temp_r0_3 = (s32) (M2C_FIELD(arg0, s32 *, 8));
+        temp_r0_3 = (s32) (arg0->unk_8);
         switch (temp_r0_3) {                        /* switch 2; irregular */
         case 0:                                     /* switch 2 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (2))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (2))));
             return;
         case 1:                                     /* switch 2 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (2))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (2))));
             return;
         case 2:                                     /* switch 2 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (0))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (0))));
             return;
         case 3:                                     /* switch 2 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (0))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (0))));
             return;
         }
-    } else if ((s32) M2C_FIELD(M2C_FIELD(&lbl_80390580, s8 **, 0xC), s32 *, 4) == 1) {
-        temp_r0_4 = (s32) (M2C_FIELD(arg0, s32 *, 8));
+    } else if ((s32) lbl_80390580.config->unk_4 == 1) {
+        temp_r0_4 = (s32) (arg0->unk_8);
         switch (temp_r0_4) {                        /* switch 3; irregular */
         case 0:                                     /* switch 3 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (2))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (2))));
             return;
         case 1:                                     /* switch 3 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (3))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (3))));
             return;
         case 2:                                     /* switch 3 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (0))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (0))));
             return;
         case 3:                                     /* switch 3 */
-            fn_800602FC((Chara *) (arg0), (Chara *) (fn_8005E2F4((s32) (1))));
+            fn_800602FC(arg0, (Chara *) (fn_8005E2F4((s32) (1))));
             return;
         }
     } else {
-        M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (-1);
-        M2C_FIELD(arg0, s32 *, 0x3854) = (s32) (0);
+        arg0->targetSlot = (s32) (-1);
+        arg0->link = NULL;
     }
 }
 
 void fn_800602FC(Chara *chara, Chara *target) {
-    chara->target = target;
+    chara->link = target;
     if (target != NULL) {
-        chara->targetSlot = target->unk_4;
+        chara->targetSlot = target->index;
         return;
     }
     chara->targetSlot = -1;
 }
 
 #pragma dont_inline on
-void fn_8005E04C(s8 *arg0) {
-    S_fn_8005E04C_temp_r6 *temp_r6;
+void fn_8005E04C(Chara *arg0) {
+    CharaSlot *temp_r6;
     s32 var_r7;
 
     for (var_r7 = 0; 0x19 > var_r7; var_r7++) {
-        temp_r6 = (S_fn_8005E04C_temp_r6 *) ((s8 *) &lbl_803906E0 + (var_r7 * 8));
-        if ((s32) temp_r6->f_0 == 0) {
-            temp_r6->f_0 = 1U;
-            temp_r6->f_4 = arg0;
-            M2C_FIELD(arg0, s32 *, 4) = (s32) (var_r7);
+        temp_r6 = &lbl_803906E0[var_r7];
+        if ((s32) temp_r6->used == 0) {
+            temp_r6->used = 1U;
+            temp_r6->chara = arg0;
+            arg0->index = (s32) (var_r7);
             return;
         }
     }
@@ -489,79 +387,81 @@ void fn_8005E04C(s8 *arg0) {
 
 #pragma opt_common_subs on
 void fn_8005E098(Chara *chara) {
-    ((CharaSlot *) lbl_803906E0)[chara->unk_4].used = 0;
-    ((CharaSlot *) lbl_803906E0)[chara->unk_4].chara = NULL;
+    lbl_803906E0[chara->index].used = 0;
+    lbl_803906E0[chara->index].chara = NULL;
 }
 #pragma opt_common_subs reset
 
 s8 * fn_8005E2CC(u32 arg0) {
-    E_5E2CC *t;
+    CharaSlot *t;
     if (arg0 <= 0x18) {
-        t = (E_5E2CC *) lbl_803906E0;
-        return t[arg0].b;
+        t = lbl_803906E0;
+        return (s8 *) t[arg0].chara;
     }
     return 0;
 }
 
 s32 * fn_8005E4A4(s8 *arg0) {
-    Node_8005E4A4 *node = *(Node_8005E4A4 **)(arg0 + 0x3908);
-    for (; ; node = node->next) {
-        void *item;
+    Chara *self = (Chara *) arg0;
+    CharaLink *node = self->group;
+    for (; ; node = node->prev) {
+        Chara *item;
         if (node == 0) {
             break;
         }
-        item = node->item;
-        if (*(u32 *)item & 8) {
+        item = node->chara;
+        if (item->flags & 8) {
             return (s32 *)item;
         }
     }
     return 0;
 }
 
-s8 * fn_8005E520(s8 *arg0) {
-    Node2_8005E520 *head = *(Node2_8005E520 **)(arg0 + 0x3908);
-    Node2_8005E520 *node = head->next;
+Chara *fn_8005E520(Chara *arg0) {
+    CharaLink *head = arg0->group;
+    CharaLink *node = head->next;
     while (node != 0) {
-        s8 *item = (s8 *)node->item;
-        if (*(u32 *)(item + 0x70) & 1) {
+        Chara *item = node->chara;
+        if (item->unk_70 & 1) {
             break;
         }
         node = node->next;
     }
     if (node != 0) {
-        return (s8 *)node->item;
+        return node->chara;
     }
     return 0;
 }
 
 s8 * fn_8005E564(s8 *arg0, u32 arg1) {
-    Node2_8005E520 *head = *(Node2_8005E520 **)(arg0 + 0x3908);
-    Node2_8005E520 *node = head->next;
+    Chara *self = (Chara *) arg0;
+    CharaLink *head = self->group;
+    CharaLink *node = head->next;
     while (node != 0) {
-        s8 *item = (s8 *)node->item;
-        if (*(u32 *)(item + 0x18) == arg1) {
+        Chara *item = node->chara;
+        if (item->unk_18 == arg1) {
             break;
         }
         node = node->next;
     }
     if (node != 0) {
-        return (s8 *)node->item;
+        return (s8 *)node->chara;
     }
     return 0;
 }
 
 #pragma dont_inline on
 s32 fn_8005E16C(s32 arg0) {
-    S_8005E16C_n *p;
+    CharaTeamNode *p;
     s32 n;
 
-    p = (S_8005E16C_n *) (((S_8005E16C_n **)&lbl_803906D0)[arg0]->f_C);
+    p = lbl_803906D0[arg0]->head;
     n = (s32) (0);
     while (p != NULL) {
-        if ((*p->f_0 & 8) != 0) {
+        if ((p->chara->flags & 8) != 0) {
             n++;
         }
-        p = (S_8005E16C_n *) (p->f_C);
+        p = p->next;
     }
     return (s32) (n);
 }
@@ -569,18 +469,18 @@ s32 fn_8005E16C(s32 arg0) {
 
 #pragma dont_inline on
 s32 fn_8005E1B0(s32 arg0, s32 arg1) {
-    S_8005E1B0_n *p;
+    CharaTeamNode *p;
     s32 ret;
     s32 i;
 
-    p = (S_8005E1B0_n *) (((S_8005E1B0_n **)&lbl_803906D0)[arg0]->f_C);
+    p = lbl_803906D0[arg0]->head;
     ret = (s32) (0);
     for (i = 0; p != NULL; i++) {
         if (i == arg1) {
-            ret = (s32) (p->f_0);
+            ret = (s32) (p->chara);
             break;
         }
-        p = (S_8005E1B0_n *) (p->f_C);
+        p = p->next;
     }
     return (s32) (ret);
 }
@@ -588,21 +488,22 @@ s32 fn_8005E1B0(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 s32 fn_8005E4D4(s8 *arg0, s32 arg1) {
-    s32 *p;
+    Chara *self = (Chara *) arg0;
+    CharaLink *p;
     s32 i;
 
-    if (arg0 == NULL) {
+    if (self == NULL) {
         return (s32) (0);
     }
-    p = (s32 *) (M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x3908), s32 **, 8));
+    p = self->group->next;
     for (i = 0; i < arg1; i++) {
         if (p == NULL) {
             break;
         }
-        p = (s32 *) (M2C_FIELD(p, s32 **, 8));
+        p = p->next;
     }
     if (p != NULL) {
-        return (s32) (*p);
+        return (s32) (p->chara);
     }
     return (s32) (0);
 }
@@ -610,14 +511,14 @@ s32 fn_8005E4D4(s8 *arg0, s32 arg1) {
 
 #pragma dont_inline on
 s32 * fn_8005ECCC(s32 arg0) {
-    S_8005ECCC_n *p;
+    CharaTeamNode *p;
 
-    p = (S_8005ECCC_n *) (((S_8005ECCC_n **)&lbl_803906D0)[arg0]->f_C);
+    p = lbl_803906D0[arg0]->head;
     while (p != NULL) {
-        if ((*p->f_0 & 0x10) == 0 && (*p->f_0 & 0x08000000) == 0) {
-            return (s32 *) (p->f_0);
+        if ((p->chara->flags & 0x10) == 0 && (p->chara->flags & 0x08000000) == 0) {
+            return (s32 *) (p->chara);
         }
-        p = (S_8005ECCC_n *) (p->f_C);
+        p = p->next;
     }
     return (s32 *) (NULL);
 }
@@ -626,7 +527,7 @@ s32 * fn_8005ECCC(s32 arg0) {
 #pragma dont_inline on
 #pragma opt_common_subs on
 s32 fn_8005E0BC(void) {
-    s8 *p;
+    CharaTeamNode *p;
     s32 count;
     s32 found;
     s32 i;
@@ -635,9 +536,9 @@ s32 fn_8005E0BC(void) {
     count = (s32) (0);
     for (i = 0; i < 4; i++) {
         found = (s32) (0);
-        for (p = M2C_FIELD(((s8 **) &lbl_803906D0)[i], s8 **, 0xC); p != NULL; p = M2C_FIELD(p, s8 **, 0xC)) {
-            f = (s32) (*M2C_FIELD(p, s32 **, 0));
-            if ((f & 2) && !(f & 0x10) && (fn_8006B078((s32 *) (M2C_FIELD(p, s8 **, 0))) == 0)) {
+        for (p = lbl_803906D0[i]->head; p != NULL; p = p->next) {
+            f = (s32) (p->chara->flags);
+            if ((f & 2) && !(f & 0x10) && (fn_8006B078((s32 *) (p->chara)) == 0)) {
                 found = (s32) (1);
                 break;
             }
@@ -653,69 +554,69 @@ s32 fn_8005E0BC(void) {
 
 #pragma dont_inline on
 #pragma opt_common_subs on
-s32 * fn_8005E1F4(s32 arg0, s32 arg1) {
-    s32 *ret;
-    s32 *o;
-    s8 *p;
+Chara *fn_8005E1F4(s32 arg0, s32 arg1) {
+    Chara *ret;
+    Chara *o;
+    CharaTeamNode *p;
     s32 n;
 
-    p = (s8 *) (M2C_FIELD(((s8 **) &lbl_803906D0)[arg0], s8 **, 0xC));
-    ret = (s32 *) (NULL);
+    p = lbl_803906D0[arg0]->head;
+    ret = NULL;
     n = (s32) (0);
     for (; p != NULL;) {
-        o = (s32 *) (M2C_FIELD(p, s32 **, 0));
-        if ((*o & 8) && (n == arg1)) {
-            ret = (s32 *) (o);
+        o = p->chara;
+        if ((o->flags & 8) && (n == arg1)) {
+            ret = o;
             break;
         }
-        p = (s8 *) (M2C_FIELD(p, s8 **, 0xC));
-        if ((p != NULL) && (*M2C_FIELD(p, s32 **, 0) & 8)) {
+        p = p->next;
+        if ((p != NULL) && (p->chara->flags & 8)) {
             n++;
         }
     }
-    return (s32 *) (ret);
+    return ret;
 }
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma opt_common_subs on
-s8 * fn_8005E268(s32 arg0) {
-    s8 *ret;
-    s8 *o;
+Chara *fn_8005E268(s32 arg0) {
+    Chara *ret;
+    Chara *o;
     s32 f;
-    s8 *p;
+    CharaTeamNode *p;
 
-    p = (s8 *) (M2C_FIELD(((s8 **) &lbl_803906D0)[arg0], s8 **, 0xC));
-    ret = (s8 *) (NULL);
-    for (; p != NULL; p = M2C_FIELD(p, s8 **, 0xC)) {
-        o = (s8 *) (M2C_FIELD(p, s8 **, 0));
-        f = (s32) (M2C_FIELD(o, s32 *, 0));
-        if ((f & 8) && (f & 0x1000) && (M2C_FIELD(o, s32 *, 0x58) & 2)) {
-            ret = (s8 *) (o);
+    p = lbl_803906D0[arg0]->head;
+    ret = NULL;
+    for (; p != NULL; p = p->next) {
+        o = p->chara;
+        f = (s32) (o->flags);
+        if ((f & 8) && (f & 0x1000) && (o->unk_58 & 2)) {
+            ret = o;
             break;
         }
     }
-    return (s8 *) (ret);
+    return ret;
 }
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma opt_common_subs on
-s8 * fn_8005EBD4(s8 *arg0, s32 arg1) {
-    s8 *o;
+Chara *fn_8005EBD4(Chara *arg0, s32 arg1) {
+    Chara *o;
     s32 f;
-    s8 *p;
+    CharaTeamNode *p;
 
-    for (p = M2C_FIELD(((s8 **) &lbl_803906D0)[M2C_FIELD(arg0, s32 *, 0x10)], s8 **, 0xC); p != NULL; p = M2C_FIELD(p, s8 **, 0xC)) {
-        o = (s8 *) (M2C_FIELD(p, s8 **, 0));
-        f = (s32) (M2C_FIELD(o, s32 *, 0));
-        if (!(f & 0x10) && !(f & 0x1000) && (f & 2) && (arg0 != o) && ((arg1 <= 0) || ((u32) arg1 == M2C_FIELD(o, u32 *, 0x18)))) {
-            return (s8 *) (o);
+    for (p = lbl_803906D0[arg0->type]->head; p != NULL; p = p->next) {
+        o = p->chara;
+        f = (s32) (o->flags);
+        if (!(f & 0x10) && !(f & 0x1000) && (f & 2) && (arg0 != o) && ((arg1 <= 0) || ((u32) arg1 == o->unk_18))) {
+            return o;
         }
     }
-    return (s8 *) (NULL);
+    return NULL;
 }
 #pragma opt_common_subs reset
 #pragma dont_inline reset
@@ -725,31 +626,31 @@ s8 * fn_8005EBD4(s8 *arg0, s32 arg1) {
 s32 fn_8005E5AC(void) {
     s32 n;
     s32 i;
-    S_fn_8005E5AC_temp_r5 *o;
+    Chara *o;
     s32 f;
-    s8 *p;
+    CharaTeamNode *p;
     s32 ok;
 
     n = (s32) (0);
     for (i = 0; i < 4; i++) {
-        for (p = M2C_FIELD(((s8 **) &lbl_803906D0)[i], s8 **, 0xC); p != NULL; p = M2C_FIELD(p, s8 **, 0xC)) {
+        for (p = lbl_803906D0[i]->head; p != NULL; p = p->next) {
             ok = (s32) (1);
-            o = (S_fn_8005E5AC_temp_r5 *) (M2C_FIELD(p, S_fn_8005E5AC_temp_r5 **, 0));
-            f = (s32) (o->f_0);
+            o = p->chara;
+            f = (s32) (o->flags);
             if (!(f & 2)) {
                 ok = (s32) (0);
             }
-            if ((f & 0x1000) && (o->f_58 & 2)) {
+            if ((f & 0x1000) && (o->unk_58 & 2)) {
                 ok = (s32) (0);
             }
-            if ((f & 0x08000000) && (o->f_58 & 2)) {
+            if ((f & 0x08000000) && (o->unk_58 & 2)) {
                 ok = (s32) (0);
             }
             if (f & 0x10) {
-                if (o->f_70 & 1) {
+                if (o->unk_70 & 1) {
                     ok = (s32) (0);
                 }
-                if (!(o->f_70 & 0x20000)) {
+                if (!(o->unk_70 & 0x20000)) {
                     ok = (s32) (0);
                 }
             }
@@ -765,15 +666,15 @@ s32 fn_8005E5AC(void) {
 
 #pragma dont_inline on
 s32 fn_8005EAA8(s32 arg0) {
-    S_fn_8005EAA8_temp_r3 *o;
-    s8 *p;
+    Chara *o;
+    CharaTeamNode *p;
     s32 n;
 
     n = (s32) (0);
-    for (p = M2C_FIELD(((s8 **) &lbl_803906D0)[arg0], s8 **, 0xC); p != NULL; p = M2C_FIELD(p, s8 **, 0xC)) {
-        o = (S_fn_8005EAA8_temp_r3 *) (M2C_FIELD(p, S_fn_8005EAA8_temp_r3 **, 0));
-        if (o->f_0 & 8) {
-            n += o->f_3C;
+    for (p = lbl_803906D0[arg0]->head; p != NULL; p = p->next) {
+        o = p->chara;
+        if (o->flags & 8) {
+            n += o->unk_3C;
         }
     }
     return (s32) (n);
@@ -783,19 +684,19 @@ s32 fn_8005EAA8(s32 arg0) {
 #pragma opt_common_subs on
 #pragma dont_inline on
 s32 fn_8005EC54(s32 arg0, s32 arg1) {
-    s8 *o;
+    Chara *o;
     s32 f;
-    s8 *p;
+    CharaTeamNode *p;
     s32 n;
 
     n = (s32) (0);
     if (arg1 == 0) {
-        p = (s8 *) (M2C_FIELD(((s8 **) &lbl_803906D0)[arg0], s8 **, 0xC));
+        p = lbl_803906D0[arg0]->head;
         n = (s32) (0);
-        for (; p != NULL; p = M2C_FIELD(p, s8 **, 0xC)) {
-            o = (s8 *) (M2C_FIELD(p, s8 **, 0));
-            f = (s32) (M2C_FIELD(o, s32 *, 0));
-            if (!(f & 0x10) && (f & 0x08000000) && (f & 0x1000) && (M2C_FIELD(o, s32 *, 0x140) == 1)) {
+        for (; p != NULL; p = p->next) {
+            o = p->chara;
+            f = (s32) (o->flags);
+            if (!(f & 0x10) && (f & 0x08000000) && (f & 0x1000) && (o->motionId == 1)) {
                 n++;
             }
         }
@@ -806,26 +707,26 @@ s32 fn_8005EC54(s32 arg0, s32 arg1) {
 #pragma opt_common_subs reset
 
 #pragma dont_inline on
-void fn_8005FB40(S_fn_8005FB40_arg0 *arg0) {
+void fn_8005FB40(Chara *arg0) {
     s32 i;
-    s8 *p;
+    CharaTeamNode *p;
     s32 n;
 
-    if (!(arg0->f_0 & 2)) {
-        arg0->f_163C = 1;
+    if (!(arg0->flags & 2)) {
+        arg0->unk_163C = 1;
         return;
     }
-    if (arg0->f_163C != 0) {
+    if (arg0->unk_163C != 0) {
         n = (s32) (0);
         for (i = 0; i < 4; i++) {
-            for (p = M2C_FIELD(((s8 **) &lbl_803906D0)[i], s8 **, 0xC); p != NULL; p = M2C_FIELD(p, s8 **, 0xC)) {
-                if (M2C_FIELD(M2C_FIELD(p, s8 **, 0), s32 *, 0x68) & 8) {
+            for (p = lbl_803906D0[i]->head; p != NULL; p = p->next) {
+                if (p->chara->unk_68 & 8) {
                     n++;
                 }
             }
         }
         if (n == 0) {
-            arg0->f_163C = 0;
+            arg0->unk_163C = 0;
         }
     }
 }
@@ -850,7 +751,7 @@ s32 fn_8005E8F0(Chara *self) {
     s32 ok;
 
     for (i = 0; i < 4; i++) {
-        for (member = ((CharaTeam **) lbl_803906D0)[i]->head; member != NULL; member = member->next) {
+        for (member = lbl_803906D0[i]->head; member != NULL; member = member->next) {
             chara = member->chara;
             ok = 1;
             if (chara == self) {
@@ -874,7 +775,7 @@ Chara *fn_8005E808(Chara *self, s32 second) {
     s32 ok;
 
     for (i = 0; i < 4; i++) {
-        for (member = ((CharaTeam **) lbl_803906D0)[i]->head; member != NULL; member = member->next) {
+        for (member = lbl_803906D0[i]->head; member != NULL; member = member->next) {
             chara = member->chara;
             ok = 1;
             if (chara == self) {
@@ -936,7 +837,7 @@ s32 fn_8005EAF4(void) {
 
     game = fn_8017ADBC(0);
     for (i = 0; i < 4; i++) {
-        for (member = ((CharaTeam **) lbl_803906D0)[i]->head; member != NULL; member = member->next) {
+        for (member = lbl_803906D0[i]->head; member != NULL; member = member->next) {
             chara = member->chara;
             if (chara->unk_163C == 0 && chara->unk_1640 > 0 && (chara->flags & 0x10) == 0 && (chara->unk_70 & 1) == 0) {
                 if (game->phase == 4) {
@@ -958,15 +859,15 @@ void fn_8005FA34(Chara *chara) {
 
     if (chara->unk_163C == 0) {
         for (s32 i = 0; i < 4; i++) {
-            CharaTeam *team = ((CharaTeam **) lbl_803906D0)[i];
+            CharaTeam *team = lbl_803906D0[i];
             if (chara->team == team) {
                 continue;
             }
             for (member = team->head; member != NULL; member = member->next) {
-                u32 mask = 1 << member->chara->unk_4;
+                u32 mask = 1 << member->chara->index;
                 if ((chara->unk_80 & mask) == 0) {
                     chara->unk_80 |= mask;
-                    member->chara->unk_80 |= 1 << chara->unk_4;
+                    member->chara->unk_80 |= 1 << chara->index;
                     fn_80073974(chara, member->chara);
                 }
             }
@@ -1000,7 +901,7 @@ s32 fn_8005E964(s32 team) {
         end = team + 1;
     }
     for (; i < end; i++) {
-        for (member = ((CharaTeam **) lbl_803906D0)[i]->head; member != NULL; member = member->next) {
+        for (member = lbl_803906D0[i]->head; member != NULL; member = member->next) {
             chara = member->chara;
             ok = 1;
             flags = chara->flags;
@@ -1033,7 +934,7 @@ Chara *fn_8005E680(Chara *self, s32 second) {
     s32 ok;
 
     for (s32 i = 0; i < 4; i++) {
-        for (member = ((CharaTeam **) lbl_803906D0)[i]->head; member != NULL; member = member->next) {
+        for (member = lbl_803906D0[i]->head; member != NULL; member = member->next) {
             chara = member->chara;
             ok = 1;
             if (chara == self) {
@@ -1082,14 +983,14 @@ void fn_80060104(Chara *chara) {
     target = (Chara *) fn_8005E2CC(chara->targetSlot);
     if (target != NULL) {
         retarget = 0;
-        if (chara->unk_10 == target->unk_10) {
+        if (chara->type == target->type) {
             retarget = 1;
         }
         flags = target->flags;
         if ((flags & 2) == 0) {
             retarget = 1;
         }
-        config = ((SysWork *) lbl_80390580)->config;
+        config = lbl_80390580.config;
         if ((u32) (config->mode - 1) <= 3 && (flags & 0x1000) != 0) {
             retarget = 1;
         }
@@ -1097,15 +998,15 @@ void fn_80060104(Chara *chara) {
             retarget = 1;
         }
         if ((u32) (config->rule - 1) <= 1 &&
-            ((target->unk_38CC <= 0 && (flags & 0x8000000) != 0) || (u32) (target->unk_140 - 0x24C) <= 1)) {
+            ((target->unk_38CC <= 0 && (flags & 0x8000000) != 0) || (u32) (target->motionId - 0x24C) <= 1)) {
             retarget = 1;
         }
         if (!retarget) {
             return;
         }
     }
-    for (i = 0, config = ((SysWork *) lbl_80390580)->config; i < 4; i++) {
-        CharaTeam *team = ((CharaTeam **) lbl_803906D0)[i];
+    for (i = 0, config = lbl_80390580.config; i < 4; i++) {
+        CharaTeam *team = lbl_803906D0[i];
         if (chara->team == team) {
             continue;
         }
@@ -1114,7 +1015,7 @@ void fn_80060104(Chara *chara) {
             otherFlags = other->flags;
             if ((otherFlags & 0x1000) == 0 && (otherFlags & 0x10) == 0 && (otherFlags & 2) != 0) {
                 if ((u32) (config->rule - 1) <= 1) {
-                    if ((otherFlags & 0x8000000) == 0 && other->unk_140 != 0x24C && other->unk_140 != 0x24D) {
+                    if ((otherFlags & 0x8000000) == 0 && other->motionId != 0x24C && other->motionId != 0x24D) {
                         fn_800602FC(chara, other);
                         return;
                     }
@@ -1138,8 +1039,8 @@ void fn_8005FE70(Chara *chara) {
     s32 i;
     Chara *other;
 
-    target = chara->target;
-    config = ((SysWork *) lbl_80390580)->config;
+    target = chara->link;
+    config = lbl_80390580.config;
     if ((u32) (config->rule - 1) <= 1) {
         return;
     }
@@ -1161,14 +1062,14 @@ void fn_8005FE70(Chara *chara) {
     if (lbl_80395728.unk_14 == 1) {
         for (i = target->unk_8 + 1; i < 0x19; i++) {
             other = (Chara *) fn_8005E2F4(i);
-            if (other != NULL && other != chara && other->unk_10 != chara->unk_10 && (other->flags & 2) != 0 && (other->flags & 0x1000) == 0) {
+            if (other != NULL && other != chara && other->type != chara->type && (other->flags & 2) != 0 && (other->flags & 0x1000) == 0) {
                 fn_800602FC(chara, other);
                 return;
             }
         }
         for (i = 0; i < target->unk_8; i++) {
             other = (Chara *) fn_8005E2F4(i);
-            if (other != NULL && other != chara && other->unk_10 != chara->unk_10 && (other->flags & 2) != 0 && (other->flags & 0x1000) == 0) {
+            if (other != NULL && other != chara && other->type != chara->type && (other->flags & 2) != 0 && (other->flags & 0x1000) == 0) {
                 fn_800602FC(chara, other);
                 return;
             }
@@ -1176,7 +1077,7 @@ void fn_8005FE70(Chara *chara) {
     } else {
         for (i = target->unk_8 + 1; i < 4; i++) {
             other = (Chara *) fn_8005E2F4(i);
-            if (other != NULL && other != chara && other->unk_10 != chara->unk_10 && (other->flags & 2) != 0 && (other->flags & 0x1000) == 0) {
+            if (other != NULL && other != chara && other->type != chara->type && (other->flags & 2) != 0 && (other->flags & 0x1000) == 0) {
                 fn_800602FC(chara, other);
                 fn_80099FD8(0x7D3, &chara->pos, 0);
                 return;
@@ -1184,7 +1085,7 @@ void fn_8005FE70(Chara *chara) {
         }
         for (i = 0; i < target->unk_8; i++) {
             other = (Chara *) fn_8005E2F4(i);
-            if (other != NULL && other != chara && other->unk_10 != chara->unk_10 && (other->flags & 2) != 0 && (other->flags & 0x1000) == 0) {
+            if (other != NULL && other != chara && other->type != chara->type && (other->flags & 2) != 0 && (other->flags & 0x1000) == 0) {
                 fn_800602FC(chara, other);
                 fn_80099FD8(0x7D4, &chara->pos, 0);
                 return;
@@ -1229,7 +1130,7 @@ void fn_8005ED1C(Chara *chara, s32 reset) {
         chara->unk_134 = 0;
     }
     chara->unk_A10 = 0;
-    fn_8005FC24((s8 *) chara);
+    fn_8005FC24(chara);
     chara->unk_3860 = 0;
     chara->unk_3864 = 0;
     chara->unk_3858 = 0;
@@ -1267,8 +1168,8 @@ void fn_8005ED1C(Chara *chara, s32 reset) {
         chara->unk_74 |= 0x80000000;
     }
     fn_80182868(chara->model, 0);
-    fn_8005C808(((SysWork *) lbl_80390580)->config, fn_8005C88C(((SysWork *) lbl_80390580)->config));
-    if ((u32) (((SysWork *) lbl_80390580)->config->rule - 1) <= 1) {
+    fn_8005C808(lbl_80390580.config, fn_8005C88C(lbl_80390580.config));
+    if ((u32) (lbl_80390580.config->rule - 1) <= 1) {
         chara->unk_38C8 = 0;
         chara->unk_38CC = 0;
         chara->unk_38D0 = 0;
@@ -1277,7 +1178,7 @@ void fn_8005ED1C(Chara *chara, s32 reset) {
         if ((flags & 0x10) != 0) {
             id = chara->unk_18;
             if (id == 0x10 || id == 0xD || id == 0xC || (u32) (id - 0x2D) <= 1) {
-                if ((chara->group->next->chara->flags & 0x8000000) != 0) {
+                if ((chara->group->prev->chara->flags & 0x8000000) != 0) {
                     chara->flags |= 0x8000000;
                 } else {
                     chara->flags &= ~0x8000000;
@@ -1303,12 +1204,12 @@ void fn_8005ED1C(Chara *chara, s32 reset) {
         }
         break;
     case 0x1A:
-        if (chara->unk_10 == 1) {
+        if (chara->type == 1) {
             chara->unk_74 |= 5;
         }
         break;
     case 0x1D:
-        if (chara->unk_10 == 1) {
+        if (chara->type == 1) {
             chara->unk_74 |= 0x400;
             chara->unk_74 |= 0x40000000;
             chara->unk_74 |= 0x80000000;
