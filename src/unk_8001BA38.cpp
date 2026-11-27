@@ -1,4 +1,5 @@
 #include "types.h"
+#include "gl_model_types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
 
@@ -68,7 +69,8 @@ void fn_801A9418(s32 arg0, ...);
 f32 PSVECSquareDistance(s32 arg0, s32 arg1);
 
 void fn_8001D9A4(s32 arg0, s32 arg1, s8 *arg2) {
-    fn_80019D38((s8 *) ((s8 *) arg0), (s8 *) ((s8 *) arg1), (s8 *) (M2C_FIELD(arg2, s8 **, 4)));
+    ResLink *list = (ResLink *) arg2;
+    fn_80019D38((s8 *) ((s8 *) arg0), (s8 *) ((s8 *) arg1), (s8 *) (list->prev));
 }
 
 void fn_8001D9AC(s32 arg0, s32 arg1) {

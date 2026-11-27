@@ -1,4 +1,5 @@
 #include "types.h"
+#include "eft_main_types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
 
@@ -54,16 +55,18 @@ void fn_8017C2CC(void);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
 
 s8 * fn_80046108(s32 arg0) {
+    EftScroll *scroll;
     s32 temp_r3;
 
     temp_r3 = (s32) (fn_80177280((s32) (0x12), (s32 *) ((s32 *) fn_800461AC), (s32 **) (lbl_8049D660)));
     if (temp_r3 == 0) {
         return (s8 *) (NULL);
     }
+    scroll = (EftScroll *) temp_r3;
     memset((s32) (temp_r3), (s32) (0), (s32) (0x7C));
-    fn_80019D5C((s8 *) (temp_r3 + 0xC));
-    M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg0);
-    if ((fn_8010E90C((u32) (0xFU), (s32) (M2C_FIELD(temp_r3, s32 *, 8)), (s32) (temp_r3), (s32) (0)) != 0) && (temp_r3 != 0)) {
+    fn_80019D5C((s8 *) (&scroll->link));
+    scroll->id = (s32) (arg0);
+    if ((fn_8010E90C((u32) (0xFU), (s32) (scroll->id), (s32) (temp_r3), (s32) (0)) != 0) && (temp_r3 != 0)) {
         fn_800461A8((s32) (temp_r3));
     }
     return (s8 *) ((s8 *) temp_r3);

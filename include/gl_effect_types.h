@@ -49,4 +49,40 @@ struct EffFogState {
     EffFog to;
 };
 
+// Parametros de emision de NW4R usados por los callbacks del juego.
+struct EffEmitterParams {
+    u8 pad_0[0x20];
+    s32 flags;
+    u32 emitFlags;
+    f32 emitRatio;
+    f32 emitRandom;
+    u16 emitInterval;
+    u16 emitDiv;
+    f32 emitCount;
+    u16 emitSpan;
+    u8 pad_3A[2];
+    u16 unk_3C;
+};
+// EffectSystem de esta version: cola de creacion y estado de camara.
+struct EffSystemData {
+    u8 pad_0[0xC014];
+    u32 maxGroupId;
+    void *activityList;
+    u8 pad_C01C[0x48];
+    s8 flushSafe;
+};
+struct EffLifeObject {
+    void *prev;
+    void *next;
+    u32 tag;
+    s32 lifeStatus;
+    s32 refCount;
+};
+struct EffObj;
+struct EffReference {
+    s32 count;
+    s32 unk_4;
+    s32 unk_8;
+};
+
 #endif

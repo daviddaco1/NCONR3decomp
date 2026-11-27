@@ -1,22 +1,10 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "unk_8003F5C8_types.h"
+#include "glib_lighting.h"
 
 extern "C" {
 
-struct S_fn_8003F794_arg1 {
-    u32 f_0;
-    u8 pad_4[0x24];
-    u8 f_28;
-    u8 f_29;
-    u8 f_2A;
-    u8 f_2B;
-};
-struct S_fn_8003F794_temp_r3_2 {
-    u8 f_0;
-    u8 f_1;
-    u8 f_2;
-    u8 f_3;
-};
 struct SK_fn_8003F5C8_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; };
 
 __declspec(section ".sdata2") extern const f32 lbl_8049E978[];
@@ -35,24 +23,24 @@ s32 fn_80039F18(s32 *arg0);
 s32 fn_80039F2C(s32 arg0);
 s32 fn_8003F5C8(s32 arg0, s32 arg1);
 s32 fn_8003F638(s32 *arg0, s8 *arg1);
-s32 fn_8003F794(u32 arg0, S_fn_8003F794_arg1 *arg1);
+s32 fn_8003F794(u32 arg0, LightDesc *arg1);
 s32 fn_8003F82C(s32 arg0, s32 arg1, s32 *arg2);
 s32 fn_8003F8A0(s32 arg0, s8 *arg1);
-s32 fn_8003F934(s32 *arg0, s8 *arg1);
+s32 fn_8003F934(s32 *arg0, LightDesc *arg1);
 s32 fn_8003FA5C(s32 arg0, s32 arg1, s32 *arg2);
 s32 fn_8003FADC(s32 arg0, s8 *arg1);
-s32 fn_8003FB78(s8 *arg0, s32 arg1, s32 arg2);
-s32 fn_8003FBDC(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1);
-s32 fn_8003FC9C(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, s32 arg5, f32 farg1, f32 farg2);
-s32 fn_8003FD48(s8 *arg0, s32 arg1, s32 arg2, f32 farg0);
-s32 fn_8003FDC0(s32 *arg0, s32 arg1);
+s32 fn_8003FB78(LightDesc *arg0, s32 arg1, s32 arg2);
+s32 fn_8003FBDC(LightDesc *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1);
+s32 fn_8003FC9C(LightDesc *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, s32 arg5, f32 farg1, f32 farg2);
+s32 fn_8003FD48(LightDesc *arg0, s32 arg1, s32 arg2, f32 farg0);
+s32 fn_8003FDC0(LightDesc *arg0, s32 arg1);
 void fn_8003FDF0(s32 *arg0);
 void fn_8003FE00(s32 *arg0);
 void fn_8003FE10(s32 *arg0);
 void fn_8003FE20(s32 *arg0);
 void fn_8003FE30(s32 *arg0);
 void fn_8003FE40(s32 *arg0);
-s32 fn_8003FE50(s8 *arg0);
+LightColor *fn_8003FE50(AmbLightTable *arg0);
 s32 fn_8003FE58(s32 *arg0);
 s32 fn_8003FE6C(s32 *arg0);
 s32 fn_8003FE80(s32 *arg0);
@@ -63,65 +51,68 @@ void fn_801F47DC(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 s32 fn_801F484C(s32 arg0, s32 arg1);
 
 s32 fn_8003F8A0(s32 arg0, s8 *arg1) {
-    s32 sp8;
-    s32 temp_r3;
+    GlibLightSet sp8;
+    LightColor *temp_r3;
 
     GetLightSet__Q34nw4r3g3d7ScnRootFi((s32) (&sp8), (s32) (fn_8002ADF8((s8 *) (fn_800389F4()))), (s32) (arg0));
-    temp_r3 = (s32) (GetAmbLightObj__Q34nw4r3g3d8LightSetFv((s8 *) (&sp8)));
-    if ((temp_r3 != 0) && ((u32) M2C_FIELD(arg1, u32 *, 0) == 3U)) {
-        M2C_FIELD(temp_r3, u8 *, 0) = (u8) ((u8) M2C_FIELD(arg1, u8 *, 0x28));
-        M2C_FIELD(temp_r3, u8 *, 1) = (u8) ((u8) M2C_FIELD(arg1, u8 *, 0x29));
-        M2C_FIELD(temp_r3, u8 *, 2) = (u8) ((u8) M2C_FIELD(arg1, u8 *, 0x2A));
-        M2C_FIELD(temp_r3, u8 *, 3) = (u8) ((u8) M2C_FIELD(arg1, u8 *, 0x2B));
+    LightDesc *desc = (LightDesc *) arg1;
+
+    temp_r3 = (LightColor *) (GetAmbLightObj__Q34nw4r3g3d8LightSetFv((s8 *) (&sp8)));
+    if ((temp_r3 != NULL) && (desc->type == 3U)) {
+        temp_r3->r = desc->color.r;
+        temp_r3->g = desc->color.g;
+        temp_r3->b = desc->color.b;
+        temp_r3->a = desc->color.a;
         return (s32) (1);
     }
     return (s32) (0);
 }
 
 s32 fn_8003FA5C(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 sp8;
+    GlibLightSet sp8;
     s32 temp_r3;
 
     GetLightSet__Q34nw4r3g3d7ScnRootFi((s32) (&sp8), (s32) (fn_8002ADF8((s8 *) (fn_800389F4()))), (s32) (arg0));
     temp_r3 = (s32) (GetLightObj__Q34nw4r3g3d8LightSetFUl((s8 *) (&sp8), (u32) ((u32) arg1)));
     if (temp_r3 != 0) {
-        return (s32) (fn_8003F934((s32 *) ((s32 *) temp_r3), (s8 *) (arg2)));
+        return (s32) (fn_8003F934((s32 *) ((s32 *) temp_r3), (LightDesc *) (arg2)));
     }
     *arg2 = 0xFFFF;
     return (s32) (0);
 }
 
 s32 fn_8003FADC(s32 arg0, s8 *arg1) {
-    s32 sp8;
-    s32 temp_r3;
+    GlibLightSet sp8;
+    LightColor *temp_r3;
+    LightDesc *desc = (LightDesc *) arg1;
 
     GetLightSet__Q34nw4r3g3d7ScnRootFi((s32) (&sp8), (s32) (fn_8002ADF8((s8 *) (fn_800389F4()))), (s32) (arg0));
-    temp_r3 = (s32) (GetAmbLightObj__Q34nw4r3g3d8LightSetFv((s8 *) (&sp8)));
-    if (temp_r3 != 0) {
-        M2C_FIELD(arg1, s32 *, 0) = (s32) (3);
-        M2C_FIELD(arg1, u8 *, 0x28) = (u8) ((u8) M2C_FIELD(temp_r3, u8 *, 0));
-        M2C_FIELD(arg1, u8 *, 0x29) = (u8) ((u8) M2C_FIELD(temp_r3, u8 *, 1));
-        M2C_FIELD(arg1, u8 *, 0x2A) = (u8) ((u8) M2C_FIELD(temp_r3, u8 *, 2));
-        M2C_FIELD(arg1, u8 *, 0x2B) = (u8) ((u8) M2C_FIELD(temp_r3, u8 *, 3));
+    temp_r3 = (LightColor *) (GetAmbLightObj__Q34nw4r3g3d8LightSetFv((s8 *) (&sp8)));
+    if (temp_r3 != NULL) {
+        desc->type = 3;
+        desc->color.r = temp_r3->r;
+        desc->color.g = temp_r3->g;
+        desc->color.b = temp_r3->b;
+        desc->color.a = temp_r3->a;
         return (s32) (1);
     }
-    M2C_FIELD(arg1, s32 *, 0) = (s32) (0xFFFF);
+    desc->type = 0xFFFF;
     return (s32) (0);
 }
 
-s32 fn_8003FB78(s8 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (0);
-    fn_80030E80((s32 *) (arg0 + 0x28), (s32 *) ((s32 *) arg1));
-    fn_8002B044((s8 *) (arg0 + 0x10), (s8 *) ((s8 *) arg2));
+s32 fn_8003FB78(LightDesc *arg0, s32 arg1, s32 arg2) {
+    arg0->type = (s32) (0);
+    arg0->enable = (s32) (1);
+    arg0->colorEnable = (s32) (1);
+    arg0->alphaEnable = (s32) (0);
+    fn_80030E80((s32 *) &arg0->color, (s32 *) ((s32 *) arg1));
+    fn_8002B044((s8 *) &arg0->pos, (s8 *) ((s8 *) arg2));
     return (s32) (1);
 }
 
-s32 fn_8003FDC0(s32 *arg0, s32 arg1) {
-    *arg0 = 3;
-    fn_80030E80((s32 *) ((s8 *)arg0 + 0x28), (s32 *) (arg1));
+s32 fn_8003FDC0(LightDesc *arg0, s32 arg1) {
+    arg0->type = 3;
+    fn_80030E80((s32 *) &arg0->color, (s32 *) (arg1));
     return (s32) (1);
 }
 
@@ -149,8 +140,8 @@ void fn_8003FE40(s32 *arg0) {
     *arg0 |= 4;
 }
 
-s32 fn_8003FE50(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 8));
+LightColor *fn_8003FE50(AmbLightTable *arg0) {
+    return arg0->colors;
 }
 
 s32 fn_8003FE58(s32 *arg0) {
@@ -180,7 +171,7 @@ u32 fn_8003FEEC(s32 *arg0) {
 }
 
 s32 fn_8003F82C(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 sp8;
+    GlibLightSet sp8;
     s32 temp_r3;
 
     GetLightSet__Q34nw4r3g3d7ScnRootFi((s32) (&sp8), (s32) (fn_8002ADF8((s8 *) (fn_800389F4()))), (s32) (arg0));
@@ -192,18 +183,18 @@ s32 fn_8003F82C(s32 arg0, s32 arg1, s32 *arg2) {
 }
 
 #pragma dont_inline on
-s32 fn_8003F794(u32 arg0, S_fn_8003F794_arg1 *arg1) {
-    u16 *temp_r3;
-    S_fn_8003F794_temp_r3_2 *temp_r3_2;
+s32 fn_8003F794(u32 arg0, LightDesc *arg1) {
+    AmbLightTable *temp_r3;
+    LightColor *temp_r3_2;
 
-    temp_r3 = (u16 *) (fn_80039F2C((s32) (fn_8002ADF8((s8 *) (fn_800389F4())))));
-    if (arg0 < fn_80039F10((u16 *) (temp_r3))) {
-        temp_r3_2 = (S_fn_8003F794_temp_r3_2 *) ((s8 *) fn_8003FE50((s8 *) (temp_r3)) + (arg0 * 4));
-        if ((u32) arg1->f_0 == 3U) {
-            temp_r3_2->f_0 = (u8) arg1->f_28;
-            temp_r3_2->f_1 = (u8) arg1->f_29;
-            temp_r3_2->f_2 = (u8) arg1->f_2A;
-            temp_r3_2->f_3 = (u8) arg1->f_2B;
+    temp_r3 = (AmbLightTable *) (fn_80039F2C((s32) (fn_8002ADF8((s8 *) (fn_800389F4())))));
+    if (arg0 < fn_80039F10(&temp_r3->count)) {
+        temp_r3_2 = &fn_8003FE50(temp_r3)[arg0];
+        if (arg1->type == 3U) {
+            temp_r3_2->r = arg1->color.r;
+            temp_r3_2->g = arg1->color.g;
+            temp_r3_2->b = arg1->color.b;
+            temp_r3_2->a = arg1->color.a;
             return (s32) (1);
         }
     }
@@ -212,32 +203,32 @@ s32 fn_8003F794(u32 arg0, S_fn_8003F794_arg1 *arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8003FBDC(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (0);
-    fn_80030E80((s32 *) (arg0 + 0x28), (s32 *) ((s32 *) arg1));
-    fn_8002B044((s8 *) (arg0 + 0x10), (s8 *) ((s8 *) arg2));
-    fn_8002B044((s8 *) (arg0 + 0x1C), (s8 *) ((s8 *) arg3));
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (arg4);
-    M2C_FIELD(arg0, f32 *, 0x38) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = farg1;
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (0);
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_8049E978[0];
+s32 fn_8003FBDC(LightDesc *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
+    arg0->type = (s32) (1);
+    arg0->enable = (s32) (1);
+    arg0->colorEnable = (s32) (1);
+    arg0->alphaEnable = (s32) (0);
+    fn_80030E80((s32 *) &arg0->color, (s32 *) ((s32 *) arg1));
+    fn_8002B044((s8 *) &arg0->pos, (s8 *) ((s8 *) arg2));
+    fn_8002B044((s8 *) &arg0->aim, (s8 *) ((s8 *) arg3));
+    arg0->distFunc = (s32) (arg4);
+    arg0->refDistance = farg0;
+    arg0->refBrightness = farg1;
+    arg0->spotFunc = (s32) (0);
+    arg0->cutoff = (f32) lbl_8049E978[0];
     return (s32) (1);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8003FD48(s8 *arg0, s32 arg1, s32 arg2, f32 farg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (2);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (0);
-    fn_80030E80((s32 *) (arg0 + 0x28), (s32 *) ((s32 *) arg1));
-    fn_8002B044((s8 *) (arg0 + 0x1C), (s8 *) ((s8 *) arg2));
-    M2C_FIELD(arg0, f32 *, 0x40) = farg0;
+s32 fn_8003FD48(LightDesc *arg0, s32 arg1, s32 arg2, f32 farg0) {
+    arg0->type = (s32) (2);
+    arg0->enable = (s32) (1);
+    arg0->colorEnable = (s32) (1);
+    arg0->alphaEnable = (s32) (0);
+    fn_80030E80((s32 *) &arg0->color, (s32 *) ((s32 *) arg1));
+    fn_8002B044((s8 *) &arg0->aim, (s8 *) ((s8 *) arg2));
+    arg0->shininess = farg0;
     return (s32) (1);
 }
 #pragma dont_inline reset
@@ -255,29 +246,29 @@ s32 fn_8003F5C8(s32 arg0, s32 arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8003F934(s32 *arg0, s8 *arg1) {
+s32 fn_8003F934(s32 *arg0, LightDesc *arg1) {
     if (fn_8003FEEC((s32 *) (arg0)) == 1) {
-        M2C_FIELD(arg1, u32 *, 0) = (u32) (1U);
+        arg1->type = (u32) (1U);
     } else if (fn_80039F18((s32 *) (arg0)) == 1U) {
-        M2C_FIELD(arg1, u32 *, 0) = (u32) (2U);
+        arg1->type = (u32) (2U);
     } else if (fn_8003FE94((s32 *) (arg0)) == 1) {
-        M2C_FIELD(arg1, u32 *, 0) = (u32) (0U);
+        arg1->type = (u32) (0U);
     } else {
-        M2C_FIELD(arg1, u32 *, 0) = (u32) (0xFFFFU);
+        arg1->type = (u32) (0xFFFFU);
     }
-    if ((u32) M2C_FIELD(arg1, u32 *, 0) != 0xFFFFU) {
-        M2C_FIELD(arg1, s32 *, 4) = (s32) (fn_8003FE80((s32 *) (arg0)));
-        M2C_FIELD(arg1, s32 *, 8) = (s32) (fn_8003FE6C((s32 *) (arg0)));
-        M2C_FIELD(arg1, s32 *, 0xC) = (s32) (fn_8003FE58((s32 *) (arg0)));
-        M2C_FIELD(arg1, s32 *, 0x2C) = (s32) (0);
-        M2C_FIELD(arg1, f32 *, 0x30) = (f32) lbl_8049E978[0];
-        M2C_FIELD(arg1, s32 *, 0x34) = (s32) (0);
-        M2C_FIELD(arg1, f32 *, 0x38) = (f32) lbl_8049E978[0];
-        M2C_FIELD(arg1, f32 *, 0x3C) = (f32) lbl_8049E978[0];
-        M2C_FIELD(arg1, f32 *, 0x40) = (f32) lbl_8049E978[1];
-        fn_801F476C((s32) (arg0), (f32 *) (arg1 + 0x10), (f32 *) (arg1 + 0x14), (f32 *) (arg1 + 0x18));
-        fn_801F47DC((s32) (arg0), (f32 *) (arg1 + 0x1C), (f32 *) (arg1 + 0x20), (f32 *) (arg1 + 0x24));
-        fn_801F484C((s32) (arg0), (s32) ((arg1 + 0x28)));
+    if ((u32) arg1->type != 0xFFFFU) {
+        arg1->enable = (s32) (fn_8003FE80((s32 *) (arg0)));
+        arg1->colorEnable = (s32) (fn_8003FE6C((s32 *) (arg0)));
+        arg1->alphaEnable = (s32) (fn_8003FE58((s32 *) (arg0)));
+        arg1->spotFunc = (s32) (0);
+        arg1->cutoff = (f32) lbl_8049E978[0];
+        arg1->distFunc = (s32) (0);
+        arg1->refDistance = (f32) lbl_8049E978[0];
+        arg1->refBrightness = (f32) lbl_8049E978[0];
+        arg1->shininess = (f32) lbl_8049E978[1];
+        fn_801F476C((s32) (arg0), &arg1->pos.x, &arg1->pos.y, &arg1->pos.z);
+        fn_801F47DC((s32) (arg0), &arg1->aim.x, &arg1->aim.y, &arg1->aim.z);
+        fn_801F484C((s32) (arg0), (s32) (&arg1->color));
         return (s32) (1);
     }
     return (s32) (0);
@@ -285,19 +276,19 @@ s32 fn_8003F934(s32 *arg0, s8 *arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8003FC9C(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, s32 arg5, f32 farg1, f32 farg2) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (0);
-    fn_80030E80((s32 *) (arg0 + 0x28), (s32 *) ((s32 *) arg1));
-    fn_8002B044((s8 *) (arg0 + 0x10), (s8 *) ((s8 *) arg2));
-    fn_8002B044((s8 *) (arg0 + 0x1C), (s8 *) ((s8 *) arg3));
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (arg4);
-    M2C_FIELD(arg0, f32 *, 0x30) = farg0;
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (arg5);
-    M2C_FIELD(arg0, f32 *, 0x38) = farg1;
-    M2C_FIELD(arg0, f32 *, 0x3C) = farg2;
+s32 fn_8003FC9C(LightDesc *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, s32 arg5, f32 farg1, f32 farg2) {
+    arg0->type = (s32) (1);
+    arg0->enable = (s32) (1);
+    arg0->colorEnable = (s32) (1);
+    arg0->alphaEnable = (s32) (0);
+    fn_80030E80((s32 *) &arg0->color, (s32 *) ((s32 *) arg1));
+    fn_8002B044((s8 *) &arg0->pos, (s8 *) ((s8 *) arg2));
+    fn_8002B044((s8 *) &arg0->aim, (s8 *) ((s8 *) arg3));
+    arg0->spotFunc = (s32) (arg4);
+    arg0->cutoff = farg0;
+    arg0->distFunc = (s32) (arg5);
+    arg0->refDistance = farg1;
+    arg0->refBrightness = farg2;
     return (s32) (1);
 }
 #pragma dont_inline reset

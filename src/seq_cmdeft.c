@@ -3,16 +3,16 @@
 #include "system_work.h"
 #include "rvl_mtx.h"
 #include "model.h"
+#include "seq_cmdeft_types.h"
+#include "gl_effect_types.h"
 
 
 extern "C" {
 
 struct SK_fn_8014369C_8 { s32 * f_0; f32 f_4; };
 struct S_fn_801492DC_arg0 { u8 pad_0[0x4C]; s32 f_4C; u8 pad_50[0x4]; s32 f_54; };
-struct S_fn_8015430C_temp_r31 { u8 pad_0[0x4]; s8 * f_4; s32 f_8; };
-struct S_fn_80154530_arg1 { f32 f_0; f32 f_4; f32 f_8; };
 extern u8 lbl_80390580[];
-extern s32 **lbl_8049D758;
+extern SeqWordCtx *lbl_8049D758;
 __declspec(section ".sdata2") extern const f32 lbl_804A0B90[];
 __declspec(section ".sdata2") extern const f32 lbl_804A0BC8[];
 __declspec(section ".sdata2") extern const f32 lbl_804A0C20[];
@@ -41,29 +41,29 @@ s32 fn_8014693C(s32 arg0, u32 arg1, s32 arg2);
 s32 fn_80146EF0(s32 arg0, s32 arg1);
 s32 fn_80146F20(s32 arg0);
 s32 fn_80146F28(s8 *arg0);
-s8 * fn_80148E48(s8 *arg0, s8 *arg1);
+s8 * fn_80148E48(Vec *arg0, Vec *arg1);
 void fn_801492DC(S_fn_801492DC_arg0 *arg0, s32 arg1, s32 *arg2, s32 arg3);
 void fn_8014BEB4(void);
 void fn_8014BEC8(void);
 void fn_8014BEDC(void);
 void fn_80153C58(s32 *arg0);
-void fn_80153C98(s8 *arg0);
+void fn_80153C98(SeqWordBuf *arg0);
 void fn_80153CB0(s32 arg0);
 void fn_80153CBC(s8 *arg0);
-void fn_80153CF0(s32 **arg0);
-s32 ** fn_80153CF8(void);
+void fn_80153CF0(SeqWordCtx *arg0);
+SeqWordCtx * fn_80153CF8(void);
 s8 * fn_80153D00(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s8 * fn_80153D48(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s8 * fn_80153D90(s32 arg0, s32 arg1, s32 arg2);
 s8 * fn_80153DD8(s32 arg0, s32 arg1, s32 arg2);
-s8 * fn_80153E20(s8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s8 * fn_80153EA0(s8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s8 * fn_80153F20(s32 arg0, s32 arg1, s32 arg2);
-s8 * fn_80153FD8(s32 arg0, s32 arg1, s32 arg2);
+SeqTask * fn_80153E20(s8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+SeqTask * fn_80153EA0(s8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+SeqTask * fn_80153F20(s32 arg0, s32 arg1, s32 arg2);
+SeqTask * fn_80153FD8(s32 arg0, s32 arg1, s32 arg2);
 void fn_80154090(s8 *arg0, s8 *arg1, s32 arg2, s32 arg3);
-s32 fn_801541B4(s8 *arg0, s32 arg1);
-void fn_8015430C(s8 *arg0, s32 arg1);
-void fn_80154530(s32 arg0, S_fn_80154530_arg1 *arg1);
+s32 fn_801541B4(SeqTask *arg0, s32 arg1);
+void fn_8015430C(SeqScript *arg0, s32 arg1);
+void fn_80154530(s32 arg0, Vec *arg1);
 u32 fn_801561B4(void);
 s32 fn_801561C4(void);
 void fn_801561D0(void);
@@ -148,14 +148,15 @@ s32 fn_80146F20(s32 arg0) {
 }
 
 s32 fn_80146F28(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0xC));
+    EffLifeObject *object = (EffLifeObject *) arg0;
+    return (s32) (object->lifeStatus);
 }
 
-s8 * fn_80148E48(s8 *arg0, s8 *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    return (s8 *) (arg1 + 0xC);
+s8 * fn_80148E48(Vec *arg0, Vec *arg1) {
+    arg0->x = arg1->x;
+    arg0->y = arg1->y;
+    arg0->z = arg1->z;
+    return (s8 *) (arg1 + 1);
 }
 
 void fn_8014BEB4(void) {
@@ -180,8 +181,8 @@ void fn_80153C58(s32 *arg0) {
     }
 }
 
-void fn_80153C98(s8 *arg0) {
-    memset((s32) (M2C_FIELD(arg0, s32 *, 0)), (s32) (0), (s32) (M2C_FIELD(arg0, s32 *, 4) * 4));
+void fn_80153C98(SeqWordBuf *arg0) {
+    memset((s32) (arg0->data), (s32) (0), (s32) (arg0->count * 4));
 }
 
 void fn_80153CB0(s32 arg0) {
@@ -193,90 +194,90 @@ void fn_80153CBC(s8 *arg0) {
     fn_80127594((s8 **) (arg0 + 4));
 }
 
-void fn_80153CF0(s32 **arg0) {
+void fn_80153CF0(SeqWordCtx *arg0) {
     lbl_8049D758 = arg0;
 }
 
-s32 ** fn_80153CF8(void) {
-    return (s32 **) (lbl_8049D758);
+SeqWordCtx * fn_80153CF8(void) {
+    return (SeqWordCtx *) (lbl_8049D758);
 }
 
-s8 * fn_80153E20(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_r3;
+SeqTask * fn_80153E20(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    SeqTask *temp_r3;
 
-    temp_r3 = (s32) (fn_801771D4((s32) (arg2), (s8 *) (fn_801541B4), (s32) (0x34)));
+    temp_r3 = (SeqTask *) (fn_801771D4((s32) (arg2), (s8 *) (fn_801541B4), (s32) (0x34)));
     if (temp_r3 == 0) {
-        return (s8 *) (NULL);
+        return (SeqTask *) (NULL);
     }
-    M2C_FIELD(temp_r3, s32 *, 0) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 4) = (s32) (arg3);
-    fn_80154090((s8 *) ((s8 *) temp_r3), (s8 *) (arg0), (s32) (0), (s32) (arg1));
-    return (s8 *) ((s8 *) temp_r3);
+    temp_r3->state = (s32) (0);
+    temp_r3->param = (s32) (arg3);
+    fn_80154090((s8 *) (temp_r3), (s8 *) (arg0), (s32) (0), (s32) (arg1));
+    return temp_r3;
 }
 
-s8 * fn_80153EA0(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_r3;
+SeqTask * fn_80153EA0(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    SeqTask *temp_r3;
 
-    temp_r3 = (s32) (fn_80177170((s32) (arg2), (s32 *) ((s32 *) fn_801541B4), (s32) (0x34)));
+    temp_r3 = (SeqTask *) (fn_80177170((s32) (arg2), (s32 *) ((s32 *) fn_801541B4), (s32) (0x34)));
     if (temp_r3 == 0) {
-        return (s8 *) (NULL);
+        return (SeqTask *) (NULL);
     }
-    M2C_FIELD(temp_r3, s32 *, 0) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 4) = (s32) (arg3);
-    fn_80154090((s8 *) ((s8 *) temp_r3), (s8 *) (arg0), (s32) (0), (s32) (arg1));
-    return (s8 *) ((s8 *) temp_r3);
+    temp_r3->state = (s32) (0);
+    temp_r3->param = (s32) (arg3);
+    fn_80154090((s8 *) (temp_r3), (s8 *) (arg0), (s32) (0), (s32) (arg1));
+    return temp_r3;
 }
 
-s8 * fn_80153F20(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r3;
-    s8 *temp_r3_2;
+SeqTask * fn_80153F20(s32 arg0, s32 arg1, s32 arg2) {
+    SeqTask *temp_r3;
+    ModelResource *temp_r3_2;
 
-    temp_r3 = (s32) (fn_801771D4((s32) (arg1), (s8 *) (fn_801541B4), (s32) (0x34)));
+    temp_r3 = (SeqTask *) (fn_801771D4((s32) (arg1), (s8 *) (fn_801541B4), (s32) (0x34)));
     if (temp_r3 == 0) {
-        return (s8 *) (NULL);
+        return (SeqTask *) (NULL);
     }
-    M2C_FIELD(temp_r3, s32 *, 0) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 4) = (s32) (arg2);
+    temp_r3->state = (s32) (0);
+    temp_r3->param = (s32) (arg2);
     fn_80164558();
-    temp_r3_2 = (s8 *) (fn_80186C78((s8 *) ((s8 *) arg0), (s32) (0x80000002), (u32) (((u32) lbl_803C1A40.heaps[SYS_HEAP_SEQ]))));
+    temp_r3_2 = (ModelResource *) (fn_80186C78((s8 *) ((s8 *) arg0), (s32) (0x80000002), (u32) (((u32) lbl_803C1A40.heaps[SYS_HEAP_SEQ]))));
     if (temp_r3_2 == NULL) {
         fn_8017776C((s32) (temp_r3));
-        return (s8 *) (NULL);
+        return (SeqTask *) (NULL);
     }
-    fn_80154090((s8 *) ((s8 *) temp_r3), (s8 *) (M2C_FIELD(temp_r3_2, s8 **, 0x5C)), (s32) (temp_r3_2), (s32) (0));
-    return (s8 *) ((s8 *) temp_r3);
+    fn_80154090((s8 *) (temp_r3), (s8 *) (temp_r3_2->mdlFile), (s32) (temp_r3_2), (s32) (0));
+    return temp_r3;
 }
 
-s8 * fn_80153FD8(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r3;
-    s8 *temp_r3_2;
+SeqTask * fn_80153FD8(s32 arg0, s32 arg1, s32 arg2) {
+    SeqTask *temp_r3;
+    ModelResource *temp_r3_2;
 
-    temp_r3 = (s32) (fn_80177170((s32) (arg1), (s32 *) ((s32 *) fn_801541B4), (s32) (0x34)));
+    temp_r3 = (SeqTask *) (fn_80177170((s32) (arg1), (s32 *) ((s32 *) fn_801541B4), (s32) (0x34)));
     if (temp_r3 == 0) {
-        return (s8 *) (NULL);
+        return (SeqTask *) (NULL);
     }
-    M2C_FIELD(temp_r3, s32 *, 0) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 4) = (s32) (arg2);
+    temp_r3->state = (s32) (0);
+    temp_r3->param = (s32) (arg2);
     fn_80164558();
-    temp_r3_2 = (s8 *) (fn_80186C78((s8 *) ((s8 *) arg0), (s32) (0x80000002), (u32) (((u32) lbl_803C1A40.heaps[SYS_HEAP_SEQ]))));
+    temp_r3_2 = (ModelResource *) (fn_80186C78((s8 *) ((s8 *) arg0), (s32) (0x80000002), (u32) (((u32) lbl_803C1A40.heaps[SYS_HEAP_SEQ]))));
     if (temp_r3_2 == NULL) {
         fn_8017776C((s32) (temp_r3));
-        return (s8 *) (NULL);
+        return (SeqTask *) (NULL);
     }
-    fn_80154090((s8 *) ((s8 *) temp_r3), (s8 *) (M2C_FIELD(temp_r3_2, s8 **, 0x5C)), (s32) (temp_r3_2), (s32) (0));
-    return (s8 *) ((s8 *) temp_r3);
+    fn_80154090((s8 *) (temp_r3), (s8 *) (temp_r3_2->mdlFile), (s32) (temp_r3_2), (s32) (0));
+    return temp_r3;
 }
 
 u32 fn_801561B4(void) {
-    return (u32) ((u32) M2C_FIELD(lbl_8049D758, u32 *, 8) >> 8U);
+    return (u32) ((u32) lbl_8049D758->counter >> 8U);
 }
 
 s32 fn_801561C4(void) {
-    return (s32) (M2C_FIELD(lbl_8049D758, s32 *, 8));
+    return (s32) (lbl_8049D758->counter);
 }
 
 void fn_801561D0(void) {
-    M2C_FIELD(lbl_8049D758, s32 *, 8) = (s32) (0);
+    lbl_8049D758->counter = (s32) (0);
 }
 
 s32 fn_801561E0(s32 *arg0) {
@@ -294,7 +295,7 @@ s32 fn_80156200(s32 *arg0) {
 
     temp_r3 = (s32) (*arg0);
     if (temp_r3 >= 0x7FFFFF00) {
-        return (s32) (M2C_FIELD((**lbl_8049D758 + (temp_r3 * 4)), s32 *, 0x400));
+        return (s32) ((lbl_8049D758->words->data + temp_r3)[0x100]);
     }
     return (s32) (temp_r3);
 }
@@ -360,41 +361,41 @@ s8 * fn_80153DD8(s32 arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_801541B4(s8 *arg0, s32 arg1) {
-    s32 **temp_r31;
-    s32 **temp_r31_2;
+s32 fn_801541B4(SeqTask *arg0, s32 arg1) {
+    SeqWordCtx *temp_r31;
+    SeqWordCtx *temp_r31_2;
 
-    temp_r31 = (s32 **) (fn_80153CF8());
+    temp_r31 = fn_80153CF8();
     if (arg1 != 0) {
-        if ((s32) (M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x14), s32 *, 8) & 0x10) == 0) {
-            temp_r31_2 = (s32 **) (fn_80153CF8());
-            fn_80153CF0((s32 **) (arg0 + 0x28));
+        if ((s32) (arg0->script.data->flags & 0x10) == 0) {
+            temp_r31_2 = fn_80153CF8();
+            fn_80153CF0(&arg0->words);
             if ((s32) (arg1 & 0x1F8) != 0) {
-                fn_801659E4((s8 *) (arg0 + 8), (s32) (M2C_FIELD(arg0, s32 *, 4)), (s32) (arg1));
+                fn_801659E4((s8 *) (&arg0->script), (s32) (arg0->param), (s32) (arg1));
             } else {
-                fn_80165908((s8 *) (arg0 + 8), (s32) (M2C_FIELD(arg0, s32 *, 4)), (s32) (arg1));
+                fn_80165908((s8 *) (&arg0->script), (s32) (arg0->param), (s32) (arg1));
             }
-            fn_80153CF0((s32 **) (temp_r31_2));
+            fn_80153CF0(temp_r31_2);
         }
-        if (((s32) (arg1 & 1) != 0) && ((s32) (M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x14), s32 *, 8) & 8) == 0)) {
-            M2C_FIELD(arg0, s32 *, 0) = (s32) (0xF0);
+        if (((s32) (arg1 & 1) != 0) && ((s32) (arg0->script.data->flags & 8) == 0)) {
+            arg0->state = (s32) (0xF0);
             return (s32) (1);
         }
         return (s32) (0);
     }
-    fn_80153CF0((s32 **) (arg0 + 0x28));
-    if (((s32) M2C_FIELD(arg0, s32 *, 0) != 0xF0) && (fn_801654BC((s8 *) (arg0 + 8), (s32) (M2C_FIELD(arg0, s32 *, 4))) == 0)) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (0xF0);
+    fn_80153CF0(&arg0->words);
+    if (((s32) arg0->state != 0xF0) && (fn_801654BC((s8 *) (&arg0->script), (s32) (arg0->param)) == 0)) {
+        arg0->state = (s32) (0xF0);
     }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0) == 0xF0) {
-        fn_80165B04((s8 *) (arg0 + 8), (s32) (M2C_FIELD(arg0, s32 *, 4)));
-        fn_80164C90((s8 *) (arg0 + 8), (s32) (M2C_FIELD(arg0, s32 *, 4)));
-        fn_80153CBC((s8 *) (arg0 + 0x28));
+    if ((s32) arg0->state == 0xF0) {
+        fn_80165B04((s8 *) (&arg0->script), (s32) (arg0->param));
+        fn_80164C90((s8 *) (&arg0->script), (s32) (arg0->param));
+        fn_80153CBC((s8 *) (&arg0->words));
         fn_8017776C((s32) (arg0));
     } else {
-        fn_8015430C((s8 *) (arg0 + 8), (s32) (0));
+        fn_8015430C(&arg0->script, (s32) (0));
     }
-    fn_80153CF0((s32 **) (temp_r31));
+    fn_80153CF0(temp_r31);
     return (s32) (0);
 }
 #pragma dont_inline reset
@@ -436,27 +437,27 @@ void fn_801492DC(S_fn_801492DC_arg0 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_8015430C(s8 *arg0, s32 arg1) {
-    S_fn_8015430C_temp_r31 *temp_r31;
+void fn_8015430C(SeqScript *arg0, s32 arg1) {
+    SeqWordCtx *temp_r31;
     s32 var_r30;
     s32 var_r6;
 
     var_r30 = (s32) (arg1);
-    temp_r31 = (S_fn_8015430C_temp_r31 *) (fn_80153CF8());
-    if (((s32) (M2C_FIELD(M2C_FIELD(arg0, s8 **, 0xC), s32 *, 8) & 1) != 0) && (fn_8008AE14() != 0)) {
+    temp_r31 = fn_80153CF8();
+    if (((s32) (arg0->data->flags & 1) != 0) && (fn_8008AE14() != 0)) {
         var_r30 |= 1;
     }
     var_r6 = (s32) (0);
-    if ((s32) (M2C_FIELD(M2C_FIELD(arg0, s8 **, 0xC), s32 *, 8) & 0x20) != 0) {
+    if ((s32) (arg0->data->flags & 0x20) != 0) {
         var_r6 |= 1;
     }
-    temp_r31->f_8 = (s32) (temp_r31->f_8 + 0x100);
-    fn_80127740((s32 *) (temp_r31->f_4), (s32) (var_r30), (s32) (0x100), (s8 *) ((s8 *) var_r6));
+    temp_r31->counter = (s32) (temp_r31->counter + 0x100);
+    fn_80127740((s32 *) (temp_r31->stack), (s32) (var_r30), (s32) (0x100), (s8 *) ((s8 *) var_r6));
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_80154530(s32 arg0, S_fn_80154530_arg1 *arg1) {
+void fn_80154530(s32 arg0, Vec *arg1) {
     Mtx sp88;
     Mtx44 sp48;
     Mtx44 sp8;
@@ -467,7 +468,7 @@ void fn_80154530(s32 arg0, S_fn_80154530_arg1 *arg1) {
     fn_8017B004((s32 *) (sp88), (s8 *) (temp_r31));
     GXGetProjectionv((s32) (sp48));
     GXGetViewportv((s32) (sp8));
-    f32 x = arg1->f_0; f32 y = arg1->f_4; f32 z = arg1->f_8;
+    f32 x = arg1->x; f32 y = arg1->y; f32 z = arg1->z;
     GXProject((s8 *) (sp88), (s8 *) (sp48), (s8 *) (sp8), (f32 *) ((f32 *) arg0), (f32 *) (arg0 + 4), (f32 *) (arg0 + 8), x, y, z);
 }
 #pragma dont_inline reset
@@ -484,11 +485,6 @@ struct SeqChara {
 struct SeqGameState {
     u8 pad_0[0xD];
     u8 curChara;        // 0x0D
-};
-// Bloque de palabras con la cabecera delante de los datos
-struct SeqWordBuf {
-    u32 *data;
-    s32 count;
 };
 extern SeqGameState lbl_803A1D58;
 extern char lbl_8035CC14[];
@@ -538,7 +534,7 @@ SeqWordBuf *fn_80153BDC(s32 count) {
     }
     buf->data = (u32 *)(buf + 1);
     buf->count = count;
-    fn_80153C98((s8 *)buf);
+    fn_80153C98(buf);
     return buf;
 }
 #pragma dont_inline reset

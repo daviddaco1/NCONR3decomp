@@ -12,4 +12,9 @@ struct TcgTextureQuad {
     TcgTextureCoordinate corners[4];
 };
 
+struct TcgTexture {
+    u8 pad_0[0x30];
+    void *image;
+    u16 width, height;
+};
 #endif

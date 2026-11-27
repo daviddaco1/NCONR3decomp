@@ -203,19 +203,31 @@ struct Chara {
     f32 rotY;
     u8 pad_A4[0x8];
     s32 targetSlot;     // 0xAC: index of link
-    u8 pad_B0[0x10];
+    f32 unk_B0;
+    f32 unk_B4;
+    f32 unk_B8;
+    f32 unk_BC;
     u32 unk_C0;
-    u8 pad_C4[0x28];
+    Vec unk_C4;
+    Vec unk_D0;
+    u8 pad_DC[0xC];
+    s32 unk_E8;
     f32 unk_EC;
     f32 unk_F0;
     f32 unk_F4;
     f32 unk_F8;
-    u8 pad_FC[4];
+    s32 unk_FC;
     f32 unk_100;
-    u8 pad_104[8];
+    f32 unk_104;
+    s32 unk_108;
     f32 unk_10C;
     f32 unk_110;
-    u8 pad_114[0x18];
+    s32 unk_114;
+    s32 unk_118;
+    f32 unk_11C;
+    f32 unk_120;
+    f32 unk_124;
+    f32 unk_128;
     f32 unk_12C;
     f32 unk_130;
     s32 unk_134;
@@ -228,7 +240,8 @@ struct Chara {
     u8 pad_154[0x4];
     s32 unk_158;
     s32 unk_15C;
-    u8 unk_160[0x1C];
+    u8 unk_160[0x18];
+    u32 unk_178;
     u32 unk_17C;
     u8 pad_180[0x4C8];
     CharaTrack tracks[16];
@@ -273,18 +286,23 @@ struct Chara {
     s32 unk_A08;
     f32 unk_A0C;
     s32 unk_A10;
-    u8 pad_A14[0xC];
+    u8 pad_A14[0x8];
+    f32 groundX;        // 0xA1C: ground position (groundX, groundY, groundZ)
     f32 groundY;
-    u8 pad_A24[0x170];
+    f32 groundZ;
+    u8 pad_A28[0x16C];
     u32 unk_B94;
     u32 unk_B98;
-    u8 pad_B9C[0x10];
+    u32 unk_B9C;
+    u32 unk_BA0;
+    u32 unk_BA4;
+    u8 pad_BA8[0x4];
     CharaActionEntry actions[48];
     s32 actionMode;
     s32 actionState;
     s32 actionId;
     s32 actionTimer;
-    u8 pad_EBC[4];
+    s32 unk_EBC;
     CharaCommandEntry commands[64];
     s32 commandMode;
     u8 pad_13C4[0x20];
@@ -315,7 +333,8 @@ struct Chara {
     s32 moveIndex;
     s32 unk_1650;
     CharaMoveSet moves[10];
-    u8 pad_3774[0x8];
+    u8 pad_3774[0x4];
+    s32 unk_3778;
     ModelObject *model;
     union { CharaMotion *motion; s32 modelAlt; };
     f32 rangeMin;
@@ -328,7 +347,7 @@ struct Chara {
     Chara *link;        // 0x3854: target
     s32 unk_3858;
     s32 unk_385C;
-    s32 unk_3860;
+    Chara *unk_3860;
     Chara *unk_3864;
     s32 unk_3868;
     s32 unk_386C;
@@ -351,7 +370,9 @@ struct Chara {
     s32 unk_38CC;
     s32 unk_38D0;
     s32 unk_38D4;
-    u8 pad_38D8[0x30];
+    u8 pad_38D8[0x18];
+    s32 unk_38F0;
+    u8 pad_38F4[0x14];
     CharaLink *group;   // 0x3908
     CharaTeam *team;    // 0x390C
     s32 heap;          // 0x3910

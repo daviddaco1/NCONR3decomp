@@ -1,62 +1,16 @@
 #include "types.h"
+#include "tcg_cell_types.h"
 #include "m2c_macros.h"
 #include "system_work.h"
 #include "rvl_gxfifo.h"
 
 extern "C" {
 
-struct S_fn_80127210_arg1 {
-    f32 f_0;
-    f32 f_4;
-};
-struct S_fn_80127210_arg0 {
-    f32 f_0;
-    f32 f_4;
-    f32 f_8;
-    f32 f_C;
-    f32 f_10;
-    f32 f_14;
-    f32 f_18;
-    f32 f_1C;
-    f32 f_20;
-    f32 f_24;
-    f32 f_28;
-    f32 f_2C;
-};
-struct S_fn_80122D5C_temp_r6 {
-    u16 f_0;
-    u8 pad_2[0x2];
-    s8 * f_4;
-};
-struct S_fn_801236CC_temp_r31 {
-    s32 f_0;
-    s32 f_4;
-};
 struct SK_fn_80123FB8_C { s32 f_0; };
-struct S_fn_801271E8_arg0 {
-    f32 f_0;
-    f32 f_4;
-    f32 f_8;
-};
-struct S_fn_801271E8_arg1 {
-    f32 f_0;
-    f32 f_4;
-    f32 f_8;
-};
-struct S_fn_80123740_temp_r3 {
-    s32 f_0;
-    s32 f_4;
-};
-struct S_fn_801237B0_temp_r3 {
-    s32 f_0;
-    s32 f_4;
-};
-struct S_w3_2DA4 { u16 f_0; u8 pad_2[2]; s8 *f_4; };
 
 struct TcgRenderModeObj { u32 viTVmode; u16 fbWidth; u16 efbHeight; u16 xfbHeight; u16 viXOrigin; u16 viYOrigin; u16 viWidth; u16 viHeight; };
 struct TcgSysState { u8 pad_0[0x21]; u8 unk_21; u8 pad_22[0x32]; TcgRenderModeObj *renderMode; };
 struct TcgCopyReq { u32 id; s32 frames; };
-struct TcgTexture { u8 pad_0[0x30]; void *image; };
 typedef f32 TcgMtx44[4][4];
 typedef f32 TcgMtx[3][4];
 struct TcgLayoutItem {
@@ -77,7 +31,8 @@ struct TcgLayoutItem {
     u8 pad_39[0x3];
 };
 struct TcgLayout { u8 pad_0[0x8]; s32 count; TcgLayoutItem *items; };
-struct TcgCmdLayout { u8 pad_0[0x8]; s32 unk_8; };
+struct TcgNode { u8 type; u8 pad_1[3]; TcgNode *next; };
+struct TcgCmdLayout { TcgNode node; s32 unk_8; };
 struct TcgVec { f32 x; f32 y; f32 z; };
 struct TcgXform { TcgMtx mtx; f32 trans[3]; };
 struct TcgQuad { u8 pad_0[0x30]; f32 x; f32 y; u8 pad_38[0x4]; };
@@ -112,15 +67,20 @@ struct TcgCmd0B {
 };
 struct TcgVtxBlock { f32 uv[4][2]; u32 color[4]; u8 pad_30[0x10]; f32 pos[4][3]; };
 struct TcgMesh { u8 pad_0[0x60]; TcgVtxBlock *vtx; };
-struct TcgCmdSprite { u8 pad_0[0x8]; f32 pos[4][2]; f32 uv[4][2]; u32 color[4]; s32 unk_58; s32 unk_5C; u32 flags; };
-struct TcgCmdSprite3D { u8 pad_0[0x8]; f32 pos[4][3]; f32 uv[4][2]; u32 color[4]; s32 unk_68; s32 unk_6C; };
-struct TcgResData { u8 pad_0[0x18]; s32 unk_18; };
-struct TcgNode { u8 type; u8 pad_1[3]; TcgNode *next; };
-struct TcgItem { TcgNode *head; u32 unk_4; u32 unk_8; };
+struct TcgCmdSprite { TcgNode node; f32 pos[4][2]; f32 uv[4][2]; u32 color[4]; s32 unk_58; s32 unk_5C; u32 flags; };
+struct TcgCmdSprite3D { TcgNode node; f32 pos[4][3]; f32 uv[4][2]; u32 color[4]; s32 unk_68; s32 unk_6C; };
+struct TcgResData { u8 pad_0[0x18]; s32 unk_18; u16 unk_1C; };
+struct TcgItem { TcgNode *head; TcgNode *tail; u32 count; };
+/* Comandos de dibujo encolados (cabecera TcgNode; tipo en node.type). */
+struct TcgCmd03 { TcgNode node; s32 unk_8; s32 unk_C; TcgXform xform; };
+struct TcgCmd04 { TcgNode node; s32 unk_8; s32 unk_C; s32 unk_10; TcgXform xform; };
+struct TcgCmd06 { TcgNode node; s32 unk_8; s32 unk_C; };
+struct TcgCmd07 { TcgNode node; TcgXform xform; u32 color; s32 unk_48; s32 unk_4C; s32 unk_50; s32 unk_54; s32 unk_58; };
+struct TcgCmd09 { TcgNode node; s32 unk_8; u32 unk_C; u32 unk_10; u32 unk_14; u32 unk_18; u32 unk_1C; u32 unk_20; };
 struct TcgResEntry {
     s32 unk_0;
     u8 texObj[0x20];
-    u8 pad_24[0xC];
+    u8 tlutObj[0xC];
     void *image;
     u16 width;
     u16 height;
@@ -143,17 +103,20 @@ struct TcgHeap {
     TcgItem *items;
 };
 extern TcgHeap lbl_803A3428;
-struct S_fn_80124860_arg0 { u8 pad_0[0x8]; s32 f_8; s32 f_C; };
-struct S_fn_80125AD4_arg0 { u8 pad_0[0x8]; s32 f_8; };
 extern u8 lbl_8034F660[];
 extern u8 lbl_8034F688[];
 extern u8 lbl_8034F6FC[];
-extern u8 lbl_803A3448[];
+/* Recursos registrados por identificador. */
+struct TcgResSlot { u16 id; u8 pad_2[2]; s8 *res; };
+extern TcgResSlot lbl_803A3448[0x100];
 extern TcgRes lbl_803A3C48;
-extern u8 lbl_803A3C58[];
-extern u8 lbl_803A3C70[];
+struct TcgResPair { s32 unk_0; s32 unk_4; };
+extern TcgResPair lbl_803A3C58[3];
+/* Montones asignados por identificador (-1 = libre). */
+struct TcgHeapSlot { s32 id; s32 heap; };
+extern TcgHeapSlot lbl_803A3C70[0x100];
 extern u8 lbl_803A4470[];
-extern u8 lbl_803C22B0[];
+extern TcgSysState lbl_803C22B0;
 extern s32 lbl_8049C328;
 extern s32 lbl_8049C32C;
 extern s32 lbl_8049C330;
@@ -207,7 +170,7 @@ void fn_80123BA0(s32 arg0, s32 arg1);
 void fn_80123C4C(s32 arg0, s32 arg1);
 void fn_80123F7C(void);
 void fn_80123FB8(s32 arg0);
-void fn_80124148(s8 *arg0, s8 *arg1);
+void fn_80124148(TcgItem *arg0, TcgNode *arg1);
 void fn_80124184(s32 arg0, s8 *arg1);
 void fn_80124264(s32 arg0, s8 *arg1);
 void fn_801242E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
@@ -217,18 +180,18 @@ void fn_8012450C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s8 *arg5);
 void fn_80124684(s8 *arg0, s32 arg1, s32 arg2);
 void fn_801246FC(void);
 void fn_80124700(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void fn_8012479C(s8 *arg0);
+void fn_8012479C(TcgCmd04 *arg0);
 void fn_801247F0(void *arg0);
 void fn_801247FC(s32 arg0, s32 arg1);
-void fn_80124860(S_fn_80124860_arg0 *arg0);
+void fn_80124860(TcgCmd06 *arg0);
 void fn_801248B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 fn_8012593C(s32 *arg0, s32 *arg1);
 void fn_80125948(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-void fn_801259D8(s8 *arg0);
+void fn_801259D8(TcgCmd09 *arg0);
 void fn_80125A74(s32 arg0, s32 arg1);
-void fn_80125AD4(S_fn_80125AD4_arg0 *arg0);
+void fn_80125AD4(TcgCmdLayout *arg0);
 void fn_80125B48(s32 arg0, s32 arg1);
-void fn_80125BA8(s8 *arg0);
+void fn_80125BA8(TcgCmdLayout *arg0);
 void fn_80125DE0(s32 arg0, s32 arg1);
 u16 fn_80126E98(s32 arg0);
 s32 fn_80126EBC(s32 *arg0);
@@ -253,8 +216,8 @@ void fn_801271B8(void);
 void fn_801271BC(f32 farg0, f32 farg1);
 void fn_801271CC(s32 arg0);
 void fn_801271D8(f32 farg0, f32 farg1);
-void fn_801271E8(S_fn_801271E8_arg0 *arg0, S_fn_801271E8_arg1 *arg1, f32 farg0, f32 farg1, f32 farg2);
-void fn_80127210(S_fn_80127210_arg0 *arg0, S_fn_80127210_arg1 *arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
+void fn_801271E8(TcgVec *arg0, TcgVec *arg1, f32 farg0, f32 farg1, f32 farg2);
+void fn_80127210(TcgVec *arg0, f32 *arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 void fn_8012F03C(s32 arg0);
 void fn_8012FC70(void);
 void fn_80135CC0(void);
@@ -356,28 +319,28 @@ void fn_80122BEC(void) {
         fn_80122D38((u32) (var_r31), (s32) (0), (s32) (0));
         var_r31 += 1;
     } while ((s32) var_r31 < 2);
-    if ((s8 *) M2C_FIELD(&lbl_803A3C48, s8 **, 8) != NULL) {
-        fn_80170E84((s32) (lbl_803C1A40.heaps[9]), (s8 *) (M2C_FIELD(&lbl_803A3C48, s8 **, 8)));
-        M2C_FIELD(&lbl_803A3C48, s8 **, 8) = (s8 *) (NULL);
+    if (lbl_803A3C48.entries != NULL) {
+        fn_80170E84((s32) (lbl_803C1A40.heaps[9]), (s8 *) (lbl_803A3C48.entries));
+        lbl_803A3C48.entries = NULL;
     }
 }
 
 s32 * fn_80122EBC(s32 arg0) {
-    s32 *temp_r3;
+    TcgResEntry *temp_r3;
     s32 var_r30;
 
     var_r30 = (s32) (arg0);
-    temp_r3 = (s32 *) (fn_80122E1C((s32) (arg0)));
+    temp_r3 = (TcgResEntry *) (fn_80122E1C((s32) (arg0)));
     if (temp_r3 == NULL) {
         var_r30 = (s32) (-1);
         fn_80123C4C((s32) (0x01000000), (s32) (0));
     } else {
         fn_80123C4C((s32) (0x02000000), (s32) (0));
         if ((u32) lbl_8049D6D0 != (u32) temp_r3) {
-            if ((s32) (*temp_r3 & 1) != 0) {
-                GXLoadTlut((s8 *) ((s8 *)temp_r3 + 0x24), (s32) (0));
+            if ((s32) (temp_r3->unk_0 & 1) != 0) {
+                GXLoadTlut((s8 *) (temp_r3->tlutObj), (s32) (0));
             }
-            GXLoadTexObj((s32) (((s8 *)temp_r3 + 4)), (s32) (0));
+            GXLoadTexObj((s32) (temp_r3->texObj), (s32) (0));
         }
     }
     lbl_8049C328 = var_r30;
@@ -460,31 +423,31 @@ void fn_80123F7C(void) {
     } while (var_r31 < 3);
 }
 
-void fn_80124148(s8 *arg0, s8 *arg1) {
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (0);
-    if ((s8 *) M2C_FIELD(arg0, s8 **, 0) == NULL) {
-        M2C_FIELD(arg0, s8 **, 0) = (s8 *) (arg1);
-        M2C_FIELD(arg0, s8 **, 4) = (s8 *) (arg1);
+void fn_80124148(TcgItem *arg0, TcgNode *arg1) {
+    arg1->next = NULL;
+    if (arg0->head == NULL) {
+        arg0->head = arg1;
+        arg0->tail = arg1;
     } else {
-        M2C_FIELD(M2C_FIELD(arg0, s8 **, 4), s8 **, 4) = (s8 *) (arg1);
-        M2C_FIELD(arg0, s8 **, 4) = (s8 *) (arg1);
+        arg0->tail->next = arg1;
+        arg0->tail = arg1;
     }
-    M2C_FIELD(arg0, s32 *, 8) = (s32) ((M2C_FIELD(arg0, s32 *, 8) + 1));
+    arg0->count = arg0->count + 1;
 }
 
 void fn_801242E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    s8 *temp_r3;
+    TcgCmdSprite *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80124394((s32) (0x64)));
+    temp_r3 = (TcgCmdSprite *) (fn_80124394((s32) (0x64)));
     if (temp_r3 != NULL) {
         fn_80124184((s32) (arg5), (s8 *) (temp_r3));
-        M2C_FIELD(temp_r3, s8 *, 0) = (s8) (1);
-        M2C_FIELD(temp_r3, s32 *, 0x5C) = (s32) (arg3);
-        M2C_FIELD(temp_r3, s32 *, 0x58) = (s32) (arg4);
-        M2C_FIELD(temp_r3, s32 *, 0x60) = (s32) (arg6);
-        memcpy((s32) ((temp_r3 + 8)), (s32) (arg0), (s32) (0x20));
-        memcpy((s32) ((temp_r3 + 0x28)), (s32) (arg1), (s32) (0x20));
-        memcpy((s32) ((temp_r3 + 0x48)), (s32) (arg2), (s32) (0x10));
+        temp_r3->node.type = (u8) (1);
+        temp_r3->unk_5C = (s32) (arg3);
+        temp_r3->unk_58 = (s32) (arg4);
+        temp_r3->flags = (s32) (arg6);
+        memcpy((s32) (temp_r3->pos), (s32) (arg0), (s32) (0x20));
+        memcpy((s32) (temp_r3->uv), (s32) (arg1), (s32) (0x20));
+        memcpy((s32) (temp_r3->color), (s32) (arg2), (s32) (0x10));
     }
 }
 
@@ -493,30 +456,30 @@ void fn_801243D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 void fn_8012450C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s8 *arg5) {
-    s8 *temp_r3;
+    TcgCmdSprite3D *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80124394((s32) (0x74)));
+    temp_r3 = (TcgCmdSprite3D *) (fn_80124394((s32) (0x74)));
     if (temp_r3 != NULL) {
         fn_80124264((s32) (arg5), (s8 *) (temp_r3));
-        M2C_FIELD(temp_r3, s8 *, 0) = (s8) (2);
-        M2C_FIELD(temp_r3, s32 *, 0x6C) = (s32) (arg3);
-        M2C_FIELD(temp_r3, s32 *, 0x68) = (s32) (arg4);
-        memcpy((s32) ((temp_r3 + 8)), (s32) (arg0), (s32) (0x30));
-        memcpy((s32) ((temp_r3 + 0x38)), (s32) (arg1), (s32) (0x20));
-        memcpy((s32) ((temp_r3 + 0x58)), (s32) (arg2), (s32) (0x10));
+        temp_r3->node.type = (u8) (2);
+        temp_r3->unk_6C = (s32) (arg3);
+        temp_r3->unk_68 = (s32) (arg4);
+        memcpy((s32) (temp_r3->pos), (s32) (arg0), (s32) (0x30));
+        memcpy((s32) (temp_r3->uv), (s32) (arg1), (s32) (0x20));
+        memcpy((s32) (temp_r3->color), (s32) (arg2), (s32) (0x10));
     }
 }
 
 void fn_80124684(s8 *arg0, s32 arg1, s32 arg2) {
-    s8 *temp_r3;
+    TcgCmd03 *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80124394((s32) (0x4C)));
+    temp_r3 = (TcgCmd03 *) (fn_80124394((s32) (0x4C)));
     if (temp_r3 != NULL) {
         fn_80124264((s32) (0), (s8 *) (temp_r3));
-        M2C_FIELD(temp_r3, s8 *, 0) = (s8) (3);
-        M2C_FIELD(temp_r3, s32 *, 0xC) = (s32) (arg1);
-        fn_8002B060((s32) ((temp_r3 + 0x40)), (s32) ((arg0 + 0x30)));
-        fn_80031A24((s32) ((temp_r3 + 0x10)), (s32 *) ((s32 *) arg0));
+        temp_r3->node.type = (u8) (3);
+        temp_r3->unk_C = (s32) (arg1);
+        fn_8002B060((s32) (temp_r3->xform.trans), (s32) ((arg0 + 0x30)));
+        fn_80031A24((s32) (temp_r3->xform.mtx), (s32 *) ((s32 *) arg0));
     }
 }
 
@@ -524,63 +487,63 @@ void fn_801246FC(void) {
 }
 
 void fn_80124700(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s8 *temp_r3;
+    TcgCmd04 *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80124394((s32) (0x50)));
+    temp_r3 = (TcgCmd04 *) (fn_80124394((s32) (0x50)));
     if (temp_r3 != NULL) {
         if (arg3 == 1) {
             fn_80124184((s32) (0), (s8 *) (temp_r3));
         } else {
             fn_80124264((s32) (0), (s8 *) (temp_r3));
         }
-        M2C_FIELD(temp_r3, s8 *, 0) = (s8) (4);
-        M2C_FIELD(temp_r3, s32 *, 0x10) = (s32) (arg1);
-        fn_8002B060((s32) ((temp_r3 + 0x44)), (s32) ((arg0 + 0x30)));
-        M2C_FIELD(temp_r3, s32 *, 0xC) = (s32) (arg2);
-        fn_80031A24((s32) ((temp_r3 + 0x14)), (s32 *) ((s32 *) arg0));
+        temp_r3->node.type = (u8) (4);
+        temp_r3->unk_10 = (s32) (arg1);
+        fn_8002B060((s32) (temp_r3->xform.trans), (s32) ((arg0 + 0x30)));
+        temp_r3->unk_C = (s32) (arg2);
+        fn_80031A24((s32) (temp_r3->xform.mtx), (s32 *) ((s32 *) arg0));
     }
 }
 
-void fn_8012479C(s8 *arg0) {
+void fn_8012479C(TcgCmd04 *arg0) {
     s32 sp8;
     s8 *temp_r3;
 
-    temp_r3 = (s8 *) (M2C_FIELD(arg0, s8 **, 0x10));
+    temp_r3 = (s8 *) (arg0->unk_10);
     if (temp_r3 != NULL) {
         sp8 = (s32) (M2C_FIELD(temp_r3, s32 *, 0x114));
-        fn_80033D2C((s32 *) (&sp8), (s32) (M2C_FIELD(arg0, s32 *, 0xC)), (s32) (1));
+        fn_80033D2C((s32 *) (&sp8), (s32) (arg0->unk_C), (s32) (1));
         fn_8017C22C((s32) (0));
         fn_80033DE4((s32) (0));
     }
 }
 
 void fn_801247FC(s32 arg0, s32 arg1) {
-    s8 *temp_r3;
+    TcgCmd06 *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80124394((s32) (0x28)));
+    temp_r3 = (TcgCmd06 *) (fn_80124394((s32) (0x28)));
     if (temp_r3 != NULL) {
         fn_80124184((s32) (0), (s8 *) (temp_r3));
-        M2C_FIELD(temp_r3, s8 *, 0) = (s8) (6);
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg0);
-        M2C_FIELD(temp_r3, s32 *, 0xC) = (s32) (arg1);
+        temp_r3->node.type = (u8) (6);
+        temp_r3->unk_8 = (s32) (arg0);
+        temp_r3->unk_C = (s32) (arg1);
     }
 }
 
 void fn_801248B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s8 *temp_r3;
+    TcgCmd07 *temp_r3;
 
     if (arg5 != 0) {
-        temp_r3 = (s8 *) (fn_80124394((s32) (0x5C)));
+        temp_r3 = (TcgCmd07 *) (fn_80124394((s32) (0x5C)));
         if (temp_r3 != NULL) {
             fn_80124184((s32) (arg7), (s8 *) (temp_r3));
-            M2C_FIELD(temp_r3, s8 *, 0) = (s8) (7);
-            memcpy((s32) ((temp_r3 + 8)), (s32) (arg0), (s32) (0x3C));
-            memcpy((s32) ((temp_r3 + 0x44)), (s32) (arg1), (s32) (4));
-            M2C_FIELD(temp_r3, s32 *, 0x48) = (s32) (arg2);
-            M2C_FIELD(temp_r3, s32 *, 0x50) = (s32) (arg4);
-            M2C_FIELD(temp_r3, s32 *, 0x4C) = (s32) (arg3);
-            M2C_FIELD(temp_r3, s32 *, 0x54) = (s32) (arg5);
-            M2C_FIELD(temp_r3, s32 *, 0x58) = (s32) (arg6);
+            temp_r3->node.type = (u8) (7);
+            memcpy((s32) (&temp_r3->xform), (s32) (arg0), (s32) (0x3C));
+            memcpy((s32) (&temp_r3->color), (s32) (arg1), (s32) (4));
+            temp_r3->unk_48 = (s32) (arg2);
+            temp_r3->unk_50 = (s32) (arg4);
+            temp_r3->unk_4C = (s32) (arg3);
+            temp_r3->unk_54 = (s32) (arg5);
+            temp_r3->unk_58 = (s32) (arg6);
         }
     }
 }
@@ -591,62 +554,62 @@ s32 fn_8012593C(s32 *arg0, s32 *arg1) {
 }
 
 void fn_80125948(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s8 *temp_r3;
+    TcgCmd09 *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80124394((s32) (0x24)));
+    temp_r3 = (TcgCmd09 *) (fn_80124394((s32) (0x24)));
     if (temp_r3 != NULL) {
         fn_80124184((s32) (arg7), (s8 *) (temp_r3));
-        M2C_FIELD(temp_r3, s8 *, 0) = (s8) (9);
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg0);
-        M2C_FIELD(temp_r3, s32 *, 0xC) = (s32) (arg1);
-        M2C_FIELD(temp_r3, s32 *, 0x10) = (s32) (arg2);
-        M2C_FIELD(temp_r3, s32 *, 0x14) = (s32) (arg3);
-        M2C_FIELD(temp_r3, s32 *, 0x18) = (s32) (arg4);
-        M2C_FIELD(temp_r3, s32 *, 0x1C) = (s32) (arg5);
-        M2C_FIELD(temp_r3, s32 *, 0x20) = (s32) (arg6);
+        temp_r3->node.type = (u8) (9);
+        temp_r3->unk_8 = (s32) (arg0);
+        temp_r3->unk_C = (s32) (arg1);
+        temp_r3->unk_10 = (s32) (arg2);
+        temp_r3->unk_14 = (s32) (arg3);
+        temp_r3->unk_18 = (s32) (arg4);
+        temp_r3->unk_1C = (s32) (arg5);
+        temp_r3->unk_20 = (s32) (arg6);
     }
 }
 
-void fn_801259D8(s8 *arg0) {
-    fn_8017C3E0((s32) (M2C_FIELD(arg0, s32 *, 8)), (f32) M2C_FIELD(arg0, u32 *, 0xC), (f32) M2C_FIELD(arg0, u32 *, 0x10), (f32) M2C_FIELD(arg0, u32 *, 0x14), (f32) M2C_FIELD(arg0, u32 *, 0x18), (f32) M2C_FIELD(arg0, u32 *, 0x1C), (f32) M2C_FIELD(arg0, u32 *, 0x20), (s32) (arg0));
+void fn_801259D8(TcgCmd09 *arg0) {
+    fn_8017C3E0((s32) (arg0->unk_8), (f32) arg0->unk_C, (f32) arg0->unk_10, (f32) arg0->unk_14, (f32) arg0->unk_18, (f32) arg0->unk_1C, (f32) arg0->unk_20, (s32) (arg0));
 }
 
 void fn_80125A74(s32 arg0, s32 arg1) {
-    s8 *temp_r3;
+    TcgCmdLayout *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80124394((s32) (0x24)));
+    temp_r3 = (TcgCmdLayout *) (fn_80124394((s32) (0x24)));
     if (temp_r3 != NULL) {
         fn_80124184((s32) (arg1), (s8 *) (temp_r3));
-        M2C_FIELD(temp_r3, s8 *, 0) = (s8) (0xA);
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg0);
+        temp_r3->node.type = (u8) (0xA);
+        temp_r3->unk_8 = (s32) (arg0);
     }
 }
 
 void fn_80125B48(s32 arg0, s32 arg1) {
-    s8 *temp_r3;
+    TcgCmdLayout *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80124394((s32) (0xC)));
+    temp_r3 = (TcgCmdLayout *) (fn_80124394((s32) (0xC)));
     if (temp_r3 != NULL) {
         fn_80124184((s32) (arg1), (s8 *) (temp_r3));
-        M2C_FIELD(temp_r3, s8 *, 0) = (s8) (0xC);
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg0);
+        temp_r3->node.type = (u8) (0xC);
+        temp_r3->unk_8 = (s32) (arg0);
     }
 }
 
-void fn_80125BA8(s8 *arg0) {
-    fn_80191F04((s8 *) (M2C_FIELD(arg0, s8 **, 8)));
+void fn_80125BA8(TcgCmdLayout *arg0) {
+    fn_80191F04((s8 *) (arg0->unk_8));
     fn_8012381C();
     lbl_8049C32C = -1;
 }
 
 void fn_80125DE0(s32 arg0, s32 arg1) {
-    s8 *temp_r3;
+    TcgCmdLayout *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80124394((s32) (0xC)));
+    temp_r3 = (TcgCmdLayout *) (fn_80124394((s32) (0xC)));
     if (temp_r3 != NULL) {
         fn_80124184((s32) (arg0), (s8 *) (temp_r3));
-        M2C_FIELD(temp_r3, s8 *, 0) = (s8) (0xD);
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg1);
+        temp_r3->node.type = (u8) (0xD);
+        temp_r3->unk_8 = (s32) (arg1);
     }
 }
 
@@ -742,7 +705,7 @@ f32 * fn_80127110(f32 *arg0, s32 *arg1, f32 *arg2) {
     return arg0;
 }
 
-void fn_80127210(S_fn_80127210_arg0 *arg0, S_fn_80127210_arg1 *arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void fn_80127210(TcgVec *arg0, f32 *arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     f32 var_f1;
     f32 var_f2;
     f32 var_f3;
@@ -754,50 +717,51 @@ void fn_80127210(S_fn_80127210_arg0 *arg0, S_fn_80127210_arg1 *arg1, s32 arg2, f
     var_f4 = farg3;
     switch ((arg2 & 0xC)) {                              /* switch 1; irregular */
     case 0:                                         /* switch 1 */
-        var_f1 = arg1->f_0;
+        var_f1 = arg1[0];
         var_f4 = var_f1 * lbl_804A0970[0];
         var_f2 = -var_f4;
         break;
     case 4:                                         /* switch 1 */
         var_f2 = lbl_804A0970[1];
-        var_f4 = arg1->f_0;
+        var_f4 = arg1[0];
         break;
     case 8:                                         /* switch 1 */
-        var_f2 = -arg1->f_0;
+        var_f2 = -arg1[0];
         var_f4 = lbl_804A0970[1];
         break;
     }
     switch ((arg2 & 0x30)) {                            /* switch 2; irregular */
     case 0:                                         /* switch 2 */
-        var_f3 = arg1->f_4 * lbl_804A0970[0];
+        var_f3 = arg1[1] * lbl_804A0970[0];
         var_f1 = -var_f3;
         break;
     case 16:                                        /* switch 2 */
         var_f1 = lbl_804A0970[1];
-        var_f3 = arg1->f_4;
+        var_f3 = arg1[1];
         break;
     case 32:                                        /* switch 2 */
-        var_f1 = -arg1->f_4;
+        var_f1 = -arg1[1];
         var_f3 = lbl_804A0970[1];
         break;
     }
-    arg0->f_0 = var_f2;
-    arg0->f_4 = var_f1;
-    arg0->f_8 = (f32) lbl_804A0970[1];
-    arg0->f_C = var_f4;
-    arg0->f_10 = var_f1;
-    arg0->f_14 = (f32) lbl_804A0970[1];
-    arg0->f_18 = var_f4;
-    arg0->f_1C = var_f3;
-    arg0->f_20 = (f32) lbl_804A0970[1];
-    arg0->f_24 = var_f2;
-    arg0->f_28 = var_f3;
-    arg0->f_2C = (f32) lbl_804A0970[1];
+    arg0[0].x = var_f2;
+    arg0[0].y = var_f1;
+    arg0[0].z = (f32) lbl_804A0970[1];
+    arg0[1].x = var_f4;
+    arg0[1].y = var_f1;
+    arg0[1].z = (f32) lbl_804A0970[1];
+    arg0[2].x = var_f4;
+    arg0[2].y = var_f3;
+    arg0[2].z = (f32) lbl_804A0970[1];
+    arg0[3].x = var_f2;
+    arg0[3].y = var_f3;
+    arg0[3].z = (f32) lbl_804A0970[1];
 }
 
 #pragma dont_inline on
 u16 fn_80126E98(s32 arg0) {
-    return (u16) (M2C_FIELD(fn_80126EBC((s32 *) ((s32 *) arg0)), u16 *, 0x1C));
+    TcgResData *data = (TcgResData *) fn_80126EBC((s32 *) arg0);
+    return data->unk_1C;
 }
 #pragma dont_inline reset
 
@@ -821,7 +785,7 @@ s32 fn_801270D4(s32 *arg0) {
 void fn_801234C0(void) {
     s32 var_r29;
 
-    if ((s32 **) M2C_FIELD(&lbl_803A3428, s32 ***, 8) != NULL) {
+    if (lbl_803A3428.base != NULL) {
         var_r29 = (s32) (0);
         do {
             fn_80122F5C((s32) (var_r29));
@@ -832,12 +796,12 @@ void fn_801234C0(void) {
         fn_8012F03C((s32) (0));
         fn_80123F7C();
         fn_80135CC0();
-        fn_80170E18((s32 **) (M2C_FIELD(&lbl_803A3428, s32 ***, 0x10)));
-        fn_80170E18((s32 **) (M2C_FIELD(&lbl_803A3428, s32 ***, 0x14)));
-        fn_80170E18((s32 **) (M2C_FIELD(&lbl_803A3428, s32 ***, 0x18)));
-        fn_80170E18((s32 **) (M2C_FIELD(&lbl_803A3428, s32 ***, 8)));
-        M2C_FIELD(&lbl_803A3428, s32 ***, 8) = (s32 **) (NULL);
-        M2C_FIELD(&lbl_803A3428, s32 *, 0) = (s32) (0);
+        fn_80170E18((s32 **) (lbl_803A3428.items10));
+        fn_80170E18((s32 **) (lbl_803A3428.items14));
+        fn_80170E18((s32 **) (lbl_803A3428.items));
+        fn_80170E18((s32 **) (lbl_803A3428.base));
+        lbl_803A3428.base = NULL;
+        lbl_803A3428.size = 0;
         fn_801237B0();
         fn_80170560((s32) (lbl_803C1A40.heaps[9]));
         fn_80170560((s32) (lbl_803C1A40.heaps[10]));
@@ -853,12 +817,12 @@ void fn_801234C0(void) {
 s8 * fn_80122D5C(s32 arg0) {
     s32 i_ctr;
     s8 *temp_r0;
-    S_fn_80122D5C_temp_r6 *temp_r6;
+    TcgResSlot *temp_r6;
 
     for (i_ctr = 0; i_ctr < 0x100; i_ctr++) {
-        temp_r6 = (S_fn_80122D5C_temp_r6 *) ((s8 *) &lbl_803A3448 + (i_ctr * 8));
-        if (arg0 == (s32) temp_r6->f_0) {
-            temp_r0 = (s8 *) (temp_r6->f_4);
+        temp_r6 = &lbl_803A3448[i_ctr];
+        if (arg0 == (s32) temp_r6->id) {
+            temp_r0 = temp_r6->res;
             if (temp_r0 != NULL) {
                 return (s8 *) (temp_r0);
             }
@@ -879,8 +843,8 @@ s32 fn_8012365C(s32 arg0) {
         return (s32) (lbl_803C1A40.heaps[10]);
     default:
         for (i_ctr = 0; i_ctr < 0x100; i_ctr++) {
-            if (arg0 == (s32) *(s32 *)((s8 *) &lbl_803A3C70 + (i_ctr * 8))) {
-                return (s32) (M2C_FIELD(((s8 *) &lbl_803A3C70 + (i_ctr * 8)), s32 *, 4));
+            if (arg0 == lbl_803A3C70[i_ctr].id) {
+                return lbl_803A3C70[i_ctr].heap;
             }
         }
         return (s32) (0);
@@ -891,14 +855,14 @@ s32 fn_8012365C(s32 arg0) {
 #pragma dont_inline on
 s32 fn_801236CC(s32 arg0, s32 arg1) {
     s32 i_ctr;
-    S_fn_801236CC_temp_r31 *temp_r31;
+    TcgHeapSlot *temp_r31;
 
     for (i_ctr = 0; i_ctr < 0x100; i_ctr++) {
-        temp_r31 = (S_fn_801236CC_temp_r31 *) ((s8 *) &lbl_803A3C70 + (i_ctr * 8));
-        if ((s32) temp_r31->f_0 == -1) {
-            temp_r31->f_0 = arg0;
-            temp_r31->f_4 = fn_80170410((s32) (1), (s32) (arg1), (s32) (0), (s32) (4));
-            return (s32) (temp_r31->f_4);
+        temp_r31 = &lbl_803A3C70[i_ctr];
+        if ((s32) temp_r31->id == -1) {
+            temp_r31->id = arg0;
+            temp_r31->heap = fn_80170410((s32) (1), (s32) (arg1), (s32) (0), (s32) (4));
+            return (s32) (temp_r31->heap);
         }
     }
     return (s32) (0);
@@ -909,22 +873,22 @@ s32 fn_801236CC(s32 arg0, s32 arg1) {
 void fn_80123FB8(s32 arg0) {
     SK_fn_80123FB8_C spC;
     s32 sp8;
-    s8 *temp_r31;
+    TcgResPair *temp_r31;
 
-    temp_r31 = (s8 *) ((s8 *) &lbl_803A3C58 + (arg0 * 8));
-    sp8 = (s32) (M2C_FIELD(temp_r31, s32 *, 4));
-    spC.f_0 = M2C_FIELD(temp_r31, s32 *, 0);
+    temp_r31 = &lbl_803A3C58[arg0];
+    sp8 = temp_r31->unk_4;
+    spC.f_0 = temp_r31->unk_0;
     fn_800445B0((s32 *) (&spC), (s32 *) (&sp8));
     fn_80039424((s32) (temp_r31));
-    fn_80044500((s32) ((temp_r31 + 4)));
+    fn_80044500((s32) (&temp_r31->unk_4));
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_801271E8(S_fn_801271E8_arg0 *arg0, S_fn_801271E8_arg1 *arg1, f32 farg0, f32 farg1, f32 farg2) {
-    arg0->f_0 = arg1->f_0 * farg0;
-    arg0->f_4 = (f32) (arg1->f_4 * farg1);
-    arg0->f_8 = (f32) (arg1->f_8 * farg2);
+void fn_801271E8(TcgVec *arg0, TcgVec *arg1, f32 farg0, f32 farg1, f32 farg2) {
+    arg0->x = arg1->x * farg0;
+    arg0->y = (f32) (arg1->y * farg1);
+    arg0->z = (f32) (arg1->z * farg2);
 }
 #pragma dont_inline reset
 
@@ -939,8 +903,8 @@ void fn_80122D38(u32 arg0, s32 arg1, s32 arg2) {
 void fn_80123628(void) {
     s32 i;
     for (i = 0; i < 0x100; i++) {
-        *(s32 *)((s8 *)&lbl_803A3C70 + i * 8) = -1;
-        *(s32 *)((s8 *)&lbl_803A3C70 + i * 8 + 4) = 0;
+        lbl_803A3C70[i].id = -1;
+        lbl_803A3C70[i].heap = 0;
     }
 }
 #pragma opt_common_subs reset
@@ -957,14 +921,14 @@ void fn_801247F0(void *arg0) {
 #pragma dont_inline on
 void fn_80123740(s32 arg0) {
     s32 var_r28;
-    S_fn_80123740_temp_r3 *temp_r3;
+    TcgHeapSlot *temp_r3;
 
     var_r28 = (s32) (0);
     do {
-        temp_r3 = (S_fn_80123740_temp_r3 *) ((s8 *) &lbl_803A3C70 + (var_r28 * 8));
-        if (arg0 == (s32) temp_r3->f_0) {
-            temp_r3->f_0 = -1;
-            fn_80170560((s32) (temp_r3->f_4));
+        temp_r3 = &lbl_803A3C70[var_r28];
+        if (arg0 == (s32) temp_r3->id) {
+            temp_r3->id = -1;
+            fn_80170560((s32) (temp_r3->heap));
         }
         var_r28 += 1;
     } while (var_r28 < 0x100);
@@ -974,14 +938,14 @@ void fn_80123740(s32 arg0) {
 #pragma dont_inline on
 void fn_801237B0(void) {
     s32 var_r28;
-    S_fn_801237B0_temp_r3 *temp_r3;
+    TcgHeapSlot *temp_r3;
 
     var_r28 = (s32) (0);
     do {
-        temp_r3 = (S_fn_801237B0_temp_r3 *) ((s8 *) &lbl_803A3C70 + (var_r28 * 8));
-        if ((s32) temp_r3->f_0 != -1) {
-            temp_r3->f_0 = -1;
-            fn_80170560((s32) (temp_r3->f_4));
+        temp_r3 = &lbl_803A3C70[var_r28];
+        if ((s32) temp_r3->id != -1) {
+            temp_r3->id = -1;
+            fn_80170560((s32) (temp_r3->heap));
         }
         var_r28 += 1;
     } while (var_r28 < 0x100);
@@ -997,7 +961,7 @@ s32 fn_80122DA4(s32 arg0, s8 *arg1) {
         return (s32) (-1);
     }
     for (i = 0; i < 0x100; i++) {
-        if (((S_w3_2DA4 *) &lbl_803A3448)[i].f_4 == NULL) {
+        if (lbl_803A3448[i].res == NULL) {
             break;
         }
     }
@@ -1012,16 +976,16 @@ s32 fn_80122DA4(s32 arg0, s8 *arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_80124860(S_fn_80124860_arg0 *arg0) {
+void fn_80124860(TcgCmd06 *arg0) {
     ((void (*)(s32, s32)) fn_80165CC4)(0x20, 0x40);
-    fn_80165C74((s32) ((s8 *) &lbl_8034F6FC + 0x28B), arg0->f_8, arg0->f_C);
+    fn_80165C74((s32) ((s8 *) &lbl_8034F6FC + 0x28B), arg0->unk_8, arg0->unk_C);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_80125AD4(S_fn_80125AD4_arg0 *arg0) {
-    s8 *p = M2C_FIELD(&lbl_803C22B0, s8 **, 0x54);
-    ((void (*)(s32, f32, f32, f32, f32, f32, f32)) fn_8017C3E0)(arg0->f_8, lbl_804A0910[1], lbl_804A0910[1], (f32) M2C_FIELD(p, u16 *, 0xE), (f32) M2C_FIELD(p, u16 *, 0x10), lbl_804A0910[1], lbl_804A0910[1]);
+void fn_80125AD4(TcgCmdLayout *arg0) {
+    TcgRenderModeObj *p = lbl_803C22B0.renderMode;
+    ((void (*)(s32, f32, f32, f32, f32, f32, f32)) fn_8017C3E0)(arg0->unk_8, lbl_804A0910[1], lbl_804A0910[1], (f32) p->viWidth, (f32) p->viHeight, lbl_804A0910[1], lbl_804A0910[1]);
 }
 #pragma dont_inline reset
 
@@ -1054,12 +1018,12 @@ void fn_80124100(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_80122FF0(s32 arg0) {
-    S_w3_2DA4 *entry;
+    TcgResSlot *entry;
     s32 i;
 
     for (i = 0; i < 0x100; i++) {
-        entry = &((S_w3_2DA4 *) lbl_803A3448)[i];
-        if (arg0 == entry->f_0 && entry->f_4 != 0) {
+        entry = &lbl_803A3448[i];
+        if (arg0 == entry->id && entry->res != 0) {
             fn_80122F5C(i);
             return;
         }
@@ -1141,7 +1105,7 @@ void fn_80124264(s32 arg0, s8 *arg1) {
     if (arg0 >= lbl_803A3428.itemCount) {
         fn_801A9384((s32) lbl_8034F6FC, 0x666, (s32) &lbl_8034F6FC[0x261], arg0);
     }
-    fn_80124148((s8 *) &lbl_803A3428.items[arg0], arg1);
+    fn_80124148(&lbl_803A3428.items[arg0], (TcgNode *) arg1);
 }
 #pragma dont_inline reset
 
@@ -1152,11 +1116,11 @@ void fn_80123598(void) {
     lbl_803A3428.used = 0;
     for (i = 0; i < lbl_803A3428.itemCount; i++) {
         lbl_803A3428.items10[i].head = 0;
-        lbl_803A3428.items10[i].unk_8 = 0;
+        lbl_803A3428.items10[i].count = 0;
         lbl_803A3428.items14[i].head = 0;
-        lbl_803A3428.items14[i].unk_8 = 0;
+        lbl_803A3428.items14[i].count = 0;
         lbl_803A3428.items[i].head = 0;
-        lbl_803A3428.items[i].unk_8 = 0;
+        lbl_803A3428.items[i].count = 0;
     }
     fn_80130680();
     fn_801362FC();
@@ -1187,13 +1151,13 @@ void fn_80124184(s32 arg0, s8 *arg1) {
         if (arg0 >= lbl_803A3428.itemCount) {
             fn_801A9384((s32) lbl_8034F6FC, 0x658, (s32) &lbl_8034F6FC[0x20B], arg0);
         }
-        fn_80124148((s8 *) &lbl_803A3428.items14[arg0], arg1);
+        fn_80124148(&lbl_803A3428.items14[arg0], (TcgNode *) arg1);
     } else {
         arg0 = labs(arg0);
         if (arg0 >= lbl_803A3428.itemCount) {
             fn_801A9384((s32) lbl_8034F6FC, 0x65D, (s32) &lbl_8034F6FC[0x235], arg0);
         }
-        fn_80124148((s8 *) &lbl_803A3428.items10[arg0], arg1);
+        fn_80124148(&lbl_803A3428.items10[arg0], (TcgNode *) arg1);
     }
 }
 #pragma dont_inline reset
@@ -1204,7 +1168,7 @@ void fn_8012381C(void) {
     TcgSysState *sys;
 
     fn_80016D44(proj);
-    sys = (TcgSysState *) lbl_803C22B0;
+    sys = &lbl_803C22B0;
     if (sys->unk_21 != 0) {
         fn_80016CCC(proj, lbl_804A0910[1], lbl_804A0910[2], lbl_804A0910[1], lbl_804A0910[3], lbl_804A0910[1], lbl_804A0910[4]);
     } else {
@@ -1227,10 +1191,10 @@ void fn_80122C5C(u32 id) {
             if (req->frames != 0) {
                 tex = (TcgTexture *) fn_80122E1C((u8) i | 0x800000);
                 {
-                    TcgRenderModeObj *rm = ((TcgSysState *) lbl_803C22B0)->renderMode;
+                    TcgRenderModeObj *rm = lbl_803C22B0.renderMode;
                     GXSetTexCopySrc(0, 0, rm->viWidth, rm->viHeight);
                 }
-                GXSetTexCopyDst(((TcgSysState *) lbl_803C22B0)->renderMode->viWidth, ((TcgSysState *) lbl_803C22B0)->renderMode->viHeight, 4, 0);
+                GXSetTexCopyDst(lbl_803C22B0.renderMode->viWidth, lbl_803C22B0.renderMode->viHeight, 4, 0);
                 GXSetDispCopyFrame2Field(0);
                 GXCopyTex(tex->image, 0);
             }
@@ -1301,7 +1265,7 @@ void fn_801238D0(s32 mode) {
     lbl_8049D6D0 = 0;
     lbl_8049C32C = -1;
     if (mode != 2) {
-        sys = (TcgSysState *) lbl_803C22B0;
+        sys = &lbl_803C22B0;
         if (sys->unk_21 != 0) {
             fn_80016CCC(proj, lbl_804A0910[1], lbl_804A0910[2], lbl_804A0910[1], lbl_804A0910[3], lbl_804A0910[1], lbl_804A0910[4]);
         } else {
@@ -1551,7 +1515,7 @@ void fn_801229DC(void) {
     for (i = 0; i < 2; i++) {
         fn_80122D38(i, 0, 0);
     }
-    sys = (TcgSysState *) lbl_803C22B0;
+    sys = &lbl_803C22B0;
     size = GXGetTexBufferSize(sys->renderMode->viWidth, (f32) sys->renderMode->viHeight, 4, 0, 0);
     lbl_803A3C48.numEntries = 2;
     lbl_803A3C48.unk_0 = 0;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "eft_main_types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
 
@@ -36,12 +37,13 @@ void fn_80170E84(s32 arg0, s8 *arg1);
 void fn_8017776C(s32 arg0);
 
 void fn_800414C0(s8 *arg0) {
+    EftMeshBuffer *mesh = (EftMeshBuffer *) arg0;
     s8 *temp_r31;
 
-    temp_r31 = (s8 *) (M2C_FIELD(arg0, s8 **, 0x14));
+    temp_r31 = (s8 *) (mesh->buffer);
     if (temp_r31 != NULL) {
         fn_80170E84((s32) (fn_8010E6AC((s32) (0))), (s8 *) (temp_r31));
-        M2C_FIELD(arg0, s8 **, 0x14) = (s8 *) (NULL);
+        mesh->buffer = (s8 *) (NULL);
     }
     fn_8017776C((s32) (arg0));
 }

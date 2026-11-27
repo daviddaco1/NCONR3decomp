@@ -2,6 +2,8 @@
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
 #include "rvl_mtx.h"
+#include "glib_g3d_types.h"
+#include "chara.h"
 
 extern "C" {
 
@@ -44,15 +46,6 @@ void GXSetCurrentMtx(s32 id);
 void PSMTXMultVec(const Mtx m, const Vec *src, Vec *dst);
 GlMtx44 *fn_80016CCC(GlMtx44 *m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
 
-struct SK_fn_800163E4_8 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; };
-struct S_fn_800173E8_arg0 {
-    u8 pad_0[0x4];
-    s32 f_4;
-    u8 pad_8[0x4];
-    s32 f_C;
-    u8 pad_10[0xA4];
-    s32 f_B4;
-};
 
 extern u8 lbl_80346580[];
 extern u8 lbl_803465A8[];
@@ -110,7 +103,7 @@ s32 fn_80016DE0(s32 arg0, s32 arg1);
 s32 fn_80016E44(s32 arg0, s32 arg1);
 s8 * fn_80016EA8(s32 arg0, s32 arg1, s8 *arg2, s8 *arg3);
 s32 fn_80016FA4(s32 arg0, s32 arg1);
-void fn_800173E8(S_fn_800173E8_arg0 *arg0);
+void fn_800173E8(GlibPolyObj *arg0);
 void fn_800177CC(s8 *arg0);
 void fn_80017C20(s8 *arg0);
 void fn_800180A4(s8 *arg0);
@@ -171,6 +164,7 @@ void fn_80016A94(s32 arg0) {
 }
 
 s32 fn_80016A98(s8 *arg0, s32 *arg1, s32 arg2) {
+    Chara *chara = (Chara *) arg0;
     s32 temp_r6;
 
     temp_r6 = (s32) (*arg1);
@@ -181,11 +175,11 @@ s32 fn_80016A98(s8 *arg0, s32 *arg1, s32 arg2) {
     if ((u32) (arg2 - 0xF0) <= 1U) {
         return (s32) (3);
     }
-    if (((s32) (temp_r6 & 0x100) != 0) && ((s32) (M2C_FIELD(arg0, s32 *, 0x50) & 0xC0000000) == 0)) {
+    if (((s32) (temp_r6 & 0x100) != 0) && ((s32) (chara->state & 0xC0000000) == 0)) {
         *arg1 = temp_r6 & 0xFFFFFEFF;
         return (s32) ((arg2 == 0) + 1);
     }
-    if (((s32) (temp_r6 & 0x400) != 0) && ((s32) (M2C_FIELD(arg0, s32 *, 0x54) & 0x04000000) != 0)) {
+    if (((s32) (temp_r6 & 0x400) != 0) && ((s32) (chara->state2 & 0x04000000) != 0)) {
         return (s32) ((arg2 == 0) + 1);
     }
     if ((s32) (temp_r6 & 0x4000) != 0) {
@@ -196,14 +190,15 @@ s32 fn_80016A98(s8 *arg0, s32 *arg1, s32 arg2) {
 }
 
 s32 fn_80016B5C(s8 *arg0, s32 arg1) {
+    Chara *chara = (Chara *) arg0;
     if (fn_8008AE14() != 0) {
         return (s32) (1);
     }
     if (((s32) (arg1 & 0x200) != 0) && (arg0 != NULL)) {
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x163C) > 0) {
+        if ((s32) chara->unk_163C > 0) {
             return (s32) (1);
         }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x1640) > 0) {
+        if ((s32) chara->unk_1640 > 0) {
             return (s32) (1);
         }
         goto block_8;
@@ -281,37 +276,39 @@ void fn_80016DD8(s32 *arg0, s32 arg1) {
 
 s8 * fn_80016EA8(s32 arg0, s32 arg1, s8 *arg2, s8 *arg3) {
     s32 temp_r3_2;
-    s8 *temp_r3;
+    GlibPolyObj *temp_r3;
 
     temp_r3_2 = (s32) (fn_80177280((s32) (arg0), (s32 *) ((s32 *) fn_80016FA4), (s32 **) (lbl_8049D628)));
     if (temp_r3_2 == 0) {
         return (s8 *) (NULL);
     }
     memset((s32) (temp_r3_2), (s32) (0), (s32) (0xC0));
-    temp_r3 = (s8 *) (fn_80018B1C((s32) (temp_r3_2)));
-    M2C_FIELD(temp_r3, s32 *, 4) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 0xC) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 0x10) = (s32) (arg1);
-    fn_80018AD0((s8 *) (temp_r3 + 0x20), (s8 *) (arg2));
-    fn_80018AD0((s8 *) (temp_r3 + 0x30), (s8 *) (arg3));
-    M2C_FIELD(temp_r3, f32 *, 0x94) = 1.0f;
-    M2C_FIELD(temp_r3, s32 *, 0xA0) = (s32) (1);
-    M2C_FIELD(temp_r3, s32 *, 0xA4) = (s32) (0x14);
-    M2C_FIELD(temp_r3, f32 *, 0xA8) = 1.0f;
-    M2C_FIELD(temp_r3, s32 *, 0xAC) = (s32) (-1);
-    M2C_FIELD(temp_r3, s32 *, 0xB0) = (s32) (-1);
-    fn_80173750((s32) ((temp_r3 + 0x50)));
-    if ((fn_8010E90C((u32) (0U), (s32) (M2C_FIELD(temp_r3, s32 *, 0x10)), (s32) (temp_r3), (s32) (0)) != 0) && (temp_r3_2 != 0)) {
+    temp_r3 = (GlibPolyObj *) (fn_80018B1C((s32) (temp_r3_2)));
+    temp_r3->flags = (s32) (0);
+    temp_r3->enabled = (s32) (0);
+    temp_r3->group = (s32) (arg1);
+    fn_80018AD0((s8 *) (temp_r3->unk_20), (s8 *) (arg2));
+    fn_80018AD0((s8 *) (temp_r3->unk_30), (s8 *) (arg3));
+    temp_r3->unk_94[0] = 1.0f;
+    temp_r3->unk_A0 = (s32) (1);
+    temp_r3->unk_A4 = (s32) (0x14);
+    temp_r3->unk_A8 = 1.0f;
+    temp_r3->colorA = (s32) (-1);
+    temp_r3->colorB = (s32) (-1);
+    fn_80173750((s32) (temp_r3->mtx));
+    if ((fn_8010E90C((u32) (0U), (s32) (temp_r3->group), (s32) (temp_r3), (s32) (0)) != 0) && (temp_r3_2 != 0)) {
         fn_8017776C((s32) (temp_r3_2));
     }
     return (s8 *) (temp_r3);
 }
 
 void fn_80018AD0(s8 *arg0, s8 *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
+    ModelQuat *dst = (ModelQuat *) arg0;
+    const ModelQuat *src = (const ModelQuat *) arg1;
+    dst->x = (f32) src->x;
+    dst->y = (f32) src->y;
+    dst->z = (f32) src->z;
+    dst->w = (f32) src->w;
 }
 
 void fn_80018AF4(s32 arg0, s32 arg1, s32 arg2) {
@@ -339,9 +336,10 @@ void fn_80018B08(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_80018B0C(s8 *arg0, f32 farg0, f32 farg1, f32 farg2) {
-    M2C_FIELD(arg0, f32 *, 0) = farg0;
-    M2C_FIELD(arg0, f32 *, 4) = farg1;
-    M2C_FIELD(arg0, f32 *, 8) = farg2;
+    Vec *dst = (Vec *) arg0;
+    dst->x = farg0;
+    dst->y = farg1;
+    dst->z = farg2;
     return (s32) (arg0);
 }
 
@@ -475,7 +473,7 @@ s32 fn_80016E44(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_800163E4(s32 arg0, s32 arg1) {
-    SK_fn_800163E4_8 sp8;
+    Mtx sp8;
     s32 temp_r3;
 
     Invalidate__Q34nw4r3g3d8G3DStateFUl((s32) (0x7FF));
@@ -576,18 +574,18 @@ void fn_800163E4(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 #pragma opt_common_subs on
-void fn_800173E8(S_fn_800173E8_arg0 *arg0) {    s32 temp_r4_2;
+void fn_800173E8(GlibPolyObj *arg0) {    s32 temp_r4_2;
 
-    if (((s32) arg0->f_C != 0) && (((((s32) ((arg0->f_4) & 0x40) == 0) != 0)) || ((s32) lbl_8049D6B0 != 0)) && (fn_80016C30((s32) ((0)), (s32) (((arg0->f_4)))) == 0)) {
+    if (((s32) arg0->enabled != 0) && (((((s32) ((arg0->flags) & 0x40) == 0) != 0)) || ((s32) lbl_8049D6B0 != 0)) && (fn_80016C30((s32) ((0)), (s32) (((arg0->flags)))) == 0)) {
         fn_800169F4(0);
-        if (((s32) ((arg0->f_4) & 0x40) != 0) && ((s32) ((arg0->f_4) & 0x02000000) != 0)) {
+        if (((s32) ((arg0->flags) & 0x40) != 0) && ((s32) ((arg0->flags) & 0x02000000) != 0)) {
             fn_800169F4((s32) ((1)));
         }
-        fn_800163E4((s32) ((arg0->f_4)), (s32) ((0)));
-        temp_r4_2 = (s32) ((arg0->f_4 & 0x40));
-        if ((temp_r4_2 != 0) && ((s32) (arg0->f_4 & 0x02000000) != 0)) {
-            GXLoadTexObj((s32) ((arg0->f_B4)), (s32) ((0)));
-            if ((s32) (arg0->f_4 & 0x40000) == 0) {
+        fn_800163E4((s32) ((arg0->flags)), (s32) ((0)));
+        temp_r4_2 = (s32) ((arg0->flags & 0x40));
+        if ((temp_r4_2 != 0) && ((s32) (arg0->flags & 0x02000000) != 0)) {
+            GXLoadTexObj((s32) ((arg0->texObj)), (s32) ((0)));
+            if ((s32) (arg0->flags & 0x40000) == 0) {
                 GXLoadTexObj((s32) ((lbl_8049D6B0 + 4)), (s32) ((1)));
             } else {
                 GXLoadTexObj((s32) (((s8 *)fn_80122E1C((s32) ((0x800001))) + 4)), (s32) ((1)));
@@ -601,13 +599,13 @@ void fn_800173E8(S_fn_800173E8_arg0 *arg0) {    s32 temp_r4_2;
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((0xB)), (s32) ((1)), (s32) ((5)), (s32) ((0)));
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((0xD)), (s32) ((1)), (s32) ((4)), (s32) ((0)));
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((0xE)), (s32) ((1)), (s32) ((4)), (s32) ((0)));
-            if ((s32) (arg0->f_4 & 0x10000) != 0) {
+            if ((s32) (arg0->flags & 0x10000) != 0) {
                 fn_800177CC((s8 *) ((s8 *) (arg0)));
             } else {
                 fn_80017C20((s8 *) ((s8 *) (arg0)));
             }
         } else if (temp_r4_2 != 0) {
-            if ((s32) (arg0->f_4 & 0x40000) == 0) {
+            if ((s32) (arg0->flags & 0x40000) == 0) {
                 GXLoadTexObj((s32) ((lbl_8049D6B0 + 4)), (s32) ((0)));
             } else {
                 GXLoadTexObj((s32) (((s8 *)fn_80122E1C((s32) ((0x800001))) + 4)), (s32) ((0)));
@@ -619,13 +617,13 @@ void fn_800173E8(S_fn_800173E8_arg0 *arg0) {    s32 temp_r4_2;
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((9)), (s32) ((1)), (s32) ((4)), (s32) ((0)));
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((0xB)), (s32) ((1)), (s32) ((5)), (s32) ((0)));
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((0xD)), (s32) ((1)), (s32) ((4)), (s32) ((0)));
-            if ((s32) (arg0->f_4 & 0x10000) != 0) {
+            if ((s32) (arg0->flags & 0x10000) != 0) {
                 fn_800177CC((s8 *) ((s8 *) (arg0)));
             } else {
                 fn_80017C20((s8 *) ((s8 *) (arg0)));
             }
-        } else if ((s32) (arg0->f_4 & 0x80) != 0) {
-            GXLoadTexObj((s32) ((arg0->f_B4)), (s32) ((0)));
+        } else if ((s32) (arg0->flags & 0x80) != 0) {
+            GXLoadTexObj((s32) ((arg0->texObj)), (s32) ((0)));
             GXClearVtxDesc();
             GXSetVtxDesc((s32) ((9)), (s32) ((1)));
             GXSetVtxDesc((s32) ((0xB)), (s32) ((1)));
@@ -633,7 +631,7 @@ void fn_800173E8(S_fn_800173E8_arg0 *arg0) {    s32 temp_r4_2;
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((9)), (s32) ((1)), (s32) ((4)), (s32) ((0)));
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((0xB)), (s32) ((1)), (s32) ((5)), (s32) ((0)));
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((0xD)), (s32) ((1)), (s32) ((4)), (s32) ((0)));
-            if ((s32) (arg0->f_4 & 0x10000) != 0) {
+            if ((s32) (arg0->flags & 0x10000) != 0) {
                 fn_800180A4((s8 *) ((s8 *) (arg0)));
             } else {
                 fn_80018370((s8 *) ((s8 *) (arg0)));
@@ -644,14 +642,14 @@ void fn_800173E8(S_fn_800173E8_arg0 *arg0) {    s32 temp_r4_2;
             GXSetVtxDesc((s32) ((0xB)), (s32) ((1)));
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((9)), (s32) ((1)), (s32) ((4)), (s32) ((0)));
             GXSetVtxAttrFmt((s32) ((0)), (s32) ((0xB)), (s32) ((1)), (s32) ((5)), (s32) ((0)));
-            if ((s32) (arg0->f_4 & 0x10000) != 0) {
+            if ((s32) (arg0->flags & 0x10000) != 0) {
                 fn_80018674((s8 *) ((s8 *) (arg0)));
             } else {
                 fn_800188B8((s8 *) ((s8 *) (arg0)));
             }
         }
         fn_80016A44((s32) ((0)));
-        if (((s32) ((arg0->f_4) & 0x40) != 0) && ((s32) ((arg0->f_4) & 0x02000000) != 0)) {
+        if (((s32) ((arg0->flags) & 0x40) != 0) && ((s32) ((arg0->flags) & 0x02000000) != 0)) {
             fn_80016A44((s32) ((1)));
         }
         fn_80016A94((s32) ((0)));

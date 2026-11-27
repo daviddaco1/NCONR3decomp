@@ -1,10 +1,10 @@
 #include "types.h"
+#include "eft_main_types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
 
 extern "C" {
 
-struct S_fn_8001AB24_var_r31 { u32 f_0; u8 pad_4[0x4]; s8 * f_8; };
 struct S_fn_8001B408_arg0 { s32 f_0; u8 pad_4[0x4]; s32 f_8; u8 pad_C[0x8]; s8 * f_14; u8 pad_18[0xC]; s32 f_24; u8 pad_28[0x12]; s16 f_3A; u8 pad_3C[0x18]; s16 f_54; s16 f_56; };
 struct S_fn_8001B408_var_r31 { s8 * f_0; u8 pad_4[0x4]; s8 * f_8; };
 extern s32 lbl_8049D680;
@@ -103,14 +103,15 @@ void fn_8001BA24(f32 farg0, f32 farg1, f32 farg2, s32 arg3) {
 #pragma opt_common_subs on
 #pragma dont_inline on
 void fn_8001AB24(s8 *arg0) {
+    EftNodeObj *mesh = (EftNodeObj *) arg0;
     u32 temp_r4;
     s8 *temp_r31;
-    S_fn_8001AB24_var_r31 *var_r31;
+    ResLink *var_r31;
 
-    for (var_r31 = M2C_FIELD(arg0, S_fn_8001AB24_var_r31 **, 0x14); var_r31->f_0 != 1U; var_r31 = (S_fn_8001AB24_var_r31 *) var_r31->f_8) {
-        fn_80019D94((s32 **) (lbl_8049D680), (s32) (var_r31->f_0));
+    for (var_r31 = mesh->nodes.next; var_r31->obj != (void *) 1U; var_r31 = (ResLink *) var_r31->next) {
+        fn_80019D94((s32 **) (lbl_8049D680), (s32) (var_r31->obj));
     }
-    temp_r31 = (s8 *) (M2C_FIELD(arg0, s8 **, 0x30));
+    temp_r31 = (s8 *) (mesh->buffer);
     if (temp_r31 != NULL) {
         fn_80170E84((s32) (fn_8010E6AC((s32) (0))), (s8 *) (temp_r31));
     }

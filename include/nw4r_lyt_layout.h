@@ -2,6 +2,7 @@
 #define NW4R_LYT_LAYOUT_H
 
 #include "types.h"
+#include "gauge_types.h"
 
 /*
  * Interfaz de nw4r::lyt usada por el game code, con el orden de virtuales de
@@ -17,6 +18,8 @@ namespace lyt {
 class AnimTransform;
 class AnimResource;
 class DrawInfo;
+class Pane;
+class GroupContainer;
 
 class ResourceAccessor {
 public:
@@ -40,6 +43,11 @@ public:
     virtual void CalculateMtx(const DrawInfo& drawInfo);                                     // at 0x30
     virtual void Draw(const DrawInfo& drawInfo);                                             // at 0x34
     virtual void Animate(u32 option);                                                        // at 0x38
+
+    u8 mAnimTransList[0xC];
+    Pane *mpRootPane;
+    GroupContainer *mpGroupContainer;
+    GaugeSize mLayoutSize;
 };
 
 } // namespace lyt

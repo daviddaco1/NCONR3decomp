@@ -1,10 +1,19 @@
 #include "types.h"
 #include "tcg_cell.h"
 #include "tcg_cell_types.h"
+#include "tcg_list.h"
+#include "glib_model.h"
 #include "m2c_macros.h"
 #include "model.h"
 #include "system_work.h"
 
+
+struct TcgCellTable {
+    TcgCell *cells;
+    void *auxiliary;
+    s32 count;
+    s32 auxiliaryCount;
+};
 
 extern "C" {
 
@@ -288,12 +297,12 @@ s8 * fn_8012750C(s8 *arg0, s32 arg1) {
 }
 
 void fn_80127594(s8 **arg0) {
-    s8 *temp_r3;
+    TcgCellTable *temp_r3;
     s8 *temp_r4;
 
-    temp_r3 = (s8 *) (*arg0);
+    temp_r3 = (TcgCellTable *) (*arg0);
     if (temp_r3 != NULL) {
-        temp_r4 = (s8 *) (M2C_FIELD(temp_r3, s8 **, 4));
+        temp_r4 = (s8 *) (temp_r3->auxiliary);
         if (temp_r4 != NULL) {
             fn_80170E84((s32) (lbl_803C1A40.heaps[9]), (s8 *) (temp_r4));
         }
@@ -378,13 +387,14 @@ void fn_8012A59C(s32 *arg0, s8 *arg1) {
 
 void fn_8012A6CC(TcgCell *arg0, s32 arg1) {
     arg0->unk_00C = arg1;
-    M2C_FIELD(arg0, s32 *, 0x334) = (s32) (0);
+    arg0->unk_334 = (s32) (0);
     arg0->flags = (arg0->flags & 0xEFFFFFFF) | 0x402;
 }
 
 void fn_8012A6EC(s8 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (arg1);
-    M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0) | 0x402));
+    TcgCell *cell = (TcgCell *) arg0;
+    cell->unk_014 = (s32) (arg1);
+    cell->flags = (s32) ((cell->flags | 0x402));
 }
 
 void fn_8012A700(TcgCell *arg0, s32 arg1) {
@@ -506,21 +516,23 @@ void fn_8012A950(TcgCell *arg0, void *arg1, u32 arg2) {
 }
 
 void fn_8012A974(s8 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    M2C_FIELD(arg0, f32 *, 0x34) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x38) = farg1;
-    M2C_FIELD(arg0, f32 *, 0x3C) = farg2;
-    M2C_FIELD(arg0, f32 *, 0x40) = farg1;
-    M2C_FIELD(arg0, f32 *, 0x44) = farg2;
-    M2C_FIELD(arg0, f32 *, 0x48) = farg3;
-    M2C_FIELD(arg0, f32 *, 0x4C) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x50) = farg3;
-    M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0) | 0x402));
+    TcgCell *cell = (TcgCell *) arg0;
+    cell->textureQuad.corners[0].s = farg0;
+    cell->textureQuad.corners[0].t = farg1;
+    cell->textureQuad.corners[1].s = farg2;
+    cell->textureQuad.corners[1].t = farg1;
+    cell->textureQuad.corners[2].s = farg2;
+    cell->textureQuad.corners[2].t = farg3;
+    cell->textureQuad.corners[3].s = farg0;
+    cell->textureQuad.corners[3].t = farg3;
+    cell->flags = (s32) ((cell->flags | 0x402));
 }
 
 void fn_8012AAB0(s8 *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x30) = farg1;
-    M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0) | 0x402));
+    TcgCell *cell = (TcgCell *) arg0;
+    cell->unk_02C[0] = farg0;
+    cell->unk_02C[1] = farg1;
+    cell->flags = (s32) ((cell->flags | 0x402));
 }
 
 void fn_8012AAC8(TcgCell *arg0, void *arg1, u32 arg2, u32 arg3) {
@@ -593,7 +605,8 @@ void fn_8012ABFC(s32 *arg0, s32 arg1, f32 farg0) {
 }
 
 f32 fn_8012AC44(s32 arg0, s32 arg1) {
-    return M2C_FIELD((arg0 + (arg1 * 0x2C)), f32 *, 0x70);
+    TcgCell *cell = (TcgCell *) arg0;
+    return cell->tracks[arg1].unk_1C;
 }
 
 void fn_8012AC54(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
@@ -994,13 +1007,13 @@ void fn_8012B5B0(void) {
 void fn_8012B5B4(void) {
     s32 spC;
     s32 sp8;
-    s32 temp_r3;
+    TcgListObj *temp_r3;
 
-    temp_r3 = (s32) (fn_8012FE70());
+    temp_r3 = (TcgListObj *) (fn_8012FE70());
     if (temp_r3 != 0) {
-        spC = (s32) (M2C_FIELD(temp_r3, s32 *, 0x114));
+        spC = (s32) (temp_r3->model);
         fn_80033E58((s32 *) (&spC));
-        sp8 = (s32) (M2C_FIELD(temp_r3, s32 *, 0x114));
+        sp8 = (s32) (temp_r3->model);
         fn_800340D8((s32 *) (&sp8), (s32) (0x100));
     }
 }
@@ -1024,13 +1037,13 @@ void fn_8012B60C(s32 arg0, s32 arg1) {
 void fn_8012B68C(void) {
     s32 spC;
     s32 sp8;
-    s32 temp_r3;
+    TcgListObj *temp_r3;
 
-    temp_r3 = (s32) (fn_8012FE70());
+    temp_r3 = (TcgListObj *) (fn_8012FE70());
     if (temp_r3 != 0) {
-        spC = (s32) (M2C_FIELD(temp_r3, s32 *, 0x114));
+        spC = (s32) (temp_r3->model);
         fn_800340D8((s32 *) (&spC), (s32) (0));
-        sp8 = (s32) (M2C_FIELD(temp_r3, s32 *, 0x114));
+        sp8 = (s32) (temp_r3->model);
         fn_80033F08((s32 *) (&sp8));
     }
 }
@@ -1066,9 +1079,11 @@ void fn_8012B770(void) {
 }
 
 s32 fn_8012B7A4(s8 *arg0, f32 *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    Vec *dst = (Vec *) arg0;
+    const Vec *src = (const Vec *) arg1;
+    dst->x = (f32) src->x;
+    dst->y = (f32) src->y;
+    dst->z = (f32) src->z;
     return (s32) (arg0);
 }
 
@@ -1077,18 +1092,21 @@ s32 fn_8012B880(void) {
 }
 
 void fn_8012BE54(s8 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2B4) = (s32) ((M2C_FIELD(arg0, s32 *, 0x2B4) + 1));
+    TcgCell *cell = (TcgCell *) arg0;
+    cell->params[1].value = (s32) ((cell->params[1].value + 1));
 }
 
 void fn_8012BE64(s8 *arg0) {
-    fn_801247FC((s32) (M2C_FIELD(arg0, s32 *, 0x2B0)), (s32) (M2C_FIELD(arg0, s32 *, 0x2B4)));
+    TcgCell *cell = (TcgCell *) arg0;
+    fn_801247FC((s32) (cell->params[0].value), (s32) (cell->params[1].value));
 }
 
 void fn_8012BE74(void) {
 }
 
 void fn_8012BE78(s8 *arg0) {
-    fn_801248B0((s32) ((arg0 + 0x2C8)), (s32) ((arg0 + 0x210)), (s32) (M2C_FIELD(arg0, s32 *, 0x14)), (s32) (M2C_FIELD(arg0, s32 *, 0x18)), (s32) (M2C_FIELD(arg0, s32 *, 0)), (s32) (M2C_FIELD(arg0, s32 *, 0x2B0)), (s32) (M2C_FIELD(arg0, s32 *, 0x2B4)), (s32) (M2C_FIELD(arg0, s32 *, 0x10)));
+    TcgCell *cell = (TcgCell *) arg0;
+    fn_801248B0((s32) (cell->mtx), (s32) (&cell->colorTracks[0].out), (s32) (cell->unk_014), (s32) (cell->unk_018), (s32) (cell->flags), (s32) (cell->params[0].value), (s32) (cell->params[1].value), (s32) (cell->unk_010));
 }
 
 void fn_8012BF70(void) {
@@ -1125,19 +1143,21 @@ void fn_8012D2CC(s32 *arg0) {
 }
 
 void fn_8012D334(s8 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2B0) = (s32) ((M2C_FIELD(arg0, s32 *, 0x2B0) + M2C_FIELD(arg0, s32 *, 0x2B4)));
+    TcgCell *cell = (TcgCell *) arg0;
+    cell->params[0].value = (s32) ((cell->params[0].value + cell->params[1].value));
 }
 
 void fn_8012D71C(s8 *arg0) {
+    TcgCell *cell = (TcgCell *) arg0;
     s32 temp_r0;
     s32 temp_r4;
 
-    temp_r0 = (s32) (M2C_FIELD(arg0, s32 *, 0x2B4) + 1);
-    M2C_FIELD(arg0, s32 *, 0x2B4) = (s32) (temp_r0);
-    temp_r4 = (s32) (M2C_FIELD(arg0, s32 *, 0x2B0));
+    temp_r0 = (s32) (cell->params[1].value + 1);
+    cell->params[1].value = (s32) (temp_r0);
+    temp_r4 = (s32) (cell->params[0].value);
     if (temp_r4 <= temp_r0) {
-        M2C_FIELD(arg0, s32 *, 0x2B4) = (s32) (temp_r4);
-        M2C_FIELD(arg0, s32 *, 0x28) = (s32) (0);
+        cell->params[1].value = (s32) (temp_r4);
+        cell->active = (s32) (0);
     }
 }
 
@@ -1161,7 +1181,8 @@ void fn_8012DF40(s8 *arg0) {
 }
 
 void fn_8012E0E0(s8 *arg0) {
-    fn_80125A74((s32) (M2C_FIELD(arg0, s32 *, 0xC)), (s32) (M2C_FIELD(arg0, s32 *, 0x10)));
+    TcgCell *cell = (TcgCell *) arg0;
+    fn_80125A74((s32) (cell->unk_00C), (s32) (cell->unk_010));
 }
 
 #pragma dont_inline on
@@ -1210,67 +1231,63 @@ void fn_801272F4(TcgTextureQuad *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_80128498(s8 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
+    TcgCell *cell = (TcgCell *) arg1;
     s32 temp_r0;
-    s32 var_r27;
     s32 var_r26;
     s8 *temp_r25;
-    s8 *temp_r3;
+    TcgScaleTrack *track;
 
     var_r26 = (s32) (0);
-    var_r27 = (s32) (0);
     do {
-        temp_r3 = (s8 *) ((s8 *)arg1 + var_r27);
-        temp_r25 = (s8 *) (0xD8 + temp_r3);
-        temp_r0 = (s32) (M2C_FIELD(temp_r3, s32 *, 0xD8));
+        track = &cell->scaleTracks[var_r26];
+        temp_r25 = (s8 *) track;
+        temp_r0 = (s32) (track->flags);
         if (temp_r0 != 0) {
             if ((s32) (temp_r0 & 2) != 0) {
                 fn_80128598((s32) (arg0), (s8 *) (temp_r25), (s32) (arg2), (u32) ((u32) arg3));
             }
-            if ((s32) (M2C_FIELD(temp_r3, s32 *, 0xD8) & 4) != 0) {
+            if ((s32) (track->flags & 4) != 0) {
                 fn_8012865C((s32) (arg0), (s8 *) (temp_r25), (s32) (arg2), (u32) ((u32) arg3));
             }
-            if ((s32) (M2C_FIELD(temp_r3, s32 *, 0xD8) & 8) != 0) {
+            if ((s32) (track->flags & 8) != 0) {
                 fn_80128754((s32) (arg0), (s8 *) (temp_r25), (s32) (arg2), (u32) ((u32) arg3));
             }
-            if ((s32) (M2C_FIELD(temp_r3, s32 *, 0xD8) & 0x10) != 0) {
+            if ((s32) (track->flags & 0x10) != 0) {
                 fn_80128848((s32) (arg0), (s8 *) (temp_r25), (s32) (arg2), (u32) ((u32) arg3));
             }
             *arg1 |= 0x400;
         }
         var_r26 = (s32) (1 + var_r26);
-        var_r27 = (s32) (var_r27 + 0x20);
     } while (3 > var_r26);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_80128D88(s8 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
+    TcgCell *cell = (TcgCell *) arg1;
     s32 temp_r0;
-    s32 var_r31;
     s32 var_r30;
     s8 *temp_r29;
-    s8 *temp_r3;
+    TcgWave *track;
 
     var_r30 = (s32) (0);
-    var_r31 = (s32) (0);
     do {
-        temp_r3 = (s8 *) ((s8 *)arg1 + var_r31);
-        temp_r29 = (s8 *) (temp_r3 + 0x18C);
-        temp_r0 = (s32) (M2C_FIELD(temp_r3, s32 *, 0x18C));
+        track = &cell->waves[var_r30];
+        temp_r29 = (s8 *) track;
+        temp_r0 = (s32) (track->flags);
         if (temp_r0 != 0) {
             if ((s32) (temp_r0 & 2) != 0) {
                 fn_80128E64((s32) (arg0), (s8 *) (temp_r29), (s32) (arg2), (u32) ((u32) arg3));
             }
-            if ((s32) (M2C_FIELD(temp_r3, s32 *, 0x18C) & 4) != 0) {
+            if ((s32) (track->flags & 4) != 0) {
                 fn_80128F70((s32) (arg0), (s8 *) (temp_r29), (s32) (arg2), (u32) ((u32) arg3));
             }
-            if ((s32) (M2C_FIELD(temp_r3, s32 *, 0x18C) & 8) != 0) {
+            if ((s32) (track->flags & 8) != 0) {
                 fn_8012907C((s32) (arg0), (s8 *) (temp_r29), (s32) (arg2), (u32) ((u32) arg3));
             }
             *arg1 |= 0x400;
         }
         var_r30 += 1;
-        var_r31 = (s32) (0x20 + var_r31);
     } while (3 > var_r30);
 }
 #pragma dont_inline reset
@@ -1334,23 +1351,26 @@ s32 fn_8012B7C0(S_fn_8012B7C0_arg0 *arg0) {
 
 #pragma dont_inline on
 void fn_8012A4E0(s32 *arg0, s8 *arg1, s8 *arg2) {
+    TcgListObj *obj = (TcgListObj *) arg1;
+    GlibModelBody *body;
     SK_fn_8012A4E0_8 sp8;
     s32 temp_r31;
-    s8 *temp_r3_2;
+    GlibModelNode *temp_r3_2;
 
     if (arg1 != NULL) {
         fn_80031A24((s32) (arg2), (s32 *) ((s8 *)arg0 + 0x2C8));
         fn_8002B060((s32) ((arg2 + 0x30)), (s32) (((s8 *)arg0 + 0x2F8)));
-        temp_r31 = (s32) (M2C_FIELD(arg1, s32 *, 0x2C));
+        temp_r31 = (s32) (obj->cell);
         if (temp_r31 != 0) {
             fn_8003CF70((s32) (arg2), (s32) (temp_r31 + 0x2C8), (s32) (arg2));
             fn_80127110((f32 *) ((f32 *) (arg2 + 0x30)), (s32 *) (temp_r31 + 0x2C8), (f32 *) ((f32 *) (arg2 + 0x30)));
             fn_80031AF4((f32 *) ((f32 *) (arg2 + 0x30)), (f32 *) (temp_r31 + 0x2F8));
         }
-        sp8.f_0 = M2C_FIELD(arg1, s32 *, 0x114);
-        temp_r3_2 = (s8 *) (M2C_FIELD(fn_800341DC((s32 *) (&sp8)), s8 **, 0xD0));
-        M2C_FIELD(temp_r3_2, s32 *, 0x40) = (s32) ((M2C_FIELD(temp_r3_2, s32 *, 0x40) | 0xF00));
-        fn_80122330((s8 *) (temp_r3_2 + 0xF0), (s8 *) (arg2));
+        sp8.f_0 = obj->model;
+        body = fn_800341DC((s32 *) &sp8);
+        temp_r3_2 = body->nodes;
+        temp_r3_2->local.flags = (s32) ((temp_r3_2->local.flags | 0xF00));
+        fn_80122330((s8 *) temp_r3_2->local.unkB0, (s8 *) (arg2));
     }
 }
 #pragma dont_inline reset
@@ -1378,9 +1398,9 @@ s32 fn_8012A600(TcgCell *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #pragma dont_inline on
 void fn_80128A64(s32 arg0, S_fn_80128A64_arg1 *arg1, s32 arg2, u32 arg3) {
-    if (arg1->f_8 != M2C_FIELD(&lbl_804A0970, f32 *, 4)) {
+    if (arg1->f_8 != lbl_804A0970.zero) {
         f32 t = arg1->f_8 * (f32) arg3;
-        t *= M2C_FIELD(&lbl_804A0970, f32 *, 0x10);
+        t *= lbl_804A0970.inv256;
         arg1->f_4 += t;
         arg1->f_4 = fn_8012B734(arg1->f_4);
     }
@@ -1396,9 +1416,9 @@ s32 fn_80128294(s32 arg0, TcgTrack *arg1, s32 arg2, u32 arg3) {
 
     temp_r3 = (s32) (arg1->duration);
     if (((s32) arg1->time < temp_r3) || (temp_r3 == 0)) {
-        s8 *k = (s8 *) &lbl_804A0970;
+        TcgCellConst *k = (TcgCellConst *) &lbl_804A0970;
         temp_f31 = arg1->rate * (f32) arg3;
-        temp_f31 = M2C_FIELD(k, f32 *, 0x20) * (temp_f31 * M2C_FIELD(k, f32 *, 0x10));
+        temp_f31 = k->percent * (temp_f31 * k->inv256);
         temp_f30 = arg1->accel;
         fn_80127424(&arg1->delay, &arg1->time, (u32) (arg3));
         temp_r3_2 = (s32) (arg1->duration);
@@ -1487,14 +1507,14 @@ void fn_80128AD8(s32 arg0, s8 *arg1, s32 arg2, u32 arg3) {
 
 #pragma dont_inline on
 void fn_8012A9A4(S_fn_8012A9A4_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    s32 *temp_r3;
+    TcgTexture *temp_r3;
 
-    temp_r3 = (s32 *) (fn_80122E1C((s32) (arg0->f_C)));
+    temp_r3 = (TcgTexture *) (fn_80122E1C((s32) (arg0->f_C)));
     if (temp_r3 != NULL) {
-        farg0 /= (f32) M2C_FIELD(temp_r3, u16 *, 0x34);
-        farg1 /= (f32) M2C_FIELD(temp_r3, u16 *, 0x36);
-        farg2 /= (f32) M2C_FIELD(temp_r3, u16 *, 0x34);
-        farg3 /= (f32) M2C_FIELD(temp_r3, u16 *, 0x36);
+        farg0 /= (f32) temp_r3->width;
+        farg1 /= (f32) temp_r3->height;
+        farg2 /= (f32) temp_r3->width;
+        farg3 /= (f32) temp_r3->height;
         fn_8012A974((s8 *) (arg0), farg0, farg1, farg2, farg3);
     }
 }
@@ -1502,8 +1522,9 @@ void fn_8012A9A4(S_fn_8012A9A4_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 
 
 #pragma dont_inline on
 s32 fn_8012B888(s32 arg0) {
+    TcgCell *cell = (TcgCell *) arg0;
 
-    switch ((M2C_FIELD(arg0, u32 *, 0x1C))) {
+    switch ((cell->type)) {
     case 1:
         fn_8012BE64((s8 *) ((s8 *) arg0));
         break;

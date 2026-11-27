@@ -7,6 +7,7 @@
 #include "glib_scene.h"
 #include "glib_shadow.h"
 #include "glib_camera.h"
+#include "glib_reflection.h"
 
 
 // Identificador de un elemento de glib::Manager: indice en la tabla y tipo del gestor
@@ -430,11 +431,13 @@ void fn_800388DC(f32 farg0, f32 farg1) {
 }
 
 u32 fn_800388EC(s8 *arg0) {
-    return (u32) (M2C_FIELD(arg0, u32 *, 0xC));
+    GlibReflection *self = (GlibReflection *) arg0;
+    return (u32) (self->count);
 }
 
 s32 fn_800388F4(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x18));
+    GlibReflection *self = (GlibReflection *) arg0;
+    return (s32) (self->cameraId);
 }
 
 void fn_800388FC(s8 *arg0, s32 arg1) {
@@ -446,7 +449,8 @@ s32 fn_8003899C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_800389D8(s8 *arg0, s32 arg1) {
-    return (s32) ((M2C_FIELD(arg0, s32 *, 0x10) & arg1) != 0);
+    GlibReflection *self = (GlibReflection *) arg0;
+    return (s32) ((self->flags & arg1) != 0);
 }
 
 s8 * fn_800389EC(s8 **arg0) {
@@ -466,10 +470,11 @@ s32 * fn_800380BC(s8 *arg0, u32 arg1) {
 }
 
 s32 * fn_80038934(s8 *arg0, u32 arg1) {
-    if (arg1 >= (u32) M2C_FIELD(arg0, u32 *, 0xC)) {
+    GlibReflection *self = (GlibReflection *) arg0;
+    if (arg1 >= (u32) self->count) {
         fn_801A9384((s32) &lbl_80348360, 0x6C, (s32) &lbl_80348334);
     }
-    return (s32 *) ((s8 *) M2C_FIELD(arg0, s32 *, 8) + (arg1 * 0x54));
+    return (s32 *) (&self->entries[arg1]);
 }
 
 #pragma dont_inline on

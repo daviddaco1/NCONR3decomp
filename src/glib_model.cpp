@@ -4,6 +4,8 @@
 #include "nw4r_g3d_obj.h"
 #include "rvl_mtx.h"
 #include "glib_model.h"
+#include "glib_scene_data.h"
+#include "glib_resource_layout.h"
 
 typedef void (*GlibModelCallback)(void *target, void *a, void *b, void *c);
 struct GlibModelListener_80031594 {
@@ -44,14 +46,6 @@ class Model;
 
 extern "C" {
 
-struct S_fn_8002EB6C_arg0 {
-    u8 pad_0[0xC];
-    nw4r::g3d::AnmObjChr * f_C;
-    u8 pad_10[0x64];
-    s32 f_74;
-    f32 f_78;
-    f32 f_7C;
-};
 // Bloque de recurso: offset relativo a la base y tipo (0, 1, 2)
 struct GlibResData {
     u32 size;
@@ -66,12 +60,13 @@ struct GlibScnGroup : public nw4r::g3d::ScnGroup {
 };
 // Retrollamadas del calculo de matrices de mundo (ScnMdl::ExecCallbackA/B/C)
 typedef s32 (*GlibCalcWorldCallback)(void *target, u32 nodeId, Vec *scale, Mtx *mtx);
+typedef s32 (*GlibCalcViewCallback)(void *target, u32 nodeId, s32 mtx);
 struct GlibCalcWorldListener {
     void *vtable;
     void *target;
     GlibCalcWorldCallback cbA;
     GlibCalcWorldCallback cbB;
-    void *cbC;
+    GlibCalcViewCallback cbC;
 };
 struct GlibModelCallbackState {
     u8 pad_0[0xC];
@@ -80,18 +75,8 @@ struct GlibModelCallbackState {
 
 // glib::Model
 
-struct S_fn_8002ED44_arg0 {
-    u8 pad_0[0x8];
-    s32 f_8;
-    u8 pad_C[0x10];
-    GlibModelCallbackState *f_1C;
-};
-struct S_fn_8002E958_arg0 { u8 pad_0[0x8]; s8 ** f_8; u8 pad_C[0xE4]; GlibModelNode *f_F0; u32 f_F4; };
-struct S_fn_8002EC5C_arg0 { u8 pad_0[0xC]; nw4r::g3d::AnmObjChr * f_C; };
 
 struct SK_fn_8002DDBC_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; };
-struct E_fn_8002DDBC { u8 pad_0[0x8]; s32 f_8; u8 pad_C[0x218]; u8 f_224[0x5C]; };
-struct S_fn_8002DDBC_arg0 { s32 f_0; u8 pad_4[0xCC]; E_fn_8002DDBC *f_D0; u32 f_D4; };
 struct SK_fn_8002EF2C_14 { s8 *p; };
 extern u8 lbl_8033C738[];
 extern u8 lbl_8033C758[];
@@ -244,20 +229,20 @@ s32 GetResUserData__Q34nw4r3g3d9ResAnmChrFv(s32 *node);
 nw4r::g3d::AnmObjChr * fn_8002AD78(GlibModel *model);
 void CalcChrAnmResult__Q34nw4r3g3d7ResNodeCFPQ34nw4r3g3d12ChrAnmResult(s32 *node, nw4r::g3d::ChrAnmResult *result);
 void GetTranslate__Q34nw4r3g3d12ChrAnmResultCFPQ34nw4r4math4VEC3(const nw4r::g3d::ChrAnmResult *result, Vec *trans);
-void fn_8002DDBC(S_fn_8002DDBC_arg0 *arg0, s32 arg1, s8 **arg2);
+void fn_8002DDBC(GlibModelBody *arg0, s32 arg1, s8 **arg2);
 void fn_8002E494(s32 *arg0, s32 *arg1);
 s32 * fn_8002E628(s32 *arg0, s32 arg1);
 void fn_8002E658(s32 *arg0, s32 *arg1);
-s32 fn_8002E958(S_fn_8002E958_arg0 *arg0);
-s32 fn_8002EB6C(S_fn_8002EB6C_arg0 *arg0, s32 arg1, s32 arg2);
-s32 fn_8002EC5C(S_fn_8002EC5C_arg0 *arg0, u32 arg1);
-void fn_8002ECF8(s8 *arg0);
-s32 fn_8002ED44(S_fn_8002ED44_arg0 *arg0, s32 arg1);
+s32 fn_8002E958(GlibModel *arg0);
+s32 fn_8002EB6C(GlibModel *arg0, s32 arg1, s32 arg2);
+s32 fn_8002EC5C(GlibModel *arg0, u32 arg1);
+void fn_8002ECF8(GlibModel *arg0);
+s32 fn_8002ED44(GlibModel *arg0, s32 arg1);
 s32 fn_8002ED88(s8 *arg0);
 u32 fn_8002EF2C(s32 arg0, s32 arg1);
 s8 * fn_8002F230(s8 *arg0, s32 arg1);
 void fn_8002F260(s32 *arg0, s32 *arg1);
-s32 * fn_80030CC4(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 * fn_80030CC4(GlibModelManager *arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_80030DEC(s32 arg0);
 s32 * fn_80030DF4(s32 *arg0, s32 arg1);
 void fn_80030E24(s32 *arg0, s32 *arg1);
@@ -287,7 +272,7 @@ void fn_80031164(s32 *arg0, s32 arg1);
 s32 fn_80031174(s32 *arg0, s32 arg1);
 void fn_80031188(s32 *arg0, s32 arg1);
 s32 fn_80031198(s32 *arg0, s32 arg1);
-s32 fn_800311AC(s8 *arg0);
+s32 fn_800311AC(GlibModel *arg0);
 bool fn_800311BC(s8 *arg0, s32 arg1);
 s32 fn_800311D0(s8 *arg0);
 s32 fn_800311E0(s32 arg0);
@@ -295,9 +280,9 @@ void fn_80031208(s8 *arg0, s32 arg1);
 void fn_80031218(s32 arg0);
 void fn_80031220(GlibModelCallbackState *state, s8 **mdl, s32 enable);
 void fn_80031244(s8 **arg0, s32 arg1);
-s32 fn_80031294(s32 *arg0);
+s32 fn_80031294(GlibModel *arg0);
 void fn_8003129C(s32 arg0, s8 **arg1);
-s8 * fn_800312EC(s8 *arg0, s32 arg1);
+s8 * fn_800312EC(GlibCalcWorldListener *arg0, s32 arg1);
 s32 fn_80031348(s32 arg0, s32 arg1);
 void fn_80031350(s8 *, s32, s32);
 void fn_80031360(s8 *, s32, s32);
@@ -306,7 +291,7 @@ void fn_80031378(s32 *arg0, s32 arg1);
 void fn_80031380(s32 *arg0, s32 arg1);
 void fn_80031388(s32 *arg0, s32 arg1);
 void fn_80031390(s8 *arg0, s8 **arg1);
-s8 * fn_800313D4(s8 *arg0, s32 arg1);
+s8 * fn_800313D4(GlibModelListener_80031594 *arg0, s32 arg1);
 s8 * fn_80031438(s32 arg0, s8 *arg1);
 void fn_80031440(s32 arg0);
 void fn_80031448(s32 arg0);
@@ -329,7 +314,7 @@ void fn_800315F4(GlibModelListener_80031594 *self, void *a, void *b, void *dummy
 void fn_80031614(GlibModelListener_80031594 *self, void *a, void *b, void *dummy, void *c);
 s32 fn_80031634(s32 arg0, s16 arg1);
 void fn_80031690(s32 arg0);
-void fn_8003184C(s8 *arg0, s32 *arg1);
+void fn_8003184C(GlibCalcWorldListener *arg0, s32 *arg1);
 Vec * fn_80018B88(Vec *vec);
 void GetScale__Q34nw4r3g3d12ChrAnmResultCFPQ34nw4r4math4VEC3(void *result, Vec *scale);
 void GetMtx__Q34nw4r3g3d12ChrAnmResultCFPQ34nw4r4math5MTX34(void *result, Mtx *mtx);
@@ -539,17 +524,19 @@ void fn_8002E658(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
 }
 
-void fn_8002ECF8(s8 *arg0) {
-    if (((s32) M2C_FIELD(arg0, s32 *, 0x1C) != 0) && (fn_800311BC((s8 *) (arg0), (s32) (0x400)) != 0)) {
-        fn_80031218((s32) (M2C_FIELD(arg0, s32 *, 8)));
+void fn_8002ECF8(GlibModel *arg0) {
+    if (((s32) arg0->cbState != 0) && (fn_800311BC((s8 *) (arg0), (s32) (0x400)) != 0)) {
+        fn_80031218((s32) (arg0->mdl));
     }
 }
 
 s32 fn_8002ED88(s8 *arg0) {
-    if (fn_800311AC((s8 *) (arg0)) != 0) {
-        return (s32) (M2C_FIELD(arg0, s32 *, 0x14));
+    GlibModel *model = (GlibModel *) arg0;
+
+    if (fn_800311AC(model) != 0) {
+        return (s32) (model->group);
     }
-    return (s32) (M2C_FIELD(arg0, s32 *, 8));
+    return (s32) (model->mdl);
 }
 
 s8 * fn_8002F230(s8 *arg0, s32 arg1) {
@@ -608,10 +595,13 @@ void fn_80030E74(s32 *arg0, s32 *arg1) {
 }
 
 void fn_80030E80(s32 *arg0, s32 *arg1) {
-    M2C_FIELD(arg0, u8 *, 0) = (u8) ((u8) M2C_FIELD(arg1, u8 *, 0));
-    M2C_FIELD(arg0, u8 *, 1) = (u8) ((u8) M2C_FIELD(arg1, u8 *, 1));
-    M2C_FIELD(arg0, u8 *, 2) = (u8) ((u8) M2C_FIELD(arg1, u8 *, 2));
-    M2C_FIELD(arg0, u8 *, 3) = (u8) ((u8) M2C_FIELD(arg1, u8 *, 3));
+    GlibMaterialColor *dst = (GlibMaterialColor *) arg0;
+    GlibMaterialColor *src = (GlibMaterialColor *) arg1;
+
+    dst->r = src->r;
+    dst->g = src->g;
+    dst->b = src->b;
+    dst->a = src->a;
 }
 
 s32 fn_80030F44(void) {
@@ -679,16 +669,20 @@ s32 fn_80031198(s32 *arg0, s32 arg1) {
     return (s32) ((*arg0 & arg1) != 0);
 }
 
-s32 fn_800311AC(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x14) != 0);
+s32 fn_800311AC(GlibModel *arg0) {
+    return (s32) (arg0->group != 0);
 }
 
 bool fn_800311BC(s8 *arg0, s32 arg1) {
-    return ((M2C_FIELD(arg0, s32 *, 0x20) & arg1) != 0);
+    GlibModel *model = (GlibModel *) arg0;
+
+    return ((model->body.attr & arg1) != 0);
 }
 
 s32 fn_800311D0(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x10) != 0);
+    GlibModel *model = (GlibModel *) arg0;
+
+    return (s32) (model->mdlCalc != 0);
 }
 
 s32 fn_800311E0(s32 arg0) {
@@ -696,7 +690,9 @@ s32 fn_800311E0(s32 arg0) {
 }
 
 void fn_80031208(s8 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((M2C_FIELD(arg0, s32 *, 0x20) | arg1));
+    GlibModel *model = (GlibModel *) arg0;
+
+    model->body.attr = (s32) ((model->body.attr | arg1));
 }
 
 void fn_80031218(s32 arg0) {
@@ -712,8 +708,8 @@ void fn_80031244(s8 **arg0, s32 arg1) {
     DisableScnMdlCallbackTiming__Q34nw4r3g3d12ScnMdlSimpleFQ44nw4r3g3d6ScnObj6Timing((s8 *) (arg0), (s32) (2));
 }
 
-s32 fn_80031294(s32 *arg0) {
-    return (s32) (fn_8002AE00((s8 *) (M2C_FIELD(arg0, s8 **, 8))));
+s32 fn_80031294(GlibModel *arg0) {
+    return (s32) (fn_8002AE00((s8 *) (arg0->mdl)));
 }
 
 void fn_8003129C(s32 arg0, s8 **arg1) {
@@ -722,13 +718,13 @@ void fn_8003129C(s32 arg0, s8 **arg1) {
     fn_80031FF0((s8 **) (arg1), (u16) (0U));
 }
 
-s8 * fn_800312EC(s8 *arg0, s32 arg1) {
+s8 * fn_800312EC(GlibCalcWorldListener *arg0, s32 arg1) {
     fn_8003290C((s32 **) ((s32 **) arg0));
-    M2C_FIELD(arg0, s8 **, 0) = (s8 *) (&lbl_80346E40);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (arg1);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (0);
+    arg0->vtable = lbl_80346E40;
+    arg0->target = (void *) (arg1);
+    arg0->cbA = NULL;
+    arg0->cbB = NULL;
+    arg0->cbC = NULL;
     return (s8 *) (arg0);
 }
 
@@ -773,15 +769,15 @@ void fn_80031390(s8 *arg0, s8 **arg1) {
     fn_800329B4((s8 **) (arg1), (u8) (0U));
 }
 
-s8 * fn_800313D4(s8 *arg0, s32 arg1) {
+s8 * fn_800313D4(GlibModelListener_80031594 *arg0, s32 arg1) {
     fn_80032A0C((s32 **) ((s32 **) arg0));
-    M2C_FIELD(arg0, s8 **, 0) = (s8 *) (&lbl_80346E80);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (arg1);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (0);
+    arg0->vtable = lbl_80346E80;
+    arg0->target = (void *) (arg1);
+    arg0->cb1 = NULL;
+    arg0->cb2 = NULL;
+    arg0->cb3 = NULL;
+    arg0->cb4 = NULL;
+    arg0->cb5 = NULL;
     return (s8 *) (arg0);
 }
 
@@ -896,9 +892,9 @@ s32 fn_80031634(s32 arg0, s16 arg1) {
 void fn_80031690(s32 arg0) {
 }
 
-void fn_8003184C(s8 *arg0, s32 *arg1) {
-    if (((s32 (*)(s32, s32, s32)) M2C_FIELD(arg0, s32 (**)(s32, s32, s32), 0x10)) != NULL) {
-        M2C_FIELD(arg0, s32 (**)(s32, s32, s32), 0x10)(M2C_FIELD(arg0, s32 *, 4), 0, fn_8002AE3C((s32) (arg1)));
+void fn_8003184C(GlibCalcWorldListener *arg0, s32 *arg1) {
+    if (arg0->cbC != NULL) {
+        arg0->cbC(arg0->target, 0, fn_8002AE3C((s32) (arg1)));
     }
 }
 
@@ -919,7 +915,7 @@ s32 * fn_80031900(s32 *arg0, f32 *arg1, s32 *arg2) {
     s32 temp_r31;
 
     temp_r31 = (s32) (fn_8002AE3C((s32) (arg0)));
-    PSMTXScaleApply((s32) (fn_80018B90((s32) (arg2))), (s32) (temp_r31), M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
+    PSMTXScaleApply((s32) (fn_80018B90((s32) (arg2))), (s32) (temp_r31), arg1[0], arg1[1], arg1[2]);
     return (s32 *) (arg0);
 }
 
@@ -933,10 +929,11 @@ void fn_80031990(s32 *arg0, s32 *arg1) {
 }
 
 s32 * fn_8003199C(s32 *arg0, s8 *arg1, s32 *arg2) {
+    Vec *trans = (Vec *) arg1;
     s32 temp_r31;
 
     temp_r31 = (s32) (fn_8002AE3C((s32) (arg0)));
-    PSMTXTransApply((s32) (fn_80018B90((s32) (arg2))), (s32) (temp_r31), M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8));
+    PSMTXTransApply((s32) (fn_80018B90((s32) (arg2))), (s32) (temp_r31), trans->x, trans->y, trans->z);
     return (s32 *) (arg0);
 }
 
@@ -1167,10 +1164,12 @@ s32 fn_80031F50(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma dont_inline reset
 
 void fn_80031F80(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, u8 *, 0) = (u8) (arg1);
-    M2C_FIELD(arg0, u8 *, 1) = (u8) (arg2);
-    M2C_FIELD(arg0, u8 *, 2) = (u8) (arg3);
-    M2C_FIELD(arg0, u8 *, 3) = (u8) (arg4);
+    GlibMaterialColor *color = (GlibMaterialColor *) arg0;
+
+    color->r = (u8) (arg1);
+    color->g = (u8) (arg2);
+    color->b = (u8) (arg3);
+    color->a = (u8) (arg4);
 }
 
 s32 * dtor_80031FA4(s32 *arg0, s16 arg1) {
@@ -1181,19 +1180,23 @@ s32 * dtor_80031FA4(s32 *arg0, s16 arg1) {
 }
 
 s32 fn_80031FE8(s8 **arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0xEC));
+    GlibScnMdlData *self = (GlibScnMdlData *) arg0;
+    return (s32) (self->worldMatrices);
 }
 
 void fn_80031FF0(s8 **arg0, u16 arg1) {
-    M2C_FIELD(arg0, u16 *, 0x122) = (u16) (arg1);
+    GlibScnMdlData *self = (GlibScnMdlData *) arg0;
+    self->callbackNode = (u16) (arg1);
 }
 
 void fn_80031FFC(s8 **arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x121) = (u8) (arg1);
+    GlibScnMdlData *self = (GlibScnMdlData *) arg0;
+    self->worldCallbackDelete = (u8) (arg1);
 }
 
 void fn_80032008(s8 **arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x11C) = (s32) (arg1);
+    GlibScnMdlData *self = (GlibScnMdlData *) arg0;
+    self->worldCallback = (void *) arg1;
 }
 
 s32 fn_800321B8(void) {
@@ -1239,18 +1242,19 @@ s32 fn_80032790(void) {
 
 #pragma dont_inline on
 s32 fn_80032798(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_800327BC((s32 *) ((s32 *) arg0)), s32 *, 0x40));
+    GlibShapeResource *shape = (GlibShapeResource *) fn_800327BC((s32 *) arg0);
+    return shape->vertexCount;
 }
 #pragma dont_inline reset
 
 s8 * fn_80032820(s32 arg0) {
     s32 temp_r0;
-    s8 *temp_r3;
+    GlibVertexResource *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80032858((s32 *) ((s32 *) arg0)));
-    temp_r0 = (s32) (M2C_FIELD(temp_r3, s32 *, 8));
+    temp_r3 = (GlibVertexResource *) (fn_80032858((s32 *) ((s32 *) arg0)));
+    temp_r0 = (s32) (temp_r3->dataOffset);
     if (temp_r0 != 0) {
-        return (s8 *) (temp_r3 + temp_r0);
+        return (s8 *) temp_r3 + temp_r0;
     }
     return (s8 *) (NULL);
 }
@@ -1280,11 +1284,13 @@ void fn_80032924(void) {
 }
 
 void fn_80032928(s8 *arg0, u32 arg1) {
-    M2C_FIELD(arg0, u16 *, 6) = (u16) (arg1);
+    GlibWorldCallbackState *self = (GlibWorldCallbackState *) arg0;
+    self->node = (u16) (arg1);
 }
 
 u32 fn_80032934(s8 *arg0) {
-    return (u16) (M2C_FIELD(arg0, u16 *, 6));
+    GlibWorldCallbackState *self = (GlibWorldCallbackState *) arg0;
+    return (u16) (self->node);
 }
 
 s32 fn_8003293C(s32 *arg0, void *arg1) {
@@ -1311,11 +1317,13 @@ void fn_80032998(void **arg0, void *arg1) {
 #pragma dont_inline reset
 
 void fn_800329B4(s8 **arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0xD9) = (u8) (arg1);
+    GlibScnObjData *self = (GlibScnObjData *) arg0;
+    self->callbackDelete = (u8) (arg1);
 }
 
 void fn_800329C0(s8 **arg0, s8 *arg1) {
-    M2C_FIELD(arg0, s8 **, 0xD4) = (s8 *) (arg1);
+    GlibScnObjData *self = (GlibScnObjData *) arg0;
+    self->callback = (s8 *) (arg1);
 }
 
 s32 fn_800329C8(s32 arg0, s16 arg1) {
@@ -1330,15 +1338,18 @@ void fn_80032A0C(s32 **arg0) {
 }
 
 s32 fn_80032A1C(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0xE0));
+    GlibScnGroupData *self = (GlibScnGroupData *) arg0;
+    return (s32) (self->capacity);
 }
 
 s32 fn_80032A68(s8 **arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0xE4) == 0);
+    GlibScnGroupData *self = (GlibScnGroupData *) arg0;
+    return (s32) (self->count == 0);
 }
 
 s32 fn_80032AD8(s8 **arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0xE4));
+    GlibScnGroupData *self = (GlibScnGroupData *) arg0;
+    return (s32) (self->count);
 }
 
 void fn_80032AE0(void) {
@@ -1566,37 +1577,40 @@ s32 fn_80031A24(s32 arg0, s32 *arg1) {
     return (s32) (arg0);
 }
 
-s32 fn_8002EB6C(S_fn_8002EB6C_arg0 *arg0, s32 arg1, s32 arg2) {
+s32 fn_8002EB6C(GlibModel *arg0, s32 arg1, s32 arg2) {
     s32 var_r30;
 
     if (arg2 == 0) {
         var_r30 = (s32) (0);
         do {
-            if (fn_80032010((s8 **) (arg0->f_C), (s32) (var_r30)) != 0) {
-                arg0->f_C->Detach(var_r30);
-                arg0->f_C->SetWeight(var_r30, lbl_8049E870[1]);
+            if (fn_80032010((s8 **) (arg0->anmChr), (s32) (var_r30)) != 0) {
+                arg0->anmChr->Detach(var_r30);
+                arg0->anmChr->SetWeight(var_r30, lbl_8049E870[1]);
             }
             var_r30 += 1;
         } while (var_r30 < 4);
-        arg0->f_74 = 0;
-        arg0->f_78 = (f32) lbl_8049E870[1];
-        arg0->f_7C = (f32) lbl_8049E870[1];
+        arg0->body.blendIdx = 0;
+        arg0->body.blendLen = (f32) lbl_8049E870[1];
+        arg0->body.blendFrame = (f32) lbl_8049E870[1];
     }
-    arg0->f_C->Attach(arg2, (nw4r::g3d::AnmObjChrRes *) arg1);
-    arg0->f_C->SetWeight(arg2, lbl_8049E870[0]);
+    arg0->anmChr->Attach(arg2, (nw4r::g3d::AnmObjChrRes *) arg1);
+    arg0->anmChr->SetWeight(arg2, lbl_8049E870[0]);
     return (s32) (1);
 }
 
 s32 fn_80030EA4(s32 *arg0) {
-    return (s32) (fn_80031B84((s8 **) (arg0), (s32) (M2C_FIELD(fn_80030EE0((s32 *) (arg0)), s32 *, 8))));
+    GlibNamedResource *resource;
+    return (s32) (fn_80031B84((s8 **) (arg0), (s32) ((resource = (GlibNamedResource *) fn_80030EE0(arg0))->nameOffset)));
 }
 
 s32 fn_80031D08(s32 *arg0) {
-    return (s32) (fn_80031D44((s8 **) (arg0), (s32) (M2C_FIELD(fn_80031D60((s32 *) (arg0)), s32 *, 8))));
+    GlibNamedResource *resource;
+    return (s32) (fn_80031D44((s8 **) (arg0), (s32) ((resource = (GlibNamedResource *) fn_80031D60(arg0))->nameOffset)));
 }
 
 s32 fn_80032118(s32 *arg0) {
-    return (s32) (fn_80031BD8((s8 **) (arg0), (s32) (M2C_FIELD(fn_80032154((s8 **) ((s8 **) arg0)), s32 *, 8))));
+    GlibNamedResource *resource;
+    return (s32) (fn_80031BD8((s8 **) (arg0), (s32) ((resource = (GlibNamedResource *) fn_80032154((s8 **)arg0))->nameOffset)));
 }
 
 s32 fn_80032E50(s32 arg0) {
@@ -1688,20 +1702,20 @@ s32 fn_80032A78(s8 **arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 * fn_80030CC4(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    fn_800336B4((GlibManagerExData *) arg0, arg1, (void **) arg2, (u32) arg3);
-    M2C_FIELD(arg0, s8 **, 4) = (s8 *) (&lbl_80346EC8);
-    fn_800332B8((s8 *) ((s8 *)arg0 + 0x20));
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) (0);
-    Clear__Q44nw4r2ut6detail12LinkListImplFv((s8 *) ((s8 *)arg0 + 0x20));
+s32 * fn_80030CC4(GlibModelManager *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    fn_800336B4(&arg0->base, arg1, (void **) arg2, (u32) arg3);
+    arg0->base.vtable = lbl_80346EC8;
+    fn_800332B8((s8 *) (arg0->models));
+    arg0->nodeNames = NULL;
+    arg0->userDataNames = NULL;
+    Clear__Q44nw4r2ut6detail12LinkListImplFv((s8 *) (arg0->models));
     return (s32 *) (arg0);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8002ED44(S_fn_8002ED44_arg0 *arg0, s32 arg1) {    if (arg0->f_1C != 0) {
-        fn_80031220(arg0->f_1C, (s8 **) arg0->f_8, arg1);
+s32 fn_8002ED44(GlibModel *arg0, s32 arg1) {    if (arg0->cbState != 0) {
+        fn_80031220(arg0->cbState, (s8 **) arg0->mdl, arg1);
         return (s32) (1);
     }
     return (s32) (0);
@@ -1739,16 +1753,17 @@ void fn_80031B2C(Vec *vec, f32 div) {
 
 #pragma dont_inline on
 s32 fn_80032010(s8 **arg0, s32 arg1) {
+    GlibChrNodeData *self = (GlibChrNodeData *) arg0;
     s32 var_r5;
 
     var_r5 = (s32) (0);
-    if ((arg1 >= 0) && (arg1 <= (s32) (M2C_FIELD(arg0, s32 *, 0x18) - 1))) {
+    if ((arg1 >= 0) && (arg1 <= (s32) (self->capacity - 1))) {
         var_r5 = (s32) (1);
     }
     if (var_r5 == 0) {
-        fn_801A9384((s32) &lbl_80347270, 0x98, (s32) &lbl_80347238, arg1, 0, M2C_FIELD(arg0, s32 *, 0x18) - 1);
+        fn_801A9384((s32) &lbl_80347270, 0x98, (s32) &lbl_80347238, arg1, 0, self->capacity - 1);
     }
-    return (s32) (*(s32 *)(M2C_FIELD(arg0, s8 **, 0x1C) + (arg1 * 4)));
+    return (s32) (self->children[arg1]);
 }
 #pragma dont_inline reset
 
@@ -1819,15 +1834,15 @@ void fn_8002DD24(s32 arg0, u32 arg1, u8 arg2, u8 arg3) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8002E958(S_fn_8002E958_arg0 *arg0) {
+s32 fn_8002E958(GlibModel *arg0) {
     s32 ret;
     u32 i;
     GlibModelNode *e;
 
-    fn_80031FE8((s8 **) (arg0->f_8));
+    fn_80031FE8((s8 **) (arg0->mdl));
     ret = (s32) (0);
-    for (i = 0; i < arg0->f_F4; i++) {
-        e = (GlibModelNode *) (&arg0->f_F0[i]);
+    for (i = 0; i < arg0->body.nodeCount; i++) {
+        e = (GlibModelNode *) (&arg0->body.nodes[i]);
         if (fn_80031174((s32 *) ((s32) e), (s32) (0x10)) != 0 && fn_800311E0((s32) (e)) != 0) {
             ret = (s32) (1);
         }
@@ -1837,13 +1852,13 @@ s32 fn_8002E958(S_fn_8002E958_arg0 *arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8002EC5C(S_fn_8002EC5C_arg0 *arg0, u32 arg1) {
+s32 fn_8002EC5C(GlibModel *arg0, u32 arg1) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (arg1 == fn_80032010((s8 **) (arg0->f_C), (s32) (i))) {
-            arg0->f_C->Detach(i);
-            arg0->f_C->SetWeight(i, lbl_8049E870[1]);
+        if (arg1 == fn_80032010((s8 **) (arg0->anmChr), (s32) (i))) {
+            arg0->anmChr->Detach(i);
+            arg0->anmChr->SetWeight(i, lbl_8049E870[1]);
             return (s32) (1);
         }
     }
@@ -1889,6 +1904,7 @@ s32 fn_80031D60(s32 *arg0) {
 
 #pragma dont_inline on
 s32 fn_800320A4(s8 **arg0) {
+    GlibNodeResource *node;
     s32 temp_ret;
 
     temp_ret = (s32) (fn_80031BC8((s8 **) (arg0)));
@@ -1896,7 +1912,7 @@ s32 fn_800320A4(s8 **arg0) {
         fn_801A9384((s32) &lbl_80347440, 0x38, (s32) &lbl_80347420);
     }
     if (fn_80031BC8((s8 **) (arg0)) != 0) {
-        return (s32) (M2C_FIELD(fn_80031BC0((s8 **) (arg0)), s32 *, 0xC));
+        return (s32) ((node = (GlibNodeResource *) fn_80031BC0(arg0))->id);
     }
     return (s32) (0);
 }
@@ -1916,6 +1932,7 @@ s32 fn_80032154(s8 **arg0) {
 
 #pragma dont_inline on
 s32 fn_800321C0(s8 **arg0, s32 arg1) {
+    GlibNodeResource *node;
     s32 temp_ret;
 
     temp_ret = (s32) (fn_80031BC8((s8 **) (arg0)));
@@ -1923,7 +1940,7 @@ s32 fn_800321C0(s8 **arg0, s32 arg1) {
         fn_801A9384((s32) &lbl_80347478, 0x53, (s32) &lbl_80347458);
     }
     if (fn_80031BC8((s8 **) (arg0)) != 0) {
-        return (s32) (M2C_FIELD(fn_80031BC0((s8 **) (arg0)), s32 *, 0x10));
+        return (s32) ((node = (GlibNodeResource *) fn_80031BC0(arg0))->matrixId);
     }
     return (s32) (0);
 }
@@ -1931,6 +1948,7 @@ s32 fn_800321C0(s8 **arg0, s32 arg1) {
 
 #pragma dont_inline on
 s32 fn_80032234(s8 **arg0, s32 arg1) {
+    GlibNodeResource *node;
     s32 temp_ret;
 
     temp_ret = (s32) (fn_80031BC8((s8 **) (arg0)));
@@ -1938,7 +1956,7 @@ s32 fn_80032234(s8 **arg0, s32 arg1) {
         fn_801A9384((s32) &lbl_803474B0, 0xA5, (s32) &lbl_80347490);
     }
     if (fn_80031BC8((s8 **) (arg0)) != 0) {
-        return (s32) ((M2C_FIELD(fn_80032154((s8 **) (arg0)), s32 *, 0x14) & 0x100) != 0);
+        return (s32) (((node = (GlibNodeResource *) fn_80032154(arg0))->flags & 0x100) != 0);
     }
     return (s32) (0);
 }
@@ -2027,27 +2045,27 @@ s32 fn_80032ED4(s32 arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_8002DDBC(S_fn_8002DDBC_arg0 *arg0, s32 arg1, s8 **arg2) {
+void fn_8002DDBC(GlibModelBody *arg0, s32 arg1, s8 **arg2) {
     SK_fn_8002DDBC_8 sp8;
     u32 i;
     s8 **mdl;
 
     if (arg1 == 4) {
         mdl = (s8 **) (fn_80031048((nw4r::g3d::G3dObj *) arg2));
-        if (arg0->f_0 & 0x100) {
-            for (i = 0; i < arg0->f_D4; i++) {
-                GetScnMtxPos__Q34nw4r3g3d12ScnMdlSimpleCFPQ34nw4r4math5MTX34Q44nw4r3g3d6ScnObj13ScnObjMtxTypeUl((s8 *) (mdl), (s32) (arg0->f_D0[i].f_224), (s32) (1), (s32) (i));
+        if (arg0->attr & 0x100) {
+            for (i = 0; i < arg0->nodeCount; i++) {
+                GetScnMtxPos__Q34nw4r3g3d12ScnMdlSimpleCFPQ34nw4r4math5MTX34Q44nw4r3g3d6ScnObj13ScnObjMtxTypeUl((s8 *) (mdl), (s32) (arg0->nodes[i].worldMtx), (s32) (1), (s32) (i));
             }
         }
-        for (i = 0; i < arg0->f_D4; i++) {
-            if (fn_80031174((s32 *) ((s32) &arg0->f_D0[i]), (s32) (9)) != 0) {
+        for (i = 0; i < arg0->nodeCount; i++) {
+            if (fn_80031174((s32 *) ((s32) &arg0->nodes[i]), (s32) (9)) != 0) {
                 __ct__Q44nw4r3g3d6ScnMdl15CopiedVisAccessFPQ34nw4r3g3d6ScnMdlUl((s8 *) (&sp8), (s8 *) (mdl), (u32) (i));
-                SetVisibilityEx__Q44nw4r3g3d6ScnMdl15CopiedVisAccessFb((s8 *) (&sp8), (s32) (arg0->f_D0[i].f_8 != 0));
-                fn_80031164((s32 *) ((s32) &arg0->f_D0[i]), (s32) (8));
+                SetVisibilityEx__Q44nw4r3g3d6ScnMdl15CopiedVisAccessFb((s8 *) (&sp8), (s32) (arg0->nodes[i].visible != 0));
+                fn_80031164((s32 *) ((s32) &arg0->nodes[i]), (s32) (8));
             }
-            if (fn_80031174((s32 *) ((s32) &arg0->f_D0[i]), (s32) (0x10)) != 0) {
-                E_fn_8002DDBC *e = &arg0->f_D0[i];
-                fn_80031120((s32) (e), (s32 *) ((s32) e->f_224));
+            if (fn_80031174((s32 *) ((s32) &arg0->nodes[i]), (s32) (0x10)) != 0) {
+                GlibModelNode *e = &arg0->nodes[i];
+                fn_80031120((s32) (e), (s32 *) ((s32) e->worldMtx));
             }
         }
     }
@@ -2063,7 +2081,7 @@ u32 fn_8002EF2C(s32 arg0, s32 arg1) {
     u32 i;
     u32 n;
 
-    spC = (s32) (fn_80031294((s32 *) ((s32 *) arg0)));
+    spC = (s32) (fn_80031294((GlibModel *) arg0));
     fn_8002E628((s32 *) (&sp14), (s32) (&spC));
     if (arg1 != 0) {
         n = (u32) (GetResNodeNumEntries__Q34nw4r3g3d6ResMdlCFv((s8 **) ((s8 **) &sp14)));
@@ -2478,9 +2496,9 @@ void fn_8003094C(GlibModelManager *self) {
         for (fn_8003315C(&it, (s32) &begin); end = fn_80032EA0((s32) self->models), cur = it, fn_80033000(&cur, &end); fn_80033078(&it, 0)) {
             visible = fn_800314C0((s32) fn_800314AC(fn_800330E8((s32) &it)));
             valid = fn_800314B4((s32) fn_800314AC(fn_800330E8((s32) &it)));
-            dirty = fn_8002E958((S_fn_8002E958_arg0 *) fn_800330E8((s32) &it));
+            dirty = fn_8002E958((GlibModel *) fn_800330E8((s32) &it));
             if (visible || valid || dirty) {
-                fn_8002ECF8((s8 *) fn_800330E8((s32) &it));
+                fn_8002ECF8((GlibModel *) fn_800330E8((s32) &it));
                 fn_8002AD70(fn_800330E8((s32) &it))->G3dProc(1, 0, 0);
                 fn_8002AD70(fn_800330E8((s32) &it))->G3dProc(2, 0, 0);
             }
@@ -2540,7 +2558,7 @@ void fn_8002EDC8(GlibModel *self, GlibModel *model) {
     const nw4r::g3d::ChrAnmResult *result;
 
     anm = fn_8002AD78(model);
-    spC = fn_80031294((s32 *) model);
+    spC = fn_80031294(model);
     fn_8002E628((s32 *) &resMdl, (s32) &spC);
     for (i = 0; i < self->body.nodeCount; i++) {
         nodeId = self->body.nodes[i].nodeId;
@@ -2580,10 +2598,10 @@ void fn_8002E9E8(GlibModel *self, u32 arg1, u32 arg2, s32 update) {
         fn_80031900((s32 *) &mtx, &self->body.scale.x, (s32 *) &mtx);
         fn_8003199C((s32 *) &mtx, (s8 *) &self->body.trans, (s32 *) &mtx);
         SetMtx__Q34nw4r3g3d6ScnObjFQ44nw4r3g3d6ScnObj13ScnObjMtxTypePCQ34nw4r4math5MTX34(self->mdl, 0, &mtx);
-        if (fn_800311AC((s8 *) self)) {
+        if (fn_800311AC(self)) {
             fn_80030D78(self->group, &mtx);
         }
-        fn_8002ECF8((s8 *) self);
+        fn_8002ECF8(self);
         self->mdl->G3dProc(1, 0, 0);
         self->mdl->G3dProc(2, 0, 0);
     }
@@ -2611,7 +2629,7 @@ void fn_8002F0AC(GlibModel *self, const char **names) {
     const char *name;
     GlibUserParam *param;
 
-    sp14 = fn_80031294((s32 *) self);
+    sp14 = fn_80031294(self);
     fn_8002E628((s32 *) &resMdl, (s32) &sp14);
     if (names != NULL) {
         n = GetResNodeNumEntries__Q34nw4r3g3d6ResMdlCFv((s8 **) &resMdl);
@@ -2750,10 +2768,10 @@ void fn_8002E664(GlibModel *self) {
     fn_80031900((s32 *) &mtx, &self->body.scale.x, (s32 *) &mtx);
     fn_8003199C((s32 *) &mtx, (s8 *) &self->body.trans, (s32 *) &mtx);
     SetMtx__Q34nw4r3g3d6ScnObjFQ44nw4r3g3d6ScnObj13ScnObjMtxTypePCQ34nw4r4math5MTX34(self->mdl, 0, &mtx);
-    if (fn_800311AC((s8 *) self)) {
+    if (fn_800311AC(self)) {
         fn_80030D78(self->group, &mtx);
     }
-    fn_8002ECF8((s8 *) self);
+    fn_8002ECF8(self);
     if (self->body.blendFrame < self->body.blendLen) {
         self->body.blendFrame += lbl_8049E870[0];
         weight = self->body.blendFrame / self->body.blendLen;
@@ -2867,7 +2885,7 @@ void fn_8002EFE0(GlibModel *self, const char **names) {
     s32 name;
     u32 j;
 
-    spC = fn_80031294((s32 *) self);
+    spC = fn_80031294(self);
     fn_8002E628((s32 *) &sp14, (s32) &spC);
     if (names != NULL) {
         n = GetResNodeNumEntries__Q34nw4r3g3d6ResMdlCFv((s8 **) &sp14);

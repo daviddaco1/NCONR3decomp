@@ -1,4 +1,7 @@
 #include "types.h"
+#include "gl_model_types.h"
+#include "gauge_types.h"
+#include "eft_color.h"
 #include "m2c_macros.h"
 #include "nw4r_lyt_layout.h"
 
@@ -47,33 +50,35 @@ void fn_80048EE8(s8 *arg0) {
 
 #pragma peephole on
 void fn_80048EF0(s8 *arg0, s8 arg1, s8 arg2, s8 arg3, s8 arg4) {
-    M2C_FIELD(arg0, s8 *, 0) = (s8) (arg1);
-    M2C_FIELD(arg0, s8 *, 1) = (s8) (arg2);
-    M2C_FIELD(arg0, s8 *, 2) = (s8) (arg3);
-    M2C_FIELD(arg0, s8 *, 3) = (s8) (arg4);
+    EftColorS8 *color = (EftColorS8 *) arg0;
+    color->r = (s8) (arg1);
+    color->g = (s8) (arg2);
+    color->b = (s8) (arg3);
+    color->a = (s8) (arg4);
 }
 #pragma peephole reset
 
 #pragma dont_inline on
 void fn_80048BC4(s8 *arg0) {
-    s8 **temp_r3;
-    s8 *temp_r30;
+    GaugeArcSlot *owned = (GaugeArcSlot *) arg0;
+    nw4r::lyt::ResourceAccessor *temp_r3;
+    ResEntry *temp_r30;
 
-    if ((arg0 != NULL) && ((s32) (M2C_FIELD(arg0, u16 *, 0) & 0x8000) == 0)) {
-        temp_r3 = (s8 **) (M2C_FIELD(arg0, s8 ***, 8));
+    if ((arg0 != NULL) && ((s32) (owned->flags & 0x8000) == 0)) {
+        temp_r3 = (nw4r::lyt::ResourceAccessor *) (owned->accessor);
         if (temp_r3 != NULL) {
-            ((nw4r::lyt::Layout *)(temp_r3))->~Layout();
-            fn_8030CB00((s32) ((s8 *) &lbl_803C22B0 + 0x60), (s32) (M2C_FIELD(arg0, s8 ***, 8)));
-            M2C_FIELD(arg0, s8 ***, 8) = (s8 **) (NULL);
+            temp_r3->~ResourceAccessor();
+            fn_8030CB00((s32) ((s8 *) &lbl_803C22B0 + 0x60), (s32) (owned->accessor));
+            owned->accessor = NULL;
         }
-        temp_r30 = (s8 *) (M2C_FIELD(arg0, s8 **, 4));
+        temp_r30 = (ResEntry *) (owned->archive);
         if (temp_r30 != NULL) {
-            M2C_FIELD(arg0, s8 **, 4) = (s8 *) (NULL);
-            fn_80170E84((s32) (M2C_FIELD(temp_r30, s32 *, 8)), (s8 *) (M2C_FIELD(temp_r30, s32 *, 0x5C)));
-            M2C_FIELD(temp_r30, s32 *, 0x5C) = (s32) (0);
+            owned->archive = NULL;
+            fn_80170E84((s32) (temp_r30->heap), (s8 *) (temp_r30->data));
+            temp_r30->data = NULL;
             fn_80186808((s8 *) (temp_r30));
         }
-        M2C_FIELD(arg0, u16 *, 0) = (u16) (0U);
+        owned->flags = (u16) (0U);
     }
 }
 #pragma dont_inline reset

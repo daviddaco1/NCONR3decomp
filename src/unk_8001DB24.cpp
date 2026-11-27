@@ -1,4 +1,5 @@
 #include "types.h"
+#include "eft_main_types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
 
@@ -85,9 +86,10 @@ void fn_8017776C(s32 arg0);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_8001DCA8(s32 arg0) {
+    EftObj5 *effect = (EftObj5 *) fn_80018B1C(arg0);
     s8 *temp_r31;
 
-    temp_r31 = (s8 *) (M2C_FIELD(fn_80018B1C((s32) (arg0)), s8 **, 0x4C));
+    temp_r31 = (s8 *) (effect->positions);
     if (temp_r31 != NULL) {
         fn_80170E84((s32) (fn_8010E6AC((s32) (0))), (s8 *) (temp_r31));
     }
@@ -168,7 +170,8 @@ void fn_8001E264(S_fn_8001E264_arg0 *arg0) {
 s8 * fn_8001DB24(s32 arg0, s8 *arg1, s32 arg2, s16 arg3, s32 arg4) {
     s32 m;
     s32 sp8;
-    s8 *temp_r3;
+    EftObj5 *temp_r3;
+    EftChara *owner = (EftChara *) arg1;
     s32 obj;
 
     sp8 = (s32) (0);
@@ -176,26 +179,26 @@ s8 * fn_8001DB24(s32 arg0, s8 *arg1, s32 arg2, s16 arg3, s32 arg4) {
     obj = (s32) (fn_80177280((s32) (arg0), (s32 *) ((s32 *) fn_8001DD00), (s32 **) (lbl_8049D688)));
     if (obj != 0) {
         memset((s32) (obj), (s32) (0), (s32) (0x98));
-        temp_r3 = (s8 *) (fn_80018B1C((s32) (obj)));
-        M2C_FIELD(temp_r3, s32 *, 0x10) = (s32) (arg4);
-        M2C_FIELD(temp_r3, s32 *, 0xC) = (s32) (0);
-        M2C_FIELD(temp_r3, f32 *, 0x64) = (f32) lbl_8049E6D8[0];
-        M2C_FIELD(temp_r3, s16 *, 0x70) = (s16) ((s16) (arg2 * arg3));
-        M2C_FIELD(temp_r3, s16 *, 0x76) = (s16) (arg3);
-        M2C_FIELD(temp_r3, f32 *, 0x8C) = (f32) lbl_8049E6D8[0];
-        M2C_FIELD(temp_r3, s32 *, 0x80) = (s32) (M2C_FIELD(temp_r3, s16 *, 0x70));
-        M2C_FIELD(temp_r3, f32 *, 0x90) = (f32) lbl_8049E6D8[0];
-        M2C_FIELD(temp_r3, s32 *, 0x94) = (s32) (1);
+        temp_r3 = (EftObj5 *) (fn_80018B1C((s32) (obj)));
+        temp_r3->id = (s32) (arg4);
+        temp_r3->active = (s32) (0);
+        temp_r3->unk_64 = (f32) lbl_8049E6D8[0];
+        temp_r3->count = (s16) ((s16) (arg2 * arg3));
+        temp_r3->columns = (s16) (arg3);
+        temp_r3->unk_8C = (f32) lbl_8049E6D8[0];
+        temp_r3->unk_78[2] = (s32) (temp_r3->count);
+        temp_r3->unk_90 = (f32) lbl_8049E6D8[0];
+        temp_r3->unk_94 = (s32) (1);
         if (arg1 != NULL) {
-            M2C_FIELD(temp_r3, s8 **, 0x68) = (s8 *) (arg1);
-            M2C_FIELD(temp_r3, s32 *, 0x6C) = (s32) (fn_80019D1C((s8 *) (arg1)));
-            M2C_FIELD(temp_r3, s32 *, 0x44) = (s32) (M2C_FIELD(arg1, s32 *, 0x377C));
+            temp_r3->owner = owner;
+            temp_r3->ownerId = (s32) (fn_80019D1C((s8 *) (arg1)));
+            temp_r3->model = (s32) (owner->id);
         }
-        sp8 = (s32) (fn_80170E2C((s32) (fn_8010E6AC((s32) (0))), (s32) (M2C_FIELD(temp_r3, s16 *, 0x70) * 0x10), (s32) (4)));
+        sp8 = (s32) (fn_80170E2C((s32) (fn_8010E6AC((s32) (0))), (s32) (temp_r3->count * 0x10), (s32) (4)));
         if (sp8 != 0) {
-            M2C_FIELD(temp_r3, s32 *, 0x4C) = (s32) (fn_8001B9D4((s32 *) ((s32 *) &sp8), (s32) (M2C_FIELD(temp_r3, s16 *, 0x70) * 0xC)));
-            M2C_FIELD(temp_r3, s32 *, 0x50) = (s32) (fn_8001B9D4((s32 *) ((s32 *) &sp8), (s32) (M2C_FIELD(temp_r3, s16 *, 0x70) * 4)));
-            if (fn_8010E90C((u32) (5U), (s32) (M2C_FIELD(temp_r3, s32 *, 0x10)), (s32) (temp_r3), (s32) (0)) == 0) {
+            temp_r3->positions = (Vec *) (fn_8001B9D4((s32 *) ((s32 *) &sp8), (s32) (temp_r3->count * 0xC)));
+            temp_r3->colors = (u32 *) (fn_8001B9D4((s32 *) ((s32 *) &sp8), (s32) (temp_r3->count * 4)));
+            if (fn_8010E90C((u32) (5U), (s32) (temp_r3->id), (s32) (temp_r3), (s32) (0)) == 0) {
                 return (s8 *) (temp_r3);
             }
         }

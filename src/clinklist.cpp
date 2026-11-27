@@ -1,32 +1,37 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "tcg_list.h"
 
 extern "C" {
 
-struct N_fn_801309EC { s32 f_0; s32 id; u8 pad[0xC]; };
-struct L_fn_801309EC { s32 f_0; N_fn_801309EC *nodes; u8 pad_8[0x8]; s32 f_10; s32 count; s32 f_18; s32 f_1C; s32 f_20; };
-struct S_fn_80130F40_arg0 { u8 pad_0[0x4]; s32 f_4; };
-struct S_fn_80130FD0_arg0 { u8 pad_0[0x14]; s32 f_14; };
+struct CLinkNode {
+    u8 flags;
+    u8 linked;
+    u8 pad_2[2];
+    s32 id;
+    s32 value;
+    CLinkNode *prev;
+    CLinkNode *next;
+};
+struct CLinkList {
+    u8 ownsNodes;
+    u8 pad_1[3];
+    CLinkNode *nodes;
+    u8 allowZero;
+    u8 pad_9[7];
+    s32 count;
+    s32 capacity;
+    s32 cursor;
+    CLinkNode *first;
+    CLinkNode *last;
+};
 extern u8 lbl_80359980[];
 
-/* Objeto de tcg_list: flags (bit 0x20000 = en uso) y lista de hijos en 0x18. */
-struct CLinkChild;
-struct CLinkObj {
-    u32 flags;
-    u8 pad_4[0x14];
-    CLinkChild *children;
-};
-/* Nodo de la lista de hijos; obj == 1 marca el final. */
-struct CLinkChild {
-    CLinkObj *obj;
-    u8 pad_4[0x4];
-    CLinkChild *next;
-};
 /* Raiz registrada en tcg_list (id de 12 bits del handle). */
 struct CLinkRoot {
     s16 id;
     u8 pad_2[0x2];
-    CLinkObj *obj;
+    TcgListObj *obj;
 };
 extern CLinkRoot lbl_803A4830[0x80];
 
@@ -55,9 +60,9 @@ void fn_800340D8(s32 *arg0, s32 arg1);
 void fn_80034128(s32 *arg0, s8 *arg1);
 s32 fn_8005E7D4(s32 arg0, s32 arg1);
 s32 fn_8005E8F0(u32 arg0);
-CLinkObj *fn_8012FE70(u32 handle);
-CLinkObj *fn_8012FED4(CLinkObj *obj, s32 index);
-void fn_80130100(CLinkObj *obj);
+TcgListObj *fn_8012FE70(u32 handle);
+TcgListObj *fn_8012FED4(TcgListObj *obj, s32 index);
+void fn_80130100(TcgListObj *obj);
 s32 fn_8013652C(s32 key, s32 lo, s32 hi);
 void fn_80130348(u32 handle);
 void fn_80130410(void);
@@ -77,8 +82,8 @@ u8 * fn_80130B30(s8 *arg0, s32 arg1);
 s32 fn_80130C28(s8 *arg0, s8 *arg1, u8 *arg2, s32 arg3);
 u8 * fn_80130D4C(s8 *arg0, s32 arg1);
 s8 * fn_80130F38(s8 *arg0);
-s32 fn_80130F40(S_fn_80130F40_arg0 *arg0, s32 arg1);
-s32 fn_80130FD0(S_fn_80130FD0_arg0 *arg0, s32 *arg1);
+s32 fn_80130F40(CLinkList *arg0, s32 arg1);
+s32 fn_80130FD0(CLinkList *arg0, s32 *arg1);
 s32 fn_80131060(s8 *arg0, s32 arg1);
 s32 fn_8013123C(s32 arg0);
 s32 fn_80136CA8(s32 arg0);
@@ -87,36 +92,37 @@ void fn_801A9384(s32 arg0, s32 arg1, s32 arg2, ...);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_80130478(s32 arg0, s8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    TcgListObj *obj = (TcgListObj *) arg1;
     s32 spC;
     s32 sp8;
 
     if ((arg1 != NULL) && ((s32) (arg4 & 0x08000000) == 0)) {
         if ((fn_8005E8F0((u32) (0U)) == 0) && (fn_8005E7D4((s32) (0), (s32) (1)) == 0)) {
-            spC = (s32) (M2C_FIELD(arg1, s32 *, 0x114));
+            spC = (s32) (obj->model);
             fn_80034128((s32 *) (&spC), (s8 *) ((s8 *)0x40));
             return;
         }
-        sp8 = (s32) (M2C_FIELD(arg1, s32 *, 0x114));
+        sp8 = (s32) (obj->model);
         fn_800340D8((s32 *) (&sp8), (s32) (0x40));
     }
 }
 
 s32 * fn_801305BC(u32 handle) {
-    s32 *node = (s32 *)fn_8012FE70(handle);
+    TcgListObj *node = fn_8012FE70(handle);
     if (node == 0) {
         return 0;
     }
-    if (!(*node & 0x00020000)) {
-        *node |= 0x00020000;
-        return node;
+    if (!(node->flags & 0x00020000)) {
+        node->flags |= 0x00020000;
+        return (s32 *) node;
     }
-    s8 *curr = *(s8 **)((s8 *)node + 0x18);
-    while ((node = *(s32 **)curr) != (s32 *)1) {
-        if (!(*node & 0x00020000)) {
-            *node |= 0x00020000;
-            return node;
+    TcgListLink *curr = node->children;
+    while ((node = curr->obj) != (TcgListObj *) 1) {
+        if (!(node->flags & 0x00020000)) {
+            node->flags |= 0x00020000;
+            return (s32 *) node;
         }
-        curr = *(s8 **)(curr + 8);
+        curr = curr->next;
     }
     return 0;
 }
@@ -165,8 +171,8 @@ void fn_8013069C(void *item) {
 /* Marca en uso el primer objeto libre (raiz o hijo) y devuelve su handle. */
 s32 fn_80130504(u32 handle) {
     s32 index = 1;
-    CLinkObj *obj;
-    CLinkChild *child;
+    TcgListObj *obj;
+    TcgListLink *child;
 
     obj = fn_8012FE70(handle);
     if (obj == NULL) {
@@ -176,7 +182,7 @@ s32 fn_80130504(u32 handle) {
         obj->flags |= 0x20000;
         return ((handle >> 8) & 0xFFF) << 8;
     }
-    for (child = obj->children; (obj = child->obj) != (CLinkObj *) 1; child = child->next) {
+    for (child = obj->children; (obj = child->obj) != (TcgListObj *) 1; child = child->next) {
         if (!(obj->flags & 0x20000)) {
             obj->flags |= 0x20000;
             return (((handle >> 8) & 0xFFF) << 8) | (u8) index;
@@ -192,7 +198,7 @@ void fn_80130348(u32 handle) {
     s32 j;
     s32 sub;
     s32 id;
-    CLinkObj *obj;
+    TcgListObj *obj;
 
     id = (handle >> 8) & 0xFFF;
     sub = handle & 0xFF;
@@ -254,30 +260,32 @@ void fn_801306FC(s32 n, s32 *keys, f32 *floats) {
 }
 
 s32 fn_8013098C(s8 *arg0) {
+    CLinkList *list = (CLinkList *) arg0;
     s32 temp_r3;
 
-    if ((s32) M2C_FIELD(arg0, u8 *, 0) != 0) {
-        temp_r3 = (s32) (M2C_FIELD(arg0, s32 *, 4));
+    if ((s32) list->ownsNodes != 0) {
+        temp_r3 = (s32) (list->nodes);
         if (temp_r3 != 0) {
             fn_80136D48((s32) (temp_r3));
-            M2C_FIELD(arg0, s32 *, 4) = (s32) (0);
+            list->nodes = 0;
         }
-        M2C_FIELD(arg0, u8 *, 0) = (u8) (0U);
+        list->ownsNodes = (u8) (0U);
         return (s32) (1);
     }
     return (s32) (0);
 }
 
 s32 fn_80130A78(s8 *arg0, s32 arg1, s32 arg2) {
+    CLinkList *list = (CLinkList *) arg0;
     fn_8013098C((s8 *) (arg0));
     if (arg2 != 0) {
-        M2C_FIELD(arg0, s8 *, 0) = (s8) (0);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (arg2);
+        list->ownsNodes = (s8) (0);
+        list->nodes = (CLinkNode *) arg2;
     } else {
-        M2C_FIELD(arg0, s8 *, 0) = (s8) (1);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (fn_80136CA8((s32) (arg1 * 0x14)));
+        list->ownsNodes = (s8) (1);
+        list->nodes = (CLinkNode *) (fn_80136CA8((s32) (arg1 * 0x14)));
     }
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (arg1);
+    list->capacity = (s32) (arg1);
     return (s32) (1);
 }
 
@@ -288,44 +296,49 @@ u8 fn_80130AE8(s8 *arg0, u8 arg1) {
 }
 
 s32 fn_80130AF8(s8 *arg0, u8 *arg1) {
-    s8 *temp_r5;
-    s8 *temp_r5_2;
+    CLinkList *list = (CLinkList *) arg0;
+    CLinkNode *node = (CLinkNode *) arg1;
+    CLinkNode *temp_r5;
+    CLinkNode *temp_r5_2;
 
-    temp_r5 = (s8 *) (M2C_FIELD(arg1, s8 **, 0xC));
+    temp_r5 = (CLinkNode *) (node->prev);
     if (temp_r5 == NULL) {
-        M2C_FIELD(arg0, s8 **, 0x1C) = (s8 *) (arg1);
+        list->first = node;
     } else {
-        M2C_FIELD(temp_r5, s8 **, 0x10) = (s8 *) (arg1);
+        temp_r5->next = node;
     }
-    temp_r5_2 = (s8 *) (M2C_FIELD(arg1, s8 **, 0x10));
+    temp_r5_2 = (CLinkNode *) (node->next);
     if (temp_r5_2 == NULL) {
-        M2C_FIELD(arg0, s8 **, 0x20) = (s8 *) (arg1);
+        list->last = node;
     } else {
-        M2C_FIELD(temp_r5_2, s8 **, 0xC) = (s8 *) (arg1);
+        temp_r5_2->prev = node;
     }
     return (s32) (1);
 }
 
 u8 * fn_80130D4C(s8 *arg0, s32 arg1) {
-    u8 *temp_r3;
+    CLinkList *list = (CLinkList *) arg0;
+    CLinkNode *temp_r3;
 
-    temp_r3 = (u8 *) (fn_80130B30((s8 *) (arg0), (s32) (0)));
+    temp_r3 = (CLinkNode *) (fn_80130B30((s8 *) (arg0), (s32) (0)));
     if (temp_r3 != NULL) {
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg1);
-        fn_80130C28((s8 *) (arg0), (s8 *) (M2C_FIELD(arg0, s8 **, 0x20)), (u8 *) (temp_r3), (s32) (1));
+        temp_r3->value = (s32) (arg1);
+        fn_80130C28((s8 *) (arg0), (s8 *) (list->last), (u8 *) (temp_r3), (s32) (1));
     }
     return (u8 *) (temp_r3);
 }
 
 s8 * fn_80130F38(s8 *arg0) {
-    return (s8 *) (M2C_FIELD(arg0, s8 **, 0x1C));
+    CLinkList *list = (CLinkList *) arg0;
+    return (s8 *) (list->first);
 }
 
 s32 fn_80131060(s8 *arg0, s32 arg1) {
+    CLinkList *list = (CLinkList *) arg0;
     s32 var_r5;
 
     var_r5 = (s32) (0);
-    if ((arg1 > (s32) -(s32) M2C_FIELD(arg0, u8 *, 8)) && (arg1 < (s32) M2C_FIELD(arg0, s32 *, 0x14))) {
+    if ((arg1 > (s32) -(s32) list->allowZero) && (arg1 < (s32) list->capacity)) {
         var_r5 = (s32) (1);
     }
     return (s32) (var_r5);
@@ -333,18 +346,21 @@ s32 fn_80131060(s8 *arg0, s32 arg1) {
 
 #pragma dont_inline on
 s32 fn_80130C28(s8 *arg0, s8 *arg1, u8 *arg2, s32 arg3) {
-    s8 *var_r0;
-    s8 *var_r0_2;
+    CLinkList *list = (CLinkList *) arg0;
+    CLinkNode *node = (CLinkNode *) arg2;
+    CLinkNode *at = (CLinkNode *) arg1;
+    CLinkNode *var_r0;
+    CLinkNode *var_r0_2;
 
-    if ((s32) M2C_FIELD(arg2, u8 *, 1) != 0) {
+    if ((s32) node->linked != 0) {
         fn_801A9384((s32) &lbl_80359980, 0x11E, (s32) ((s8 *) &lbl_80359980 + 0x46));
     }
     if (arg1 == NULL) {
-        if ((arg3 != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x20) != 0)) {
+        if ((arg3 != 0) && ((s32) list->last != 0)) {
             fn_801A9384((s32) &lbl_80359980, 0x122, (s32) ((s8 *) &lbl_80359980 + 0x9D));
             return (s32) (0);
         }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
+        if ((s32) list->first != 0) {
             fn_801A9384((s32) &lbl_80359980, 0x126, (s32) ((s8 *) &lbl_80359980 + 0xE3));
             return (s32) (0);
         }
@@ -352,23 +368,23 @@ s32 fn_80130C28(s8 *arg0, s8 *arg1, u8 *arg2, s32 arg3) {
     }
 block_8:
     if (arg3 != 0) {
-        M2C_FIELD(arg2, s8 **, 0xC) = (s8 *) (arg1);
+        node->prev = at;
         if (arg1 != NULL) {
-            var_r0 = (s8 *) (M2C_FIELD(arg1, s8 **, 0x10));
+            var_r0 = (CLinkNode *) (at->next);
         } else {
-            var_r0 = (s8 *) (NULL);
+            var_r0 = (CLinkNode *) (NULL);
         }
-        M2C_FIELD(arg2, s8 **, 0x10) = (s8 *) (var_r0);
+        node->next = var_r0;
     } else {
         if (arg1 != NULL) {
-            var_r0_2 = (s8 *) (M2C_FIELD(arg1, s8 **, 0xC));
+            var_r0_2 = (CLinkNode *) (at->prev);
         } else {
-            var_r0_2 = (s8 *) (NULL);
+            var_r0_2 = (CLinkNode *) (NULL);
         }
-        M2C_FIELD(arg2, s8 **, 0xC) = (s8 *) (var_r0_2);
-        M2C_FIELD(arg2, s8 **, 0x10) = (s8 *) (arg1);
+        node->prev = var_r0_2;
+        node->next = at;
     }
-    M2C_FIELD(arg2, u8 *, 1) = (u8) (1U);
+    node->linked = (u8) (1U);
     fn_80130AF8((s8 *) (arg0), (u8 *) (arg2));
     return (s32) (1);
 }
@@ -392,57 +408,57 @@ void fn_80130410(void) {
 
 #pragma dont_inline on
 void fn_801309EC(s8 *arg) {
-    L_fn_801309EC *arg0 = (L_fn_801309EC *) arg;
-    N_fn_801309EC *nodes;
+    CLinkList *arg0 = (CLinkList *) arg;
+    CLinkNode *nodes;
     s32 i;
 
-    nodes = (N_fn_801309EC *) (arg0->nodes);
+    nodes = (CLinkNode *) (arg0->nodes);
     if (nodes != NULL) {
-        memset((s32) (nodes), (s32) (0), (s32) (arg0->count * 0x14));
-        for (i = 0; i < arg0->count; i++) {
+        memset((s32) (nodes), (s32) (0), (s32) (arg0->capacity * 0x14));
+        for (i = 0; i < arg0->capacity; i++) {
             nodes[i].id = i;
         }
     }
-    arg0->f_10 = 0;
-    arg0->f_18 = 0;
-    arg0->f_1C = 0;
-    arg0->f_20 = 0;
+    arg0->count = 0;
+    arg0->cursor = 0;
+    arg0->first = 0;
+    arg0->last = 0;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_80130F40(S_fn_80130F40_arg0 *arg0, s32 arg1) {
+s32 fn_80130F40(CLinkList *arg0, s32 arg1) {
     s32 temp_ret;
 
-    if ((s32) arg0->f_4 == 0) {
+    if ((s32) arg0->nodes == 0) {
         fn_801A9384((s32) &lbl_80359980, 0x270, (s32) ((s8 *) &lbl_80359980 + 0x27C));
     }
     temp_ret = (s32) (fn_80131060((s8 *) (arg0), (s32) (arg1)));
     if (temp_ret == 0) {
         fn_801A9384((s32) &lbl_80359980, 0x271, (s32) ((s8 *) &lbl_80359980 + 0x2AC));
     }
-    return (s32) (arg0->f_4 + (arg1 * 0x14));
+    return (s32) &arg0->nodes[arg1];
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_80130FD0(S_fn_80130FD0_arg0 *arg0, s32 *arg1) {
+s32 fn_80130FD0(CLinkList *arg0, s32 *arg1) {
     s32 i;
     s32 n;
-    s8 *p;
+    CLinkNode *p;
 
-    for (i = 0; i < arg0->f_14; i++) {
+    for (i = 0; i < arg0->capacity; i++) {
         arg1[i] = -1;
     }
-    p = (s8 *) (fn_80130F38((s8 *) (arg0)));
+    p = (CLinkNode *) (fn_80130F38((s8 *) (arg0)));
     n = (s32) (0);
     while (1) {
         if (p == NULL) {
             arg1[n] = -1;
             break;
         }
-        arg1[n] = M2C_FIELD(p, s32 *, 4);
-        p = (s8 *) (M2C_FIELD(p, s8 **, 0x10));
+        arg1[n] = p->id;
+        p = p->next;
         n++;
     }
     return (s32) (n);

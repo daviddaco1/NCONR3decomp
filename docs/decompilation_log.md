@@ -8392,3 +8392,185 @@ sistema de eventos, cámaras, sombras, efectos, red y los demás módulos pendie
 Recuperada la estructura compartida de procesos de dibujo, con recurso y enlace de lista; `glib_process.cpp` queda sin macros controladas. Tipados los campos del gestor de escenas, los registros de cámaras y los planos del volumen de visión. Cinco clases virtuales sintéticas sustituidas por las interfaces de `ScnManager` y `ScnGroup`, conservando los destinos de llamada.
 
 Eliminados 60 usos: `M2C_MAX` baja de 2603 a 2543 y `CAST_MAX` de 925 a 922. Comparación de instrucciones, relocaciones y datos de los 120 objetos del juego sin diferencias; reporte global sin cambios por unidad y dirección. Enlace forzado con SHA-1 correcto, comprobación global de relocaciones en cero y workspace sin problemas. C real estable: 1.670.376 bytes, 9.161 funciones (50,63%). Continúan pendientes los módulos de sombras y otros subsistemas del juego.
+
+
+## Refactor de Etapa 2 — Renderizado, cámaras y reproducción (2026-11-26)
+
+Recuperados campos y firmas compartidos de personajes, eventos, cámaras, red,
+efectos, indicadores y secuencias. Los accesos a materiales y recursos gráficos
+usan los tipos compartidos; los objetos de polígonos y las estelas describen sus
+matrices, puntos y enlaces de lista.
+
+`movie.cpp` queda sin macros controladas: estado del reproductor THP, buffers de
+lectura, tarea de reproducción y cabecera del índice de recursos. También quedan
+en cero `glib_g3d`, `glib_draw`, `glib_scene`, `glib_resource_access` y
+`glib_shadow_access`. La definición compartida de `Pane` permite recuperar la
+firma de traslación, y se unifican las firmas de proyección ortográfica y tamaño.
+
+Trinquetes: `M2C_MAX` 2.442 → 1.318 (-1.124), `CAST_MAX` 913 → 803 (-110),
+`PROTO_MAX` 527 → 523 (-4). Los tres conflictos nuevos detectados entre módulos
+se resolvieron antes de aceptar el lote. No se incorpora C descompilado nuevo.
+
+Recompilados desde cero los objetos locales. Los 120 objetos del juego conservan
+instrucciones, destinos y datos frente a la base; el reporte global no cambia por
+unidad y dirección. Enlace forzado con SHA-1 correcto, auditoría global de
+relocaciones en cero. C real estable: **50,63%** (1.670.376 B; 9.161 funciones).
+Los módulos de listas, secuencias, interfaz y otros subsistemas del juego siguen
+pendientes; el SDK queda fuera de este lote.
+
+
+## Refactor de Etapa 2 — Listas y celdas TCG (2026-11-26)
+
+`clinklist.cpp` queda sin macros controladas: nodos con id, valor y enlaces,
+propiedad de la tabla, capacidad, extremos y cursor. La búsqueda de un hijo libre
+usa la lista intrusiva tipada. La tabla de identificadores de secuencia accede a
+sus campos y nodos propios, retirando dos vistas locales duplicadas.
+
+En `TcgCell` se recuperan los campos de coordenadas de textura, parámetros y
+contador. Los recorridos de escalas y ondas usan sus arrays de tracks; las copias
+de posición usan `Vec`, y los cálculos recuperan los campos de la tabla de
+constantes. `tcg_cell.c` baja de 71 a 14 macros; `seq_cmdtcg.c`, de 21 a 10.
+
+El lote elimina 102 usos: `M2C_MAX` 1.318 → 1.216, `CAST_MAX` 803 → 798;
+`PROTO_MAX` se mantiene en 523, sin conflictos nuevos. Quedan 792 usos en fuentes
+del juego y 424 en el SDK. Instrucciones, destinos y datos iguales en los 120
+objetos locales del juego; reporte global sin cambios por unidad y dirección.
+Enlace forzado y SHA-1 correcto, comprobación global de relocaciones en cero.
+C real estable: **50,63%** (1.670.376 B; 9.161 funciones).
+
+
+## Refactor de Etapa 2 — Objetos TCG e intérprete de secuencias (2026-11-26)
+
+`tcg_cell.c` y `tcg_list.cpp` quedan sin macros controladas. Objetos y enlaces TCG
+comparten su estructura en las celdas y las listas; las dimensiones de textura
+proceden del mismo descriptor usado por el renderizado. Los accesos al modelo y
+sus nodos usan los campos recuperados, incluidos los indicadores de transformación.
+
+Las estructuras del intérprete de secuencias se comparten con los elementos TCG:
+contexto, programa, tarea y marcos de 24 palabras. Sus registros conservan las
+vistas entera y flotante para los comandos. Los parámetros de reproducción de
+listas tienen un tipo propio. También se recuperan el campo raíz de `Layout` y
+su firma, retirando un conflicto entre módulos.
+
+Eliminados 57 usos: `M2C_MAX` 1.216 → 1.159, `CAST_MAX` 798 → 795 y `PROTO_MAX`
+523 → 522. Restan 735 usos del juego y 424 del SDK. Los 120 objetos del juego
+conservan instrucciones, destinos y datos; reporte global sin cambios por unidad
+y dirección. Enlace forzado con SHA-1 correcto, auditoría global de relocaciones
+en cero. C real estable: **50,63%** (1.670.376 B; 9.161 funciones).
+
+
+## Refactor de Etapa 2 — Dibujo 2D, cámaras del sistema y modelo (2026-11-26)
+
+`n2d_main.c`, `sys_task.c` y `glib_model.cpp` quedan sin macros controladas.
+El descriptor de listas de dibujo distingue inicio, longitud, posición actual y
+límite. Las conversiones de matrices usan filas y columnas de `Mtx` y `Mtx44`.
+
+La cámara del sistema tiene un tipo compartido de 0x160 bytes, con transiciones
+de posición, objetivo y órbita. Se recuperan los campos del estado de vídeo, los
+parámetros de comandos, la cabecera de fuente del sistema y `HBMDataInfo` para el
+menú HOME. Se retiran declaraciones repetidas del acceso a la cámara.
+
+En el modelo se tipan los datos de escena, los callbacks de cálculo, los grupos,
+los hijos de animación y las cabeceras de recursos de nombres, nodos, vértices y
+formas. Las referencias del SDK y las cadenas de comprobación del binario
+confirman la identidad de los recursos de formas, vértices y nodos.
+
+El lote elimina 147 usos: `M2C_MAX` 1.159 → 1.012, `CAST_MAX` 795 → 773.
+`PROTO_MAX` permanece en 522, sin conflictos nuevos. Quedan 588 usos del juego y
+424 del SDK. Recompilación limpia de los objetos locales, instrucciones,
+destinos y datos iguales en los 120 objetos del juego, reporte global sin
+cambios por unidad y dirección. Enlace forzado con SHA-1 correcto y auditoría
+global de relocaciones en cero. C real: **50,63%** (1.670.376 B; 9.161 funciones).
+
+
+## Refactor de Etapa 2 — Red, colisiones y estadísticas (2026-11-26)
+
+`g_net_data.cpp` queda sin macros controladas. La cabecera DMV6 describe los
+contadores, puntuaciones, identificadores de personaje, firma y marca temporal.
+Las tareas de secuencia usan su contexto compartido para marcar el recurso.
+Retirada la vista local de luchador en favor de `Chara`, conservando los campos
+por dirección.
+
+`system_disp.cpp` también queda en cero: objetos, mallas, triángulos, vértices,
+listas de transiciones y registros de impacto comparten sus tipos. Los buffers
+de resultados contienen 16 posiciones, normales y referencias de triángulo, el
+alcance y el índice del impacto más próximo. Los contadores globales y las
+rotaciones de malla usan campos tipados.
+
+Completados además los accesos pendientes de `g_cam_anm.cpp`, `g_cam_sub.cpp` y
+`eft_vjob.c`: estado de animación, estadísticas del progreso y colores de cuatro
+componentes. El almacenamiento firmado de la conversión de color conserva las
+instrucciones de cuantización originales.
+
+El lote elimina 125 usos: `M2C_MAX` 1.012 → 887 y `CAST_MAX` 773 → 760.
+`PROTO_MAX` permanece en 522, sin conflictos nuevos. Quedan 463 usos del juego en
+31 unidades y 424 del SDK. Los 120 objetos del juego conservan instrucciones,
+destinos y datos; reporte global sin cambios por unidad y dirección. Enlace
+forzado con SHA-1 correcto y auditoría global de relocaciones en cero. C real:
+**50,63%** (1.670.376 B; 9.161 funciones).
+
+
+## Refactor de Etapa 2 — Emision y comandos de efectos (2026-11-26)
+
+`gl_effect.cpp`, `eft_scmd.c`, `seq_cmdeft.c` y `unk_80022180.cpp` quedan sin
+macros controladas. Los callbacks de emision acceden a parametros tipados;
+el sistema de efectos expone su numero de grupos y estado de sincronizacion.
+El estado de vida y el contador de referencias comparten una vista de los
+objetos de NW4R. La cinta de efecto conserva su estructura de 0x358 bytes,
+con referencias de textura, recursos, extremos y movimiento del personaje.
+
+`EftUnit` comparte el modelo, sus cuatro tablas de animaciones y los contadores
+por tipo. Los comandos utilizan listas de efectos y un estado de interprete
+compartido. `SoundEntry` se mueve a una cabecera comun para inicializacion y
+reproduccion; se conserva la distincion entre el handle en 0x4C y el campo de
+estado en 0x54. `eft_main.c` usa los campos recuperados del personaje y de la
+escena al consultar restricciones de reproduccion.
+
+El lote elimina 116 usos: `M2C_MAX` 887 → 771, `CAST_MAX` 760 → 757 y
+`PROTO_MAX` 522 → 521, sin conflictos nuevos. Quedan 347 usos del juego en
+27 unidades y 424 del SDK. Recompilacion limpia de los objetos locales,
+instrucciones, destinos y datos iguales en los 120 objetos del juego, y
+reporte global sin cambios por unidad y direccion. Enlace forzado con SHA-1
+correcto, auditoria global de relocaciones en cero y workspace sin problemas.
+C real: **50,63%** (1.670.376 B; 9.161 funciones).
+
+
+## Refactor de Etapa 2 — Mallas de efectos e interfaz (2026-11-26)
+
+`gauge.cpp` queda sin macros controladas. Las transformaciones recuperan escala,
+posicion, rotacion, angulos y matrices local, mundial, de ajuste y final,
+junto al enlace al contexto superior. La paleta TPL expone su tabla de
+descriptores. La liberacion de archivos de interfaz en `unk_80048A8C.cpp`
+comparte `GaugeArcSlot` y destruye su `ResourceAccessor` mediante la interfaz
+real; el recurso cargado utiliza `ResEntry` para su heap y sus datos.
+
+Los efectos texturados de `unk_80048F04.cpp` y `unk_8004EB20.cpp` comparten su
+prefijo de dibujo. Las consultas del personaje utilizan `Chara` y `CharaLink`,
+incluidos los estados y el enlace de grupo. `eft_main.c` queda sin macros al
+resolver las texturas mediante el descriptor comun.
+
+Completados los accesos de `unk_8001A9B4.cpp`, `unk_8001BA38.cpp`,
+`unk_8001DB24.cpp`, `unk_8003DB68.cpp`, `unk_8003FF00.cpp`,
+`unk_800412E8.cpp` y `unk_80046108.cpp`: listas intrusivas, buffers de malla,
+conteos, posiciones, colores y recursos de los efectos. El efecto de tipo 5
+conserva sus 0x98 bytes y el grupo de particulas mantiene su lista y la
+referencia inversa de cada elemento.
+
+El lote elimina 141 usos: `M2C_MAX` 771 → 630 y `CAST_MAX` 757 → 715.
+`PROTO_MAX` permanece en 521, sin conflictos nuevos. Quedan 206 usos del juego
+en 15 unidades y 424 del SDK. Los 120 objetos del juego conservan instrucciones,
+destinos y datos; reporte global sin cambios por unidad y direccion. Build y
+enlace forzado con SHA-1 correcto, auditoria global de relocaciones en cero y
+workspace sin problemas. C real: **50,63%** (1.670.376 B; 9.161 funciones).
+
+
+## Verificación del refactor acumulado de Etapa 2 (2026-11-27)
+
+Comprobación de los lotes del 2026-11-26 contra una compilación independiente del
+commit anterior. Los 41 fuentes modificados solo reducen macros controladas;
+ninguno agrega usos nuevos. Recompilación completa de los objetos locales,
+enlace forzado con SHA-1 correcto, auditoría global de relocaciones en cero y
+workspace sin problemas. Las 11.292 funciones del reporte conservan su porcentaje
+por dirección (0 pérdidas, 0 cambios). Trinquetes en su valor verificado:
+`M2C_MAX = 630`, `CAST_MAX = 715`, `PROTO_MAX = 521`. C real estable:
+**50,63%** (1.670.376 B; 9.161 funciones).

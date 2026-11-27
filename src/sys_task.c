@@ -3,27 +3,19 @@
 #include "m2c_macros.h"
 #include "system_work.h"
 #include "rvl_mtx.h"
+#include "system_camera.h"
+#include "hbm_data.h"
+#include "controller.h"
 #include "rvl_gxfifo.h"
+
+struct SystemQueueCommand {
+    u32 opcode;
+    s32 args[3];
+};
 
 extern "C" {
 
-struct TaskStruct_0x160 {
-    u32 flags;
-    u8 unk_4[0x18];
-    u8 unk_1C[0x18];
-    f32 roll;
-    f32 fov;
-    u8 unk_3C[0x24];
-    s32 unk_60;
-    f32 unk_64;
-    f32 unk_68;
-    s32 unk_6C;
-    s32 unk_70;
-    s32 field_0x74;
-    u8 pad2[0x15c - 0x78];
-    void (*field_0x15c)(struct TaskStruct_0x160 *);
-};
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
+struct SystemCamera * fn_8017ADBC(s32 arg0);
 
 /* Peticion de la cola de archivos (0x130) */
 typedef struct FileRequest {
@@ -41,7 +33,9 @@ typedef struct FileRequest {
 
 typedef struct FileQueue {
     u32 flags;
-    u8 pad_4[0x1CC - 0x4];
+    u8 pad_4[0x80];
+    u8 nandFile[0x8C];      /* 0x084: NANDFileInfo */
+    u8 nandBlock[0xBC];     /* 0x110: NANDCommandBlock */
     s32 unk_1CC;
     s32 unk_1D0;
     s32 result;
@@ -80,26 +74,6 @@ typedef struct TaskHandleEntry {
 } TaskHandleEntry;
 
 struct SK_fn_8017B9BC_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; };
-struct S_fn_8017B9BC_arg0 {
-    u8 pad_0[0x4];
-    f32 f_4;
-    f32 f_8;
-    f32 f_C;
-    u8 pad_10[0xC];
-    f32 f_1C;
-    f32 f_20;
-    f32 f_24;
-    f32 f_28;
-    f32 f_2C;
-    f32 f_30;
-};
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct S_fn_8017A4D8_arg0 {
-    u8 pad_0[0x34];
-    f32 f_34;
-    f32 f_38;
-};
 struct S_fn_8017A510_arg0 {
     f32 f_0;
     f32 f_4;
@@ -108,40 +82,20 @@ struct S_fn_8017A594_arg0 {
     f32 f_0;
     f32 f_4;
 };
-struct S_fn_8017C8F0_arg0 {
-    u8 pad_0[0x38];
-    f32 f_38;
-};
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
 struct SK_fn_8017AC64_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; };
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
 struct SK_fn_8017CC60_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; };
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-struct S_fn_8017B004_arg1 { s32 f_0; u8 pad_4[0x7C]; s32 f_80; };
-struct S_fn_8017B074_arg1 { s32 f_0; u8 pad_4[0x7C]; s32 f_80; };
 struct SK_fn_8017B5E4_1C { s32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; };
 struct SK_fn_8017B5E4_C { s8 * f_0; };
 struct SK_fn_8017B5E4_10 { f32 x; f32 y; f32 z; };
-struct S_fn_8017C22C_temp_r3 { s32 f_0; u8 pad_4[0x7C]; s32 f_80; };
 struct SK_fn_8017C6BC_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; };
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
 struct SK_fn_8017B3E4_1C { s32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; };
 struct SK_fn_8017B3E4_10 { f32 x; f32 y; f32 z; };
 struct SK_fn_8017B3E4_C { s8 * f_0; };
 struct SK_fn_8017CAEC_20 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; };
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
 
 extern u8 lbl_8035E128[];
 extern u8 lbl_803BD100[];
-extern u8 lbl_803BE030[];
+extern PadState lbl_803BE030;
 /* Estado global del sistema (lbl_803C1A40, 0x870 bytes) */
 
 /* GXRenderModeObj del SDK (campos usados) */
@@ -153,7 +107,9 @@ typedef struct VideoWork {
     u8 wide;
     u8 pad_22[0x40 - 0x22];
     u8 disabled;
-    u8 pad_41[0x54 - 0x41];
+    u8 pad_41[7];
+    u8 field_48;
+    u8 pad_49[0xB];
     GXRenderModeObj *rmode;
     u8 pad_58[0x80 - 0x58];
 } VideoWork;
@@ -162,10 +118,10 @@ extern VideoWork lbl_803C22B0;
 extern u8 lbl_803C2330[];
 extern u8 lbl_803C23B8[];
 extern u8 lbl_803C83B8[];
-extern u8 lbl_803D13B8[];
+extern HBMDataInfo lbl_803D13B8;
 extern TaskHandleEntry lbl_803D13F8[];
 extern u8 lbl_803D1438[];
-extern struct TaskStruct_0x160 lbl_803D1460[];
+extern struct SystemCamera lbl_803D1460[];
 extern s32 lbl_8049D82C;
 extern s32 lbl_8049D830;
 extern s32 lbl_8049D834;
@@ -173,7 +129,7 @@ __declspec(section ".sdata2") extern const f32 lbl_804A0E90[];
 __declspec(section ".sdata2") extern const f32 lbl_804A0EF8[];
 __declspec(section ".sdata2") extern const f32 lbl_804A0F18[];
 
-void C_MTXOrtho(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
+void C_MTXOrtho(Mtx44 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 void GXClearVtxDesc(void);
 s32 GXInitTexObj(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void GXInitTexObjLOD(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8);
@@ -346,7 +302,7 @@ s32 fn_8017A040(void);
 void fn_8017A054(TaskHandleEntry *entries);
 void fn_8017A0D8(s32 *arg0);
 void fn_8017A444(void);
-void fn_8017A4D8(S_fn_8017A4D8_arg0 *arg0, s32 arg1);
+void fn_8017A4D8(HBMDataInfo *arg0, s32 arg1);
 void fn_8017A510(S_fn_8017A510_arg0 *arg0, f32 farg0, f32 farg1);
 void fn_8017A594(S_fn_8017A594_arg0 *arg0, u32 arg1);
 s32 fn_8017A848(s32 arg0);
@@ -358,13 +314,12 @@ void fn_8017AD74(void);
 void fn_8017AD78(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_8017AD84(s16 arg0, s16 arg1);
 void fn_8017AD9C(s16 arg0, s16 arg1, s16 arg2);
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0);
-f32 fn_8017ADE4(struct TaskStruct_0x160 *task);
+f32 fn_8017ADE4(struct SystemCamera *task);
 void fn_8017AE0C(f32 *arg0, s32 *arg1);
 void fn_8017AE60(f32 *arg0, s32 *arg1);
 void fn_8017AF90(f32 *arg0, s32 *arg1);
-void fn_8017B004(s32 *arg0, S_fn_8017B004_arg1 *arg1);
-void fn_8017B074(s32 *arg0, S_fn_8017B074_arg1 *arg1);
+void fn_8017B004(s32 *arg0, struct SystemCamera *arg1);
+void fn_8017B074(s32 *arg0, struct SystemCamera *arg1);
 f32 fn_8017B0F0(s32 *arg0, s32 arg1);
 f32 fn_8017B2A8(s32 *arg0, s32 arg1);
 void fn_8017B388(void);
@@ -372,19 +327,19 @@ f32 * fn_8017B3E4(s32 arg0);
 s8 * fn_8017B5E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void fn_8017B738(s32 arg0);
 void fn_8017B754(void);
-void fn_8017B9BC(S_fn_8017B9BC_arg0 *arg0);
-void fn_8017BC20(struct TaskStruct_0x160 *arg0);
+void fn_8017B9BC(struct SystemCamera *arg0);
+void fn_8017BC20(struct SystemCamera *arg0);
 void fn_8017BF10(s32 *arg0);
 void fn_8017C22C(s32 arg0);
 void fn_8017C2CC(void);
 s32 fn_8017C348(s32 arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 s32 fn_8017C3E0(s32 arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, s32 arg7);
 void fn_8017C4E4(s32 arg0, s32 arg1);
-void fn_8017C50C(s32 arg0, void (*arg1)(struct TaskStruct_0x160 *));
+void fn_8017C50C(s32 arg0, void (*arg1)(struct SystemCamera *));
 void fn_8017C534(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1);
 void fn_8017C6BC(s32 *arg0, f32 farg0);
 void fn_8017C8AC(s32 *arg0, f32 farg0);
-void fn_8017C8F0(S_fn_8017C8F0_arg0 *arg0, f32 farg0);
+void fn_8017C8F0(struct SystemCamera *arg0, f32 farg0);
 void fn_8017C934(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1);
 void fn_8017CAEC(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1);
 void fn_8017CC60(s32 *arg0, s32 arg1, s32 arg2, f32 farg0);
@@ -428,6 +383,11 @@ typedef struct OSFontHeader {
     u16 leading;
     u16 cellWidth;
     u16 cellHeight;
+    u32 sheetSize;
+    u16 sheetFormat, sheetColumn, sheetRow, sheetWidth, sheetHeight;
+    u16 widthTable;
+    u32 sheetImage, sheetFullSize;
+    u8 intensity[4];
 } OSFontHeader;
 
 /* Bloque de partida guardada (lbl_8039A0D0, 0x3C8C) */
@@ -500,43 +460,43 @@ void fn_80178738(s32 arg0, s32 arg1) {
 }
 
 void fn_80178748(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s8 *temp_r3;
+    SystemQueueCommand *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80178558((s8 *) ((s8 *) arg0), (s32) (0x10003), (s32) (arg1)));
+    temp_r3 = (SystemQueueCommand *) (fn_80178558((s8 *) ((s8 *) arg0), (s32) (0x10003), (s32) (arg1)));
     if (temp_r3 != NULL) {
-        M2C_FIELD(temp_r3, s32 *, 4) = (s32) (arg2);
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (((arg3 + 0x1F) & 0xFFFFFFE0));
+        temp_r3->args[0] = (s32) (arg2);
+        temp_r3->args[1] = (s32) (((arg3 + 0x1F) & 0xFFFFFFE0));
     }
 }
 
 void fn_801787A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s8 *temp_r3;
+    SystemQueueCommand *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80178558((s8 *) ((s8 *) arg0), (s32) (0x10004), (s32) (arg1)));
+    temp_r3 = (SystemQueueCommand *) (fn_80178558((s8 *) ((s8 *) arg0), (s32) (0x10004), (s32) (arg1)));
     if (temp_r3 != NULL) {
-        M2C_FIELD(temp_r3, s32 *, 4) = (s32) (arg2);
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (((arg3 + 0x1F) & 0xFFFFFFE0));
+        temp_r3->args[0] = (s32) (arg2);
+        temp_r3->args[1] = (s32) (((arg3 + 0x1F) & 0xFFFFFFE0));
     }
 }
 
 void fn_80178808(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s8 *temp_r3;
+    SystemQueueCommand *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80178558((s8 *) ((s8 *) arg0), (s32) (0x10005), (s32) (arg1)));
+    temp_r3 = (SystemQueueCommand *) (fn_80178558((s8 *) ((s8 *) arg0), (s32) (0x10005), (s32) (arg1)));
     if (temp_r3 != NULL) {
-        M2C_FIELD(temp_r3, s32 *, 4) = (s32) (arg2);
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg3);
+        temp_r3->args[0] = (s32) (arg2);
+        temp_r3->args[1] = (s32) (arg3);
     }
 }
 
 void fn_801788D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s8 *temp_r3;
+    SystemQueueCommand *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80178558((s8 *) ((s8 *) arg0), (s32) (0x10013), (s32) (arg1)));
+    temp_r3 = (SystemQueueCommand *) (fn_80178558((s8 *) ((s8 *) arg0), (s32) (0x10013), (s32) (arg1)));
     if (temp_r3 != NULL) {
-        M2C_FIELD(temp_r3, s32 *, 4) = (s32) (arg2);
-        M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg3);
-        M2C_FIELD(temp_r3, s32 *, 0xC) = (s32) (arg4);
+        temp_r3->args[0] = (s32) (arg2);
+        temp_r3->args[1] = (s32) (arg3);
+        temp_r3->args[2] = (s32) (arg4);
     }
 }
 
@@ -544,41 +504,41 @@ void fn_80178ACC(s8 *arg0, s32 arg1) {
     s32 temp_r3_3;
     s32 temp_r3_4;
     s32 var_r5;
-    s8 *temp_r3;
+    FileQueue *temp_r3;
     s8 *temp_r3_2;
 
-    temp_r3 = (s8 *) (NANDGetUserData((s32 *) ((s32 *) arg1)));
-    if ((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 4) != 0) {
-        fn_80178C20((FileQueue *) temp_r3, -1);
+    temp_r3 = (FileQueue *) (NANDGetUserData((s32 *) ((s32 *) arg1)));
+    if ((s32) (temp_r3->flags & 4) != 0) {
+        fn_80178C20(temp_r3, -1);
         return;
     }
-    fn_80178A00((FileQueue *) temp_r3, (s32) arg0);
-    temp_r3_2 = (s8 *) fn_801789A8((FileQueue *) temp_r3, (s32) arg0);
-    M2C_FIELD((M2C_FIELD(temp_r3, s32 *, 0x1E0) + (M2C_FIELD(temp_r3, s32 *, 0x1D8) * 0x130)), s8 **, 0x128) = (s8 *) (temp_r3_2);
+    fn_80178A00(temp_r3, (s32) arg0);
+    temp_r3_2 = (s8 *) fn_801789A8(temp_r3, (s32) arg0);
+    temp_r3->requests[temp_r3->current].unk_128 = (s32) (temp_r3_2);
     temp_r3_3 = (s32) (fn_8017830C((s32) (temp_r3_2)));
     var_r5 = (s32) (0);
-    if ((temp_r3_3 == 0) || ((s32) (temp_r3_3 & M2C_FIELD((M2C_FIELD(temp_r3, s32 *, 0x1E0) + (M2C_FIELD(temp_r3, s32 *, 0x1D8) * 0x130)), s32 *, 0x12C)) != 0)) {
+    if ((temp_r3_3 == 0) || ((s32) (temp_r3_3 & temp_r3->requests[temp_r3->current].unk_12C) != 0)) {
         var_r5 = (s32) (1);
     }
     if (var_r5 != 0) {
-        M2C_FIELD(temp_r3, s32 *, 0x1D8) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0x1D8) + 1));
+        temp_r3->current = (s32) ((temp_r3->current + 1));
         fn_80178C54((s8 *) (temp_r3));
         return;
     }
-    temp_r3_4 = (s32) (M2C_FIELD(temp_r3, s32 *, 0));
+    temp_r3_4 = (s32) (temp_r3->flags);
     if ((s32) (temp_r3_4 & 1) != 0) {
-        M2C_FIELD(temp_r3, s32 *, 0) = (s32) ((temp_r3_4 & 0xFFFFFFFE));
-        fn_801793C4((s32) ((temp_r3 + 0x84)), (s32) (fn_80178ACC), (s32) ((temp_r3 + 0x110)));
-        M2C_FIELD(temp_r3, s32 *, 0) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0) | 4));
+        temp_r3->flags = (s32) ((temp_r3_4 & 0xFFFFFFFE));
+        fn_801793C4((s32) temp_r3->nandFile, (s32) (fn_80178ACC), (s32) temp_r3->nandBlock);
+        temp_r3->flags = (s32) ((temp_r3->flags | 4));
         return;
     }
     if ((s32) (temp_r3_4 & 2) != 0) {
-        M2C_FIELD(temp_r3, s32 *, 0) = (s32) ((temp_r3_4 & 0xFFFFFFFD));
-        fn_801793CC((s32) ((temp_r3 + 0x84)), (s32) (fn_80178ACC), (s32) ((temp_r3 + 0x110)));
-        M2C_FIELD(temp_r3, s32 *, 0) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0) | 4));
+        temp_r3->flags = (s32) ((temp_r3_4 & 0xFFFFFFFD));
+        fn_801793CC((s32) temp_r3->nandFile, (s32) (fn_80178ACC), (s32) temp_r3->nandBlock);
+        temp_r3->flags = (s32) ((temp_r3->flags | 4));
         return;
     }
-    fn_80178C20((FileQueue *) temp_r3, -1);
+    fn_80178C20(temp_r3, -1);
 }
 
 s32 fn_801792A8(void) {
@@ -842,8 +802,8 @@ void fn_8017AD9C(s16 arg0, s16 arg1, s16 arg2) {
 }
 
 #pragma dont_inline on
-struct TaskStruct_0x160 * fn_8017ADBC(s32 arg0) {
-    struct TaskStruct_0x160 *p = &lbl_803D1460[arg0];
+struct SystemCamera * fn_8017ADBC(s32 arg0) {
+    struct SystemCamera *p = &lbl_803D1460[arg0];
     if (p->flags & 1) {
         return p;
     }
@@ -875,9 +835,9 @@ void fn_8017B754(void) {
 }
 
 #pragma dont_inline on
-void fn_8017BC20(struct TaskStruct_0x160 *arg0) {
-    if (arg0->field_0x15c != 0) {
-        arg0->field_0x15c(arg0);
+void fn_8017BC20(struct SystemCamera *arg0) {
+    if (arg0->update != 0) {
+        arg0->update(arg0);
     }
 }
 #pragma dont_inline reset
@@ -912,7 +872,7 @@ s32 fn_8017C3E0(s32 arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4,
 
 #pragma dont_inline on
 void fn_8017C4E4(s32 arg0, s32 arg1) {
-    struct TaskStruct_0x160 *p = &lbl_803D1460[arg0];
+    struct SystemCamera *p = &lbl_803D1460[arg0];
     if (p->flags & 1) {
         p->field_0x74 = arg1;
     }
@@ -920,10 +880,10 @@ void fn_8017C4E4(s32 arg0, s32 arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_8017C50C(s32 arg0, void (*arg1)(struct TaskStruct_0x160 *)) {
-    struct TaskStruct_0x160 *p = &lbl_803D1460[arg0];
+void fn_8017C50C(s32 arg0, void (*arg1)(struct SystemCamera *)) {
+    struct SystemCamera *p = &lbl_803D1460[arg0];
     if (p->flags & 1) {
-        p->field_0x15c = arg1;
+        p->update = arg1;
     }
 }
 #pragma dont_inline reset
@@ -940,13 +900,13 @@ s32 fn_8017CF14(s32 arg0) {
 }
 
 #pragma dont_inline on
-void fn_8017B9BC(S_fn_8017B9BC_arg0 *arg0) {
+void fn_8017B9BC(struct SystemCamera *arg0) {
     SK_fn_8017B9BC_8 sp8;
 
-    fn_8002AF60((s8 *) (&sp8), arg0->f_1C - arg0->f_4, arg0->f_20 - arg0->f_8, arg0->f_24 - arg0->f_C);
-    arg0->f_2C = (f32) (lbl_804A0F18[7] * fn_801A32A0((f64) sp8.f_0, (f64) sp8.f_8));
-    arg0->f_28 = (f32) (lbl_804A0F18[7] * fn_801A32A0((f64) sp8.f_4, (f64) sp8.f_8));
-    arg0->f_30 = (f32) (lbl_804A0F18[7] * fn_801A32A0((f64) sp8.f_4, (f64) sp8.f_0));
+    fn_8002AF60((s8 *) (&sp8), arg0->target.x - arg0->pos.x, arg0->target.y - arg0->pos.y, arg0->target.z - arg0->pos.z);
+    arg0->angle.y = (f32) (lbl_804A0F18[7] * fn_801A32A0((f64) sp8.f_0, (f64) sp8.f_8));
+    arg0->angle.x = (f32) (lbl_804A0F18[7] * fn_801A32A0((f64) sp8.f_4, (f64) sp8.f_8));
+    arg0->angle.z = (f32) (lbl_804A0F18[7] * fn_801A32A0((f64) sp8.f_4, (f64) sp8.f_0));
 }
 #pragma dont_inline reset
 
@@ -960,14 +920,14 @@ void fn_8017BF10(s32 *arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_8017A4D8(S_fn_8017A4D8_arg0 *arg0, s32 arg1) {
+void fn_8017A4D8(HBMDataInfo *arg0, s32 arg1) {
     if (arg1 == 0) {
-        arg0->f_34 = (f32) lbl_804A0E90[10];
-        arg0->f_38 = (f32) lbl_804A0E90[18];
+        arg0->adjust.x = (f32) lbl_804A0E90[10];
+        arg0->adjust.y = (f32) lbl_804A0E90[18];
         return;
     }
-    arg0->f_34 = (f32) lbl_804A0E90[19];
-    arg0->f_38 = (f32) lbl_804A0E90[18];
+    arg0->adjust.x = (f32) lbl_804A0E90[19];
+    arg0->adjust.y = (f32) lbl_804A0E90[18];
 }
 #pragma dont_inline reset
 
@@ -1021,8 +981,8 @@ void fn_8017A594(S_fn_8017A594_arg0 *arg0, u32 arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_8017C8F0(S_fn_8017C8F0_arg0 *arg0, f32 farg0) {
-    arg0->f_38 = fn_801728FC(arg0->f_38, farg0, lbl_804A0F18[2], lbl_804A0F18[23]);
+void fn_8017C8F0(struct SystemCamera *arg0, f32 farg0) {
+    arg0->fov = fn_801728FC(arg0->fov, farg0, lbl_804A0F18[2], lbl_804A0F18[23]);
 }
 #pragma dont_inline reset
 
@@ -1030,17 +990,17 @@ void fn_8017C8F0(S_fn_8017C8F0_arg0 *arg0, f32 farg0) {
 void fn_8017AC64(s32 arg0) {
     Mtx sp28;
     SK_fn_8017AC64_8 sp8;
-    s8 *tg_lbl_8049D830;
+    OSFontHeader *tg_lbl_8049D830;
 
     if ((s32) lbl_8049D830 == 0) {
         fn_8017A848((s32) (1));
     }
-    tg_lbl_8049D830 = (s8 *) ((s8 *) lbl_8049D830);
-    GXInitTexObj((s32) (&sp8), (s32) (arg0), (s32) (M2C_FIELD(tg_lbl_8049D830, u16 *, 0x1E)), (s32) (M2C_FIELD(tg_lbl_8049D830, u16 *, 0x20)), (s32) (M2C_FIELD(tg_lbl_8049D830, u16 *, 0x18)), (s32) (0), (s32) (0), (s32) (0));
+    tg_lbl_8049D830 = (OSFontHeader *) lbl_8049D830;
+    GXInitTexObj((s32) (&sp8), (s32) (arg0), (s32) (tg_lbl_8049D830->sheetWidth), (s32) (tg_lbl_8049D830->sheetHeight), (s32) (tg_lbl_8049D830->sheetFormat), (s32) (0), (s32) (0), (s32) (0));
     GXInitTexObjLOD((s32) (&sp8), (s32) (1), (s32) (1), lbl_804A0EF8[0], lbl_804A0EF8[0], lbl_804A0EF8[0], (s32) (0), (s32) (0), (s32) (0));
     GXLoadTexObj((s32) (&sp8), (s32) (0));
-    tg_lbl_8049D830 = (s8 *) ((s8 *) lbl_8049D830);
-    PSMTXScale((s32) (sp28), lbl_804A0EF8[2] / (f32) M2C_FIELD(tg_lbl_8049D830, u16 *, 0x1E), lbl_804A0EF8[2] / (f32) M2C_FIELD(tg_lbl_8049D830, u16 *, 0x20), lbl_804A0EF8[2]);
+    tg_lbl_8049D830 = (OSFontHeader *) lbl_8049D830;
+    PSMTXScale((s32) (sp28), lbl_804A0EF8[2] / (f32) tg_lbl_8049D830->sheetWidth, lbl_804A0EF8[2] / (f32) tg_lbl_8049D830->sheetHeight, lbl_804A0EF8[2]);
     GXLoadTexMtxImm((s32) (sp28), (s32) (0x1E), (s32) (1));
     GXSetNumTexGens((s32) (1));
     fn_8017AD78((s32) (0), (s32) (1), (s32) (4), (s32) (0x1E));
@@ -1049,32 +1009,33 @@ void fn_8017AC64(s32 arg0) {
 
 #pragma dont_inline on
 void fn_8017CC60(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
+    SystemCamera *camera = (SystemCamera *) arg0;
     SK_fn_8017CC60_8 sp8;
     s32 temp_r0;
     s32 temp_r3;
 
     fn_8017AE0C((f32 *) (&sp8), (s32 *) (arg0));
     fn_80018B08((s32) (&sp8), (s32) (&sp8), farg0);
-    M2C_FIELD(arg0, s8 *, 0x84) = (s8) (1);
-    M2C_FIELD(arg0, s8 *, 0xAC) = (s8) (1);
-    M2C_FIELD(arg0, s32 *, 0xA0) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (arg1);
-    M2C_FIELD(arg0, s32 *, 0xA8) = (s32) (arg2);
-    M2C_FIELD(arg0, s32 *, 0xC8) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0xCC) = (s32) (arg1);
-    M2C_FIELD(arg0, s32 *, 0xD0) = (s32) (arg2);
+    camera->positionBlend.active = (s8) (1);
+    camera->targetBlend.active = (s8) (1);
+    camera->positionBlend.frame = (s32) (0);
+    camera->positionBlend.duration = (s32) (arg1);
+    camera->positionBlend.easeFrames = (s32) (arg2);
+    camera->targetBlend.frame = (s32) (0);
+    camera->targetBlend.duration = (s32) (arg1);
+    camera->targetBlend.easeFrames = (s32) (arg2);
     temp_r0 = (s32) (arg1 / 2);
     if (arg2 > temp_r0) {
-        M2C_FIELD(arg0, s32 *, 0xA8) = (s32) (temp_r0);
+        camera->positionBlend.easeFrames = (s32) (temp_r0);
     }
-    temp_r3 = (s32) (M2C_FIELD(arg0, s32 *, 0xCC) / 2);
-    if ((s32) M2C_FIELD(arg0, s32 *, 0xD0) > temp_r3) {
-        M2C_FIELD(arg0, s32 *, 0xD0) = (s32) (temp_r3);
+    temp_r3 = (s32) (camera->targetBlend.duration / 2);
+    if ((s32) camera->targetBlend.easeFrames > temp_r3) {
+        camera->targetBlend.easeFrames = (s32) (temp_r3);
     }
-    fn_80019DAC((s8 *) ((s8 *)arg0 + 0x88), (f32 *) ((f32 *) ((s8 *)arg0 + 4)));
-    fn_80019DAC((s8 *) ((s8 *)arg0 + 0xB0), (f32 *) ((f32 *) ((s8 *)arg0 + 0x1C)));
-    fn_80018B00((s32) (((s8 *)arg0 + 0x94)), (s32) (((s8 *)arg0 + 4)), (s32) (&sp8));
-    fn_80018B00((s32) (((s8 *)arg0 + 0xBC)), (s32) (((s8 *)arg0 + 0x1C)), (s32) (&sp8));
+    fn_80019DAC((s8 *) &camera->positionBlend.start, (f32 *) ((f32 *) ((s8 *)arg0 + 4)));
+    fn_80019DAC((s8 *) &camera->targetBlend.start, (f32 *) ((f32 *) &camera->target));
+    fn_80018B00((s32) (&camera->positionBlend.end), (s32) (((s8 *)arg0 + 4)), (s32) (&sp8));
+    fn_80018B00((s32) (&camera->targetBlend.end), (s32) (&camera->target), (s32) (&sp8));
 }
 #pragma dont_inline reset
 
@@ -1092,9 +1053,9 @@ s32 fn_80179390(s8 *arg0, s32 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32 a
     return NANDSafeOpenAsync(arg1, (s32)arg0, arg2, arg3, (arg4 + 0x1F) & ~0x1F, arg5, arg6);
 }
 
-f32 fn_8017ADE4(struct TaskStruct_0x160 *task) {
+f32 fn_8017ADE4(struct SystemCamera *task) {
     if (task->flags & 1) {
-        return fn_8001D9AC((s32) task->unk_1C, (s32) task->unk_4);
+        return fn_8001D9AC((s32) &task->target, (s32) &task->pos);
     }
     return lbl_804A0F18[0];
 }
@@ -1116,9 +1077,9 @@ void fn_80179880(void) {
         temp_r29 = (s32) (fn_80166A90((s32) (&lbl_8035E128), (s32) (0), (s32) (0)));
         fn_8017A054((TaskHandleEntry *) lbl_803D13F8);
         fn_8017A0D8((s32 *) (&lbl_803D13B8));
-        M2C_FIELD(&lbl_803D13B8, s32 *, 0x10) = (s32) (fn_80170E2C((s32) (lbl_803C1A40.heaps[SYS_HEAP_SYSTEM]), (s32) (0x80000), (s32) (0)));
-        M2C_FIELD(&lbl_803D13B8, s32 *, 0x2C) = (s32) (0x80000);
-        M2C_FIELD(&lbl_803D13B8, s32 *, 0x3C) = (s32) (0);
+        lbl_803D13B8.mem = (void *) (fn_80170E2C((s32) (lbl_803C1A40.heaps[SYS_HEAP_SYSTEM]), (s32) (0x80000), (s32) (0)));
+        lbl_803D13B8.memSize = (s32) (0x80000);
+        lbl_803D13B8.pAllocator = 0;
         fn_802E9AC0((s8 *) (&lbl_803D13B8), (s32) (&lbl_803D13B8));
         fn_8017A444();
         fn_802E9C9C((s8 *) (1));
@@ -1132,10 +1093,10 @@ void fn_80179880(void) {
 
 #pragma dont_inline on
 void fn_801799DC(void) {
-    if (((s32) (M2C_FIELD(&lbl_803BE030, s32 *, 0x50) & 0x4000) != 0) && ((s32) (lbl_8049D82C & 0x10) == 0)) {
+    if (((s32) (lbl_803BE030.trig & 0x4000) != 0) && ((s32) (lbl_8049D82C & 0x10) == 0)) {
         if ((fn_8017A02C() != 0) && (lbl_804A0E90[0] == (*(f32 *) &lbl_803D1438))) {
             lbl_8049D82C |= 2;
-            fn_8017A4D8((S_fn_8017A4D8_arg0 *) (&lbl_803D13B8), (s32) (M2C_FIELD(&lbl_803C22B0, u8 *, 0x21)));
+            fn_8017A4D8((HBMDataInfo *) (&lbl_803D13B8), (s32) (lbl_803C22B0.wide));
             fn_802E9BE8();
             fn_8018E018();
             if ((s32) ((*(s32 *) &lbl_803BD100) & 0x20) != 0) {
@@ -1157,7 +1118,7 @@ void fn_8017B388(void) {
 
     var_r29 = (s32) (0);
     do {
-        memset((void *) ((s32) ((s8 *) &lbl_803D1460 + (var_r29 * 0x160))), (int) (0), (u32) (0x160));
+        memset((void *) ((s32) &lbl_803D1460[var_r29]), (int) (0), (u32) (0x160));
         var_r29 += 1;
     } while (var_r29 < 6);
 }
@@ -1238,13 +1199,13 @@ s32 fn_8017A848(s32 arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_8017B004(s32 *arg0, S_fn_8017B004_arg1 *arg1) {
+void fn_8017B004(s32 *arg0, struct SystemCamera *arg1) {
     Mtx sp10;
     s8 *spC;
     s32 sp8;
 
-    if ((s32) (arg1->f_0 & 1) != 0) {
-        sp8 = (s32) (fn_8018CB4C((s32) (arg1->f_80)));
+    if ((s32) (arg1->flags & 1) != 0) {
+        sp8 = (s32) (fn_8018CB4C((s32) (arg1->index)));
         fn_8002AFB4((s32) (&spC), (s32) (&sp8));
         ((void (*)(void *))fn_8002AE40)(sp10);
         GetCameraMtx__Q34nw4r3g3d6CameraCFPQ34nw4r4math5MTX34((s8 **) (&spC), (s32) (sp10));
@@ -1254,13 +1215,13 @@ void fn_8017B004(s32 *arg0, S_fn_8017B004_arg1 *arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_8017B074(s32 *arg0, S_fn_8017B074_arg1 *arg1) {
+void fn_8017B074(s32 *arg0, struct SystemCamera *arg1) {
     Mtx sp10;
     s8 *spC;
     s32 sp8;
 
-    if ((s32) (arg1->f_0 & 1) != 0) {
-        sp8 = (s32) (fn_8018CB4C((s32) (arg1->f_80)));
+    if ((s32) (arg1->flags & 1) != 0) {
+        sp8 = (s32) (fn_8018CB4C((s32) (arg1->index)));
         fn_8002AFB4((s32) (&spC), (s32) (&sp8));
         ((void (*)(void *))fn_8002AE40)(sp10);
         GetCameraMtx__Q34nw4r3g3d6CameraCFPQ34nw4r4math5MTX34((s8 **) (&spC), (s32) (sp10));
@@ -1277,7 +1238,7 @@ f32 fn_8017B0F0(s32 *arg0, s32 arg1) {
     if ((s32) (*arg0 & 1) == 0) {
         return lbl_804A0F18[1];
     }
-    fn_8017B074((s32 *) (sp8), (S_fn_8017B074_arg1 *) (arg0));
+    fn_8017B074((s32 *) (sp8), (struct SystemCamera *) (arg0));
     return -((f32 (*)(f32, f32))fn_800674B8)(sp8[2][0], sp8[2][2]);
 }
 #pragma dont_inline reset
@@ -1289,32 +1250,32 @@ s8 * fn_8017B5E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     SK_fn_8017B5E4_10 sp10;
     SK_fn_8017B5E4_C spC;
     s32 sp8;
-    s8 *temp_r30;
+    SystemCamera *temp_r30;
 
     ((void (*)(void *))fn_8002AF5C)(&sp10);
     fn_8002AF70((s32) (&sp1C));
-    temp_r30 = (s8 *) ((s8 *) &lbl_803D1460 + (arg0 * 0x160));
-    M2C_FIELD(temp_r30, s32 *, 0x80) = (s32) (arg0);
+    temp_r30 = &lbl_803D1460[arg0];
+    temp_r30->index = (s32) (arg0);
     sp8 = (s32) (fn_8018CB4C((s32) (arg0)));
     fn_8002AFB4((s32) (&spC), (s32) (&sp8));
     fn_801E90E0((s8 **) (&spC), (s8 *) (&sp1C));
     sp1C.f_0 = 0;
     SetPosture__Q34nw4r3g3d6CameraFRCQ44nw4r3g3d6Camera11PostureInfo((s8 **) (&spC), (s8 *) (&sp1C));
-    fn_80018B0C((s32 *) (temp_r30 + 0x28), lbl_804A0F18[1], lbl_804A0F18[1], lbl_804A0F18[1]);
-    M2C_FIELD(temp_r30, s32 *, 0) = (s32) (0xB);
-    fn_80018B0C((s32 *) (temp_r30 + 4), lbl_804A0F18[14], lbl_804A0F18[15], lbl_804A0F18[16]);
-    fn_80018B0C((s32 *) (temp_r30 + 0x1C), lbl_804A0F18[1], lbl_804A0F18[1], lbl_804A0F18[1]);
-    fn_80018B0C((s32 *) (temp_r30 + 0x4C), lbl_804A0F18[1], lbl_804A0F18[2], lbl_804A0F18[1]);
-    M2C_FIELD(temp_r30, f32 *, 0x34) = sp1C.f_28;
-    M2C_FIELD(temp_r30, f32 *, 0x38) = (f32) lbl_804A0F18[10];
-    M2C_FIELD(temp_r30, f32 *, 0x3C) = (f32) lbl_804A0F18[11];
-    M2C_FIELD(temp_r30, f32 *, 0x40) = (f32) lbl_804A0F18[2];
-    M2C_FIELD(temp_r30, f32 *, 0x44) = (f32) lbl_804A0F18[17];
-    M2C_FIELD(temp_r30, f32 *, 0x58) = (f32) lbl_804A0F18[15];
-    M2C_FIELD(temp_r30, f32 *, 0x5C) = (f32) lbl_804A0F18[18];
-    M2C_FIELD(temp_r30, f32 *, 0x48) = (f32) lbl_804A0F18[2];
-    fn_8003D25C((s32) (0), (s8 *) (temp_r30 + 4), (s8 *) (temp_r30 + 0x1C), (s8 *) (temp_r30 + 0x4C));
-    fn_8003D310((s32) (0), M2C_FIELD(temp_r30, f32 *, 0x58), M2C_FIELD(temp_r30, f32 *, 0x5C), M2C_FIELD(temp_r30, f32 *, 0x40), M2C_FIELD(temp_r30, f32 *, 0x44));
+    fn_80018B0C((s32 *) &temp_r30->angle, lbl_804A0F18[1], lbl_804A0F18[1], lbl_804A0F18[1]);
+    temp_r30->flags = (s32) (0xB);
+    fn_80018B0C((s32 *) &temp_r30->pos, lbl_804A0F18[14], lbl_804A0F18[15], lbl_804A0F18[16]);
+    fn_80018B0C((s32 *) &temp_r30->target, lbl_804A0F18[1], lbl_804A0F18[1], lbl_804A0F18[1]);
+    fn_80018B0C((s32 *) &temp_r30->up, lbl_804A0F18[1], lbl_804A0F18[2], lbl_804A0F18[1]);
+    temp_r30->roll = sp1C.f_28;
+    temp_r30->fov = (f32) lbl_804A0F18[10];
+    temp_r30->unk_3C = (f32) lbl_804A0F18[11];
+    temp_r30->unk_40 = (f32) lbl_804A0F18[2];
+    temp_r30->unk_44 = (f32) lbl_804A0F18[17];
+    temp_r30->unk_58 = (f32) lbl_804A0F18[15];
+    temp_r30->unk_5C = (f32) lbl_804A0F18[18];
+    temp_r30->unk_48 = (f32) lbl_804A0F18[2];
+    fn_8003D25C((s32) (0), (s8 *) &temp_r30->pos, (s8 *) &temp_r30->target, (s8 *) &temp_r30->up);
+    fn_8003D310((s32) (0), temp_r30->unk_58, temp_r30->unk_5C, temp_r30->unk_40, temp_r30->unk_44);
     return (s8 *) (temp_r30);
 }
 #pragma opt_common_subs reset
@@ -1325,11 +1286,11 @@ void fn_8017C22C(s32 arg0) {
     Mtx sp10;
     s8 *spC;
     s32 sp8;
-    S_fn_8017C22C_temp_r3 *temp_r3;
+    struct SystemCamera *temp_r3;
 
-    temp_r3 = (S_fn_8017C22C_temp_r3 *) ((s8 *) &lbl_803D1460 + (arg0 * 0x160));
-    if ((s32) (temp_r3->f_0 & 1) != 0) {
-        sp8 = (s32) (fn_8018CB4C((s32) (temp_r3->f_80)));
+    temp_r3 = &lbl_803D1460[arg0];
+    if ((s32) (temp_r3->flags & 1) != 0) {
+        sp8 = (s32) (fn_8018CB4C((s32) (temp_r3->index)));
         fn_8002AFB4((s32) (&spC), (s32) (&sp8));
         ((void (*)(void *))fn_8002AE40)(sp10);
         GetCameraMtx__Q34nw4r3g3d6CameraCFPQ34nw4r4math5MTX34((s8 **) (&spC), (s32) (sp10));
@@ -1368,7 +1329,7 @@ void fn_8017C6BC(s32 *arg0, f32 farg0) {
 
     if (!(fn_80018BD4(farg0) < lbl_804A0F18[22])) {
         fn_8017AE0C((f32 *) (&sp8), (s32 *) (arg0));
-        f32 s = fn_8017ADE4((struct TaskStruct_0x160 *) arg0);
+        f32 s = fn_8017ADE4((struct SystemCamera *) arg0);
         s *= lbl_804A0F18[2] - (lbl_804A0F18[24] * farg0);
         fn_80018B08((s32) (&sp8), (s32) (&sp8), s);
         fn_8001B8B8((s32) (((s8 *)arg0 + 4)), (s32) (((s8 *)arg0 + 0x1C)), (s32) (&sp8));
@@ -1395,10 +1356,10 @@ s32 fn_8017A978(s32 arg0, s32 arg1, u8 *arg2) {
     if ((s32) lbl_8049D830 != 0) {
         fn_8017A848((s32) (1));
     }
-    if ((u8) M2C_FIELD(&lbl_803C22B0, u8 *, 0x40) == 1) {
+    if ((u8) lbl_803C22B0.disabled == 1) {
         return (s32) (0);
     }
-    C_MTXOrtho((s32) (sp48), lbl_804A0EF8[0], lbl_804A0EF8[1], lbl_804A0EF8[0], (f32) M2C_FIELD(M2C_FIELD(&lbl_803C22B0, s8 **, 0x54), u16 *, 0xE), lbl_804A0EF8[0], lbl_804A0EF8[2]);
+    C_MTXOrtho(sp48, lbl_804A0EF8[0], lbl_804A0EF8[1], lbl_804A0EF8[0], (f32) lbl_803C22B0.rmode->viWidth, lbl_804A0EF8[0], lbl_804A0EF8[2]);
     GXSetProjection((s32) (sp48), (s32) (1));
     PSMTXIdentity((s32) (sp18));
     GXLoadPosMtxImm((s32) (sp18), (s32) (0));
@@ -1419,7 +1380,8 @@ s32 fn_8017A978(s32 arg0, s32 arg1, u8 *arg2) {
     while ((c = *(s8 *)var_r29) != 0) {
         if (c == 0xA) {
             var_r31 = (s32) (0);
-            var_r30 += M2C_FIELD(lbl_8049D830, u16 *, 0x12);
+            OSFontHeader *font = (OSFontHeader *) lbl_8049D830;
+            var_r30 += font->cellHeight;
             var_r29 += 1;
         } else {
             var_r29 = (u8 *) (((u8 *(*)(u8 *, s32 *, s32 *, s32 *, s32 *))OSGetFontTexture)(var_r29, &sp14, &sp10, &spC, &sp8));
@@ -1438,18 +1400,18 @@ f32 fn_8017B2A8(s32 *arg0, s32 arg1) {
     Vec sp8;
     f32 temp_f31;
     f32 var_f1;
-    s32 *temp_r30;
+    struct SystemCamera *temp_r30;
 
-    temp_r30 = (s32 *) ((s8 *) &lbl_803D1460 + (arg1 * 0x160));
-    if ((s32) (*temp_r30 & 1) == 0) {
+    temp_r30 = &lbl_803D1460[arg1];
+    if ((s32) (temp_r30->flags & 1) == 0) {
         return lbl_804A0F18[0];
     }
-    fn_8001B8B8((s32) (&sp14), (s32) (((s8 *)temp_r30 + 0x1C)), (s32) (((s8 *)temp_r30 + 4)));
-    fn_8001B8B8((s32) (&sp8), (s32) (arg0), (s32) (((s8 *)temp_r30 + 4)));
+    fn_8001B8B8((s32) (&sp14), (s32) &temp_r30->target, (s32) &temp_r30->pos);
+    fn_8001B8B8((s32) (&sp8), (s32) (arg0), (s32) &temp_r30->pos);
     fn_8017347C((s32) (&sp14), (f32 *) (&sp14));
     fn_8017347C((s32) (&sp8), (f32 *) (&sp8));
     temp_f31 = lbl_804A0F18[7] * fn_801A3278(((f32 (*)(void *, void *))fn_8001B8B4)(&sp14, &sp8));
-    var_f1 = ((f32 (*)(void *, void *))fn_8001D9AC)(arg0, (s8 *)temp_r30 + 4);
+    var_f1 = ((f32 (*)(void *, void *))fn_8001D9AC)(arg0, &temp_r30->pos);
     if (temp_f31 > lbl_804A0F18[8]) {
         var_f1 *= lbl_804A0F18[0];
     }
@@ -1463,35 +1425,35 @@ f32 * fn_8017B3E4(s32 arg0) {
     SK_fn_8017B3E4_10 sp10;
     SK_fn_8017B3E4_C spC;
     s32 sp8;
-    f32 *temp_r28;
+    struct SystemCamera *temp_r28;
     f32 h;
 
     ((void (*)(void *))fn_8002AF5C)(&sp10);
     fn_8002AF70((s32) (&sp1C));
-    temp_r28 = (f32 *) ((f32 *) ((s8 *) &lbl_803D1460 + (arg0 * 0x160)));
-    h = (M2C_FIELD(&lbl_803C22B0, u8 *, 0x48) != 0) ? 0x1E0 : (s32) M2C_FIELD(M2C_FIELD(&lbl_803C22B0, s8 **, 0x54), u16 *, 0x10);
+    temp_r28 = &lbl_803D1460[arg0];
+    h = (lbl_803C22B0.field_48 != 0) ? 0x1E0 : (s32) lbl_803C22B0.rmode->viHeight;
     memset((void *) ((s32) &sp1C), (int) (0), (u32) (0x2C));
     memset((void *) ((s32) temp_r28), (int) (0), (u32) (0x160));
-    M2C_FIELD(temp_r28, s32 *, 0x80) = (s32) (arg0);
+    temp_r28->index = (s32) (arg0);
     sp8 = (s32) (fn_8018CB4C((s32) (arg0)));
     fn_8002AFB4((s32) (&spC), (s32) (&sp8));
     fn_801E90E0((s8 **) (&spC), (s8 *) (&sp1C));
     sp1C.f_0 = 2;
     SetPosture__Q34nw4r3g3d6CameraFRCQ44nw4r3g3d6Camera11PostureInfo((s8 **) (&spC), (s8 *) (&sp1C));
-    fn_80018B0C((s32 *) ((s8 *)temp_r28 + 0x28), lbl_804A0F18[1], lbl_804A0F18[1], lbl_804A0F18[1]);
-    M2C_FIELD(temp_r28, s32 *, 0) = (s32) (1);
-    fn_80018B0C((s32 *) ((s8 *)temp_r28 + 4), lbl_804A0F18[1], lbl_804A0F18[2], lbl_804A0F18[9]);
-    ((void (*)(void *, void *))fn_80019DAC)((s8 *)temp_r28 + 0x1C, &sp1C.f_10);
-    M2C_FIELD(temp_r28, f32 *, 0x34) = sp1C.f_28;
-    M2C_FIELD(temp_r28, f32 *, 0x38) = lbl_804A0F18[10];
-    M2C_FIELD(temp_r28, f32 *, 0x3C) = lbl_804A0F18[11];
-    M2C_FIELD(temp_r28, f32 *, 0x40) = lbl_804A0F18[12];
-    M2C_FIELD(temp_r28, f32 *, 0x44) = lbl_804A0F18[13];
-    M2C_FIELD(temp_r28, s32 *, 0x78) = (s32) (2);
-    M2C_FIELD(temp_r28, f32 *, 0x48) = lbl_804A0F18[2];
-    SetPosition__Q34nw4r3g3d6CameraFfff((s8 **) (&spC), M2C_FIELD(temp_r28, f32 *, 4), M2C_FIELD(temp_r28, f32 *, 8), M2C_FIELD(temp_r28, f32 *, 0xC));
-    ((void (*)(void *, f32, f32, f32, f32, f32, f32))fn_8002AFF0)(&spC, lbl_804A0F18[1], lbl_804A0F18[1], (f32) M2C_FIELD(M2C_FIELD(&lbl_803C22B0, s8 **, 0x54), u16 *, 0xE), h, lbl_804A0F18[1], lbl_804A0F18[2]);
-    SetScissor__Q34nw4r3g3d6CameraFUlUlUlUl((s8 **) (&spC), (s32) (0), (s32) (0), (s32) (M2C_FIELD(M2C_FIELD(&lbl_803C22B0, s8 **, 0x54), u16 *, 0xE)), (s32) ((u32) h));
+    fn_80018B0C((s32 *) &temp_r28->angle, lbl_804A0F18[1], lbl_804A0F18[1], lbl_804A0F18[1]);
+    temp_r28->flags = (s32) (1);
+    fn_80018B0C((s32 *) &temp_r28->pos, lbl_804A0F18[1], lbl_804A0F18[2], lbl_804A0F18[9]);
+    ((void (*)(void *, void *))fn_80019DAC)(&temp_r28->target, &sp1C.f_10);
+    temp_r28->roll = sp1C.f_28;
+    temp_r28->fov = lbl_804A0F18[10];
+    temp_r28->unk_3C = lbl_804A0F18[11];
+    temp_r28->unk_40 = lbl_804A0F18[12];
+    temp_r28->unk_44 = lbl_804A0F18[13];
+    temp_r28->unk_78 = (s32) (2);
+    temp_r28->unk_48 = lbl_804A0F18[2];
+    SetPosition__Q34nw4r3g3d6CameraFfff((s8 **) (&spC), temp_r28->pos.x, temp_r28->pos.y, temp_r28->pos.z);
+    ((void (*)(void *, f32, f32, f32, f32, f32, f32))fn_8002AFF0)(&spC, lbl_804A0F18[1], lbl_804A0F18[1], (f32) lbl_803C22B0.rmode->viWidth, h, lbl_804A0F18[1], lbl_804A0F18[2]);
+    SetScissor__Q34nw4r3g3d6CameraFUlUlUlUl((s8 **) (&spC), (s32) (0), (s32) (0), (s32) (lbl_803C22B0.rmode->viWidth), (s32) ((u32) h));
     SetScissorBoxOffset__Q34nw4r3g3d6CameraFll((s8 **) (&spC), (s32) (0), (s32) (0));
     return (f32 *) (temp_r28);
 }
@@ -1526,7 +1488,7 @@ void fn_8017C534(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
         fn_80018AF8((s32) (&sp8), (s32) (sp30), (s32) (&sp20));
         ((void (*)(void *, void *, f32))fn_801739B8)(sp30, &sp14, k * farg0);
         fn_80018AF8((s32) (&sp8), (s32) (sp30), (s32) (&sp8));
-        fn_80018B08((s32) (&sp8), (s32) (&sp8), fn_8017ADE4((struct TaskStruct_0x160 *) arg0));
+        fn_80018B08((s32) (&sp8), (s32) (&sp8), fn_8017ADE4((struct SystemCamera *) arg0));
         fn_8001B8B8((s32) (((s8 *)arg0 + 4)), (s32) (((s8 *)arg0 + 0x1C)), (s32) (&sp8));
     }
 }
@@ -1534,6 +1496,7 @@ void fn_8017C534(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
 
 #pragma dont_inline on
 void fn_8017C934(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
+    SystemCamera *camera = (SystemCamera *) arg0;
     Mtx sp30;
     Vec sp20;
     Vec sp14;
@@ -1558,27 +1521,28 @@ void fn_8017C934(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
     fn_80018AF8((s32) (&sp8), (s32) (sp30), (s32) (&sp20));
     ((void (*)(void *, void *, f32))fn_801739B8)(sp30, &sp14, farg0);
     fn_80018AF8((s32) (&sp8), (s32) (sp30), (s32) (&sp8));
-    fn_80018B08((s32) (&sp8), (s32) (&sp8), fn_8017ADE4((struct TaskStruct_0x160 *) arg0));
+    fn_80018B08((s32) (&sp8), (s32) (&sp8), fn_8017ADE4((struct SystemCamera *) arg0));
     if (arg1 == -1) {
-        fn_8001B8B8((s32) (((s8 *)arg0 + 4)), (s32) (((s8 *)arg0 + 0x1C)), (s32) (&sp8));
+        fn_8001B8B8((s32) (((s8 *)arg0 + 4)), (s32) (&camera->target), (s32) (&sp8));
         return;
     }
-    fn_8001B8B8((s32) (&sp8), (s32) (((s8 *)arg0 + 0x1C)), (s32) (&sp8));
-    M2C_FIELD(arg0, s8 *, 0x84) = (s8) (1);
-    M2C_FIELD(arg0, s32 *, 0xA0) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (arg1);
-    M2C_FIELD(arg0, s32 *, 0xA8) = (s32) (arg2);
+    fn_8001B8B8((s32) (&sp8), (s32) (&camera->target), (s32) (&sp8));
+    camera->positionBlend.active = (s8) (1);
+    camera->positionBlend.frame = (s32) (0);
+    camera->positionBlend.duration = (s32) (arg1);
+    camera->positionBlend.easeFrames = (s32) (arg2);
     temp_r0 = (s32) (arg1 / 2);
     if (arg2 > temp_r0) {
-        M2C_FIELD(arg0, s32 *, 0xA8) = (s32) (temp_r0);
+        camera->positionBlend.easeFrames = (s32) (temp_r0);
     }
-    fn_80019DAC((s8 *) ((s8 *)arg0 + 0x88), (f32 *) ((f32 *) ((s8 *)arg0 + 4)));
-    fn_80018B0C((s32 *) ((s8 *)arg0 + 0x94), sp8.x, sp8.y, sp8.z);
+    fn_80019DAC((s8 *) &camera->positionBlend.start, (f32 *) ((f32 *) ((s8 *)arg0 + 4)));
+    fn_80018B0C((s32 *) &camera->positionBlend.end, sp8.x, sp8.y, sp8.z);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_8017CAEC(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
+    SystemCamera *camera = (SystemCamera *) arg0;
     Mtx sp30;
     SK_fn_8017CAEC_20 sp20;
     Vec sp14;
@@ -1593,22 +1557,22 @@ void fn_8017CAEC(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
     fn_80018AF8((s32) (&sp8), (s32) (sp30), (s32) (&sp20));
     ((void (*)(void *, void *, f32))fn_801739B8)(sp30, &sp14, farg0);
     fn_80018AF8((s32) (&sp8), (s32) (sp30), (s32) (&sp8));
-    fn_80018B08((s32) (&sp8), (s32) (&sp8), fn_8017ADE4((struct TaskStruct_0x160 *) arg0));
+    fn_80018B08((s32) (&sp8), (s32) (&sp8), fn_8017ADE4((struct SystemCamera *) arg0));
     if (arg1 == -1) {
-        fn_80018B00((s32) (((s8 *)arg0 + 0x1C)), (s32) (((s8 *)arg0 + 4)), (s32) (&sp8));
+        fn_80018B00((s32) (&camera->target), (s32) (((s8 *)arg0 + 4)), (s32) (&sp8));
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0xEC) = (s8) (1);
-    M2C_FIELD(arg0, s32 *, 0x108) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0x10C) = (s32) (arg1);
-    M2C_FIELD(arg0, s32 *, 0x110) = (s32) (arg2);
+    camera->orbitBlend.active = (s8) (1);
+    camera->orbitBlend.frame = (s32) (0);
+    camera->orbitBlend.duration = (s32) (arg1);
+    camera->orbitBlend.easeFrames = (s32) (arg2);
     temp_r0 = (s32) (arg1 / 2);
     if (arg2 > temp_r0) {
-        M2C_FIELD(arg0, s32 *, 0x110) = (s32) (temp_r0);
+        camera->orbitBlend.easeFrames = (s32) (temp_r0);
     }
-    fn_80019DAC((s8 *) ((s8 *)arg0 + 0xF0), (f32 *) ((f32 *) ((s8 *)arg0 + 0x1C)));
-    fn_80018B00((s32) (((s8 *)arg0 + 0x1C)), (s32) (((s8 *)arg0 + 4)), (s32) (&sp8));
-    fn_80018B0C((s32 *) ((s8 *)arg0 + 0xFC), M2C_FIELD(arg0, f32 *, 0x1C), M2C_FIELD(arg0, f32 *, 0x20), M2C_FIELD(arg0, f32 *, 0x24));
+    fn_80019DAC((s8 *) &camera->orbitBlend.start, (f32 *) ((f32 *) &camera->target));
+    fn_80018B00((s32) (&camera->target), (s32) (((s8 *)arg0 + 4)), (s32) (&sp8));
+    fn_80018B0C((s32 *) &camera->orbitBlend.end, camera->target.x, camera->target.y, camera->target.z);
 }
 #pragma dont_inline reset
 
@@ -1930,12 +1894,12 @@ void fn_80179BC0(void) {
     if (lbl_803C22B0.wide == 0) {
         w = lbl_803C22B0.rmode->viWidth / lbl_804A0E90[2];
         h = lbl_803C22B0.rmode->viHeight / lbl_804A0E90[3];
-        C_MTXOrtho((s32) proj, lbl_804A0E90[4] * h, lbl_804A0E90[4] * -h, lbl_804A0E90[5] * -w, lbl_804A0E90[5] * w,
+        C_MTXOrtho(proj, lbl_804A0E90[4] * h, lbl_804A0E90[4] * -h, lbl_804A0E90[5] * -w, lbl_804A0E90[5] * w,
                    lbl_804A0E90[1], lbl_804A0E90[6]);
     } else {
         w = lbl_803C22B0.rmode->viWidth / lbl_804A0E90[7];
         h = lbl_803C22B0.rmode->viHeight / lbl_804A0E90[3];
-        C_MTXOrtho((s32) proj, lbl_804A0E90[4] * h, lbl_804A0E90[4] * -h, lbl_804A0E90[8] * -w, lbl_804A0E90[8] * w,
+        C_MTXOrtho(proj, lbl_804A0E90[4] * h, lbl_804A0E90[4] * -h, lbl_804A0E90[8] * -w, lbl_804A0E90[8] * w,
                    lbl_804A0E90[1], lbl_804A0E90[6]);
     }
     GXSetProjection((s32) proj, 1);

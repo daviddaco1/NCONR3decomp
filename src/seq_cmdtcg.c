@@ -1,76 +1,11 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "system_work.h"
+#include "seq_runtime.h"
 
 extern "C" {
 
 struct SK_fn_801663B8_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; f32 f_30; f32 f_34; f32 f_38; f32 f_3C; f32 f_40; f32 f_44; f32 f_48; f32 f_4C; f32 f_50; f32 f_54; f32 f_58; f32 f_5C; f32 f_60; f32 f_64; f32 f_68; f32 f_6C; f32 f_70; f32 f_74; f32 f_78; f32 f_7C; f32 f_80; f32 f_84; f32 f_88; f32 f_8C; f32 f_90; f32 f_94; f32 f_98; f32 f_9C; f32 f_A0; f32 f_A4; f32 f_A8; f32 f_AC; f32 f_B0; f32 f_B4; f32 f_B8; f32 f_BC; f32 f_C0; f32 f_C4; f32 f_C8; f32 f_CC; f32 f_D0; f32 f_D4; f32 f_D8; f32 f_DC; f32 f_E0; f32 f_E4; f32 f_E8; f32 f_EC; f32 f_F0; f32 f_F4; f32 f_F8; f32 f_FC; };
-struct S_fn_801646CC_var_r4 { s32 * f_0; u8 pad_4[0x4]; S_fn_801646CC_var_r4 * f_8; };
-struct S_fn_80164750_var_r5 { s32 * f_0; u8 pad_4[0x4]; S_fn_80164750_var_r5 * f_8; };
-
-/* Interprete de comandos de secuencia */
-typedef struct SeqFrame SeqFrame;
-typedef struct SeqCtx SeqCtx;
-typedef u32 *(*SeqCmdFunc)(SeqCtx *ctx, SeqFrame *frame, u32 *pc);
-
-struct SeqFrame {
-    s32 unk_0;
-    s32 state;
-    u32 flags;
-    s32 event;
-    u32 eventMask;
-    u32 *pc;
-    s32 eventArg;
-    u8 pad_1C[0x10];
-    s32 unk_2C;
-    s32 wait;
-    void *owner;
-    s32 id;
-    s32 total;
-    s32 frameCount;
-    s32 globalCount;
-    s32 localCount;
-    SeqFrame *frames;
-    s32 *globals;
-    s32 *locals;
-    void *unk_58;
-    void *unk_5C;
-};
-
-typedef struct SeqRes {
-    u32 flags;
-    u8 pad_4[0x58];
-    struct SeqScript *script;
-} SeqRes;
-
-/* Cabecera del script: tamanos de pila/variables, recurso y codigo */
-typedef struct SeqScript {
-    s32 frameCount;
-    s32 globalCount;
-    s32 localCount;
-    SeqRes *res;
-    u32 code[1];
-} SeqScript;
-
-struct SeqCtx {
-    s32 total;
-    u16 flags;
-    u16 frameCount;
-    u16 globalCount;
-    u16 localCount;
-    SeqFrame *frames;
-    void *unk_10;
-    s32 *globals;
-    s32 *locals;
-    SeqScript *script;
-};
-
-/* Tarea de secuencia: el contexto va embebido a partir de 0x8 */
-typedef struct SeqTask {
-    s32 state;
-    s32 param;
-    SeqCtx ctx;
-} SeqTask;
 
 /* Estado global del sistema (lbl_803C1A40, 0x870 bytes) */
 
@@ -161,20 +96,20 @@ s8 * fn_8016478C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s8 * fn_80164828(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s8 * fn_801648C4(s32 arg0, s32 arg1, s32 arg2);
 s8 * fn_8016499C(s32 arg0, s32 arg1, s32 arg2);
-void fn_80164A74(SeqCtx *ctx, SeqScript *base, SeqRes *res, s32 offset, void *owner);
-void fn_80164BB0(SeqCtx *ctx, s32 count, s32 globalCount, s32 localCount);
-void fn_80164C90(SeqCtx *arg0, s32 arg1);
+void fn_80164A74(SeqVmContext *ctx, SeqVmProgram *base, SeqVmResource *res, s32 offset, void *owner);
+void fn_80164BB0(SeqVmContext *ctx, s32 count, s32 globalCount, s32 localCount);
+void fn_80164C90(SeqVmContext *arg0, s32 arg1);
 s8 * fn_80164D30(s32 *arg0, s32 arg1);
 void fn_80164DB8(s32 *arg0);
 void fn_80164E1C(void);
 void fn_80164E20(void);
 void fn_801653A0(void);
-s32 fn_801653A4(SeqTask *task, s32 event);
-s32 fn_801654BC(SeqCtx *arg0, s32 arg1);
-s32 fn_80165908(SeqCtx *arg0, s32 arg1, s32 arg2);
-s32 fn_801659E4(SeqCtx *arg0, s32 arg1, s32 arg2);
-u32 * fn_80165B04(SeqCtx *arg0, s32 arg1);
-u32 * fn_80165BB8(SeqCtx *arg0, s32 arg1);
+s32 fn_801653A4(SeqVmTask *task, s32 event);
+s32 fn_801654BC(SeqVmContext *arg0, s32 arg1);
+s32 fn_80165908(SeqVmContext *arg0, s32 arg1, s32 arg2);
+s32 fn_801659E4(SeqVmContext *arg0, s32 arg1, s32 arg2);
+u32 * fn_80165B04(SeqVmContext *arg0, s32 arg1);
+u32 * fn_80165BB8(SeqVmContext *arg0, s32 arg1);
 s32 fn_80165C6C(s32 arg0, s32 arg1);
 void fn_80165C70(void);
 void fn_80165CC4(s32 arg0, s32 arg1);
@@ -289,7 +224,7 @@ void fn_800962A4(void);
 void fn_80096328(s32 arg0);
 void fn_80096350(s32 arg0);
 u32 *fn_80164E24(s32 op, s32 *out, u32 *pc);
-u32 *fn_80164EC8(SeqCtx *ctx, s32 *regs, s32 *out, u32 *pc);
+u32 *fn_80164EC8(SeqVmContext *ctx, s32 *regs, s32 *out, u32 *pc);
 
 u8 SCGetLanguage(void);
 void fn_800F52B4(s32 a, s32 b);
@@ -319,8 +254,8 @@ void fn_801631EC(s32 arg0) {
 void fn_80164500(s32 arg0) {
     s32 temp_r3;
 
-    M2C_FIELD(&lbl_803BC7B0, s32 *, 0) = (s32) (0);
-    M2C_FIELD(&lbl_803BC7B0, s32 *, 4) = (s32) (0);
+    lbl_803BC7B0.unk_0 = (s32) (0);
+    lbl_803BC7B0.lastId = (s32) (0);
     temp_r3 = (s32) (fn_80170410((s32) (1), (s32) (0x5D9000), (s32) (0), (s32) (4)));
     lbl_803C1A40.heaps[SYS_HEAP_SEQ] = (s32) (temp_r3);
     fn_80164564((s32) (temp_r3));
@@ -331,13 +266,13 @@ s32 * fn_80164558(void) {
 }
 
 s32 fn_801645A0(void) {
-    return (s32) (M2C_FIELD(&lbl_803BC7B0, s32 *, 8));
+    return (s32) (lbl_803BC7B0.count);
 }
 
 s8 * fn_8016478C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SeqTask *task;
+    SeqVmTask *task;
 
-    task = (SeqTask *) fn_801771D4(arg2, (s8 *) fn_801653A4, sizeof(SeqTask));
+    task = (SeqVmTask *) fn_801771D4(arg2, (s8 *) fn_801653A4, sizeof(SeqVmTask));
     if (task == NULL) {
         return NULL;
     }
@@ -345,14 +280,14 @@ s8 * fn_8016478C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     task->param = arg3;
     fn_80177304((s32) task, 1);
     fn_8017733C((s32) task, (s32) &task->ctx);
-    fn_80164A74(&task->ctx, (SeqScript *) arg0, NULL, arg1, task);
+    fn_80164A74(&task->ctx, (SeqVmProgram *) arg0, NULL, arg1, task);
     return (s8 *) task;
 }
 
 s8 * fn_80164828(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SeqTask *task;
+    SeqVmTask *task;
 
-    task = (SeqTask *) fn_80177170(arg2, (s32 *) fn_801653A4, sizeof(SeqTask));
+    task = (SeqVmTask *) fn_80177170(arg2, (s32 *) fn_801653A4, sizeof(SeqVmTask));
     if (task == NULL) {
         return NULL;
     }
@@ -360,20 +295,20 @@ s8 * fn_80164828(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     task->param = arg3;
     fn_80177304((s32) task, 1);
     fn_8017733C((s32) task, (s32) &task->ctx);
-    fn_80164A74(&task->ctx, (SeqScript *) arg0, NULL, arg1, task);
+    fn_80164A74(&task->ctx, (SeqVmProgram *) arg0, NULL, arg1, task);
     return (s8 *) task;
 }
 
-void fn_80164BB0(SeqCtx *ctx, s32 count, s32 globalCount, s32 localCount) {
+void fn_80164BB0(SeqVmContext *ctx, s32 count, s32 globalCount, s32 localCount) {
     ctx->frameCount = count + 1;
     ctx->globalCount = globalCount;
     ctx->localCount = localCount;
-    ctx->total = ctx->localCount * count + (ctx->frameCount * sizeof(SeqFrame) / sizeof(s32) + ctx->globalCount);
-    ctx->frames = (SeqFrame *) fn_80170E2C(lbl_803C1A40.heaps[SYS_HEAP_SEQ], ctx->total * sizeof(s32) + ctx->frameCount * 0xC, 0);
-    ctx->globals = (s32 *) ctx->frames + ctx->frameCount * sizeof(SeqFrame) / sizeof(s32);
+    ctx->total = ctx->localCount * count + (ctx->frameCount * sizeof(SeqVmFrame) / sizeof(s32) + ctx->globalCount);
+    ctx->frames = (SeqVmFrame *) fn_80170E2C(lbl_803C1A40.heaps[SYS_HEAP_SEQ], ctx->total * sizeof(s32) + ctx->frameCount * 0xC, 0);
+    ctx->globals = (s32 *) ctx->frames + ctx->frameCount * sizeof(SeqVmFrame) / sizeof(s32);
     ctx->locals = ctx->globals + ctx->globalCount;
     ctx->unk_10 = ctx->locals + ctx->localCount * count;
-    memset((s32) ctx->frames, 0, ctx->frameCount * sizeof(SeqFrame) / sizeof(s32) * sizeof(s32));
+    memset((s32) ctx->frames, 0, ctx->frameCount * sizeof(SeqVmFrame) / sizeof(s32) * sizeof(s32));
     memset((s32) ctx->unk_10, 0, ctx->frameCount * 0xC);
 }
 
@@ -390,7 +325,7 @@ void fn_80164E20(void) {
 void fn_801653A0(void) {
 }
 
-s32 fn_801653A4(SeqTask *task, s32 event) {
+s32 fn_801653A4(SeqVmTask *task, s32 event) {
     if (event != 0) {
         if ((task->ctx.frames->flags & 0x10) == 0) {
             if ((event & 0x1F8) != 0) {
@@ -566,8 +501,8 @@ s32 fn_80164668(s32 arg0) {
     temp_r3_2 = (s32 *) (fn_80170E2C((s32) (lbl_803C1A40.heaps[SYS_HEAP_SEQ]), (s32) (0x10), (s32) (0)));
     *temp_r3_2 = arg0;
     fn_8001D9A4((s32) (temp_r3_2), (s32) (((s8 *)temp_r3_2 + 4)), (s8 *) ((s8 *) &lbl_803BC7B0 + 0xC));
-    temp_r3 = (s32) (M2C_FIELD(&lbl_803BC7B0, s32 *, 8));
-    M2C_FIELD(&lbl_803BC7B0, s32 *, 8) = (s32) ((temp_r3 + 1));
+    temp_r3 = (s32) (lbl_803BC7B0.count);
+    lbl_803BC7B0.count = (s32) ((temp_r3 + 1));
     return (s32) (temp_r3);
 }
 #pragma dont_inline reset
@@ -580,8 +515,8 @@ s32 fn_80164604(s32 arg0) {
     temp_r3_2 = (s32 *) (fn_80170E2C((s32) (lbl_803C1A40.heaps[SYS_HEAP_SEQ]), (s32) (0x10), (s32) (0)));
     *temp_r3_2 = arg0;
     fn_80019D38((s8 *) (temp_r3_2), (s8 *) ((s8 *)temp_r3_2 + 4), (s8 *) ((s8 *) &lbl_803BC7B0 + 0xC));
-    temp_r3 = (s32) (M2C_FIELD(&lbl_803BC7B0, s32 *, 8));
-    M2C_FIELD(&lbl_803BC7B0, s32 *, 8) = (s32) ((temp_r3 + 1));
+    temp_r3 = (s32) (lbl_803BC7B0.count);
+    lbl_803BC7B0.count = (s32) ((temp_r3 + 1));
     return (s32) (temp_r3);
 }
 #pragma dont_inline reset
@@ -635,8 +570,8 @@ void fn_80163168(s32 arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_80164C90(SeqCtx *ctx, s32 arg1) {
-    SeqRes *res;
+void fn_80164C90(SeqVmContext *ctx, s32 arg1) {
+    SeqVmResource *res;
 
     if (ctx->script != NULL) {
         res = ctx->script->res;
@@ -680,17 +615,17 @@ void fn_801663B8(void) {
 
 #pragma dont_inline on
 s8 * fn_8016499C(s32 arg0, s32 arg1, s32 arg2) {
-    SeqTask *task;
-    SeqRes *res;
-    SeqScript *script;
+    SeqVmTask *task;
+    SeqVmResource *res;
+    SeqVmProgram *script;
 
-    task = (SeqTask *) fn_80177170(arg1, (s32 *) fn_801653A4, sizeof(SeqTask));
+    task = (SeqVmTask *) fn_80177170(arg1, (s32 *) fn_801653A4, sizeof(SeqVmTask));
     if (task == NULL) {
         return NULL;
     }
     task->state = 0;
     task->param = arg2;
-    res = (SeqRes *) fn_80186C78((s8 *) arg0, 0x80000002, lbl_803C1A40.heaps[SYS_HEAP_SEQ]);
+    res = (SeqVmResource *) fn_80186C78((s8 *) arg0, 0x80000002, lbl_803C1A40.heaps[SYS_HEAP_SEQ]);
     if (res == NULL) {
         fn_8017776C((s32) task);
         return NULL;
@@ -705,17 +640,17 @@ s8 * fn_8016499C(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma dont_inline on
 s8 * fn_801648C4(s32 arg0, s32 arg1, s32 arg2) {
-    SeqTask *task;
-    SeqRes *res;
-    SeqScript *script;
+    SeqVmTask *task;
+    SeqVmResource *res;
+    SeqVmProgram *script;
 
-    task = (SeqTask *) fn_801771D4(arg1, (s8 *) fn_801653A4, sizeof(SeqTask));
+    task = (SeqVmTask *) fn_801771D4(arg1, (s8 *) fn_801653A4, sizeof(SeqVmTask));
     if (task == NULL) {
         return NULL;
     }
     task->state = 0;
     task->param = arg2;
-    res = (SeqRes *) fn_80186C78((s8 *) arg0, 0x80000002, lbl_803C1A40.heaps[SYS_HEAP_SEQ]);
+    res = (SeqVmResource *) fn_80186C78((s8 *) arg0, 0x80000002, lbl_803C1A40.heaps[SYS_HEAP_SEQ]);
     if (res == NULL) {
         fn_8017776C((s32) task);
         return NULL;
@@ -738,7 +673,7 @@ void fn_80162FEC(void) {
 #pragma dont_inline on
 void fn_80164564(s32 arg0) {
     fn_80019D5C((s8 *) ((s8 *) &lbl_803BC7B0 + 0xC));
-    M2C_FIELD(&lbl_803BC7B0, s32 *, 8) = (s32) (0);
+    lbl_803BC7B0.count = (s32) (0);
 }
 #pragma dont_inline reset
 
@@ -809,13 +744,13 @@ s8 * fn_80164D30(s32 *arg0, s32 arg1) {
 #pragma dont_inline on
 s32 fn_801646CC(s32 arg0) {
     s32 *o;
-    S_fn_801646CC_var_r4 *var_r4;
+    SeqIdNode *var_r4;
 
-    for (var_r4 = M2C_FIELD(&lbl_803BC7B0, S_fn_801646CC_var_r4 **, 0x14); (o = var_r4->f_0) != (s32 *)1U; var_r4 = var_r4->f_8) {
+    for (var_r4 = lbl_803BC7B0.head; (o = var_r4->item) != (s32 *)1U; var_r4 = var_r4->next) {
         if (*o == arg0) {
             fn_8002211C((s8 *) ((s8 *) var_r4));
             fn_80170E84((s32) (lbl_803C1A40.heaps[SYS_HEAP_SEQ]), (s8 *) (o));
-            return (s32) (M2C_FIELD(&lbl_803BC7B0, s32 *, 8)--);
+            return (s32) (lbl_803BC7B0.count--);
         }
     }
     return (s32) (arg0);
@@ -825,10 +760,10 @@ s32 fn_801646CC(s32 arg0) {
 #pragma dont_inline on
 #pragma opt_common_subs on
 s32 fn_80164750(s32 arg0) {
-    S_fn_80164750_var_r5 *var_r5;
+    SeqIdNode *var_r5;
 
-    for (var_r5 = M2C_FIELD(&lbl_803BC7B0, S_fn_80164750_var_r5 **, 0x14); var_r5->f_0 != (s32 *)1U; var_r5 = var_r5->f_8) {
-        if (*var_r5->f_0 == arg0) {
+    for (var_r5 = lbl_803BC7B0.head; var_r5->item != (s32 *)1U; var_r5 = var_r5->next) {
+        if (*var_r5->item == arg0) {
             return (s32) (1);
         }
     }
@@ -877,10 +812,10 @@ s32 fn_80166858(void) {
 void fn_80165C74(const char *fmt, ...) {
 }
 
-u32 *fn_80165B04(SeqCtx *ctx, s32 arg1) {
+u32 *fn_80165B04(SeqVmContext *ctx, s32 arg1) {
     u32 *pc = NULL;
-    SeqFrame *vm = ctx->frames;
-    SeqFrame *frame;
+    SeqVmFrame *vm = ctx->frames;
+    SeqVmFrame *frame;
 
     vm->event = 0;
     if (vm->eventMask & 0x100) {
@@ -896,10 +831,10 @@ u32 *fn_80165B04(SeqCtx *ctx, s32 arg1) {
     return pc;
 }
 
-u32 *fn_80165BB8(SeqCtx *ctx, s32 arg1) {
+u32 *fn_80165BB8(SeqVmContext *ctx, s32 arg1) {
     u32 *pc = NULL;
-    SeqFrame *vm = ctx->frames;
-    SeqFrame *frame;
+    SeqVmFrame *vm = ctx->frames;
+    SeqVmFrame *frame;
 
     vm->event = 0;
     if (vm->eventMask & 0x200) {
@@ -915,9 +850,9 @@ u32 *fn_80165BB8(SeqCtx *ctx, s32 arg1) {
     return pc;
 }
 
-s32 fn_80165908(SeqCtx *ctx, s32 param, s32 event) {
-    SeqFrame *vm = ctx->frames;
-    SeqFrame *frame;
+s32 fn_80165908(SeqVmContext *ctx, s32 param, s32 event) {
+    SeqVmFrame *vm = ctx->frames;
+    SeqVmFrame *frame;
     u32 *pc;
     s32 state;
 
@@ -943,9 +878,9 @@ s32 fn_80165908(SeqCtx *ctx, s32 param, s32 event) {
     return 0;
 }
 
-s32 fn_801659E4(SeqCtx *ctx, s32 param, s32 event) {
-    SeqFrame *vm = ctx->frames;
-    SeqFrame *frame;
+s32 fn_801659E4(SeqVmContext *ctx, s32 param, s32 event) {
+    SeqVmFrame *vm = ctx->frames;
+    SeqVmFrame *frame;
     u32 *pc;
     s32 state;
 
@@ -1102,7 +1037,7 @@ u32 *fn_80164E24(s32 op, s32 *out, u32 *pc) {
     return pc;
 }
 
-u32 *fn_80164EC8(SeqCtx *ctx, s32 *regs, s32 *out, u32 *pc) {
+u32 *fn_80164EC8(SeqVmContext *ctx, s32 *regs, s32 *out, u32 *pc) {
     s32 op = *pc & 0xFF;
     s32 word;
     s32 index;
@@ -1155,7 +1090,7 @@ u32 *fn_80164EC8(SeqCtx *ctx, s32 *regs, s32 *out, u32 *pc) {
 }
 
 #pragma dont_inline on
-u32 *fn_80163200(SeqCtx *ctx, SeqFrame *frame, u32 *pc) {
+u32 *fn_80163200(SeqVmContext *ctx, SeqVmFrame *frame, u32 *pc) {
     s32 *arg;
 
     switch ((u8) (*pc >> 16)) {
@@ -1184,7 +1119,7 @@ u32 *fn_80163200(SeqCtx *ctx, SeqFrame *frame, u32 *pc) {
 }
 #pragma dont_inline reset
 
-void fn_80164DEC(SeqCtx *ctx, const char *msg) {
+void fn_80164DEC(SeqVmContext *ctx, const char *msg) {
     if (ctx->frames->wait <= 0 && (ctx->frames->flags & 4)) {
         fn_80165C74(msg);
     }
@@ -1500,7 +1435,7 @@ void fn_801661E4(char *msg) {
 }
 #pragma pool_data reset
 
-u32 *fn_80165074(SeqCtx *ctx, s32 *regs, s32 *out, s32 *out2, u32 *pc) {
+u32 *fn_80165074(SeqVmContext *ctx, s32 *regs, s32 *out, s32 *out2, u32 *pc) {
     s32 op = (u8) (*pc >> 8);
     s32 word;
     s32 index;
@@ -1603,7 +1538,7 @@ u32 *fn_80165074(SeqCtx *ctx, s32 *regs, s32 *out, s32 *out2, u32 *pc) {
 }
 
 #pragma dont_inline on
-u32 *fn_80162E60(SeqCtx *ctx, SeqFrame *frame, u32 *pc) {
+u32 *fn_80162E60(SeqVmContext *ctx, SeqVmFrame *frame, u32 *pc) {
     s32 *a;
     s32 *b;
 
@@ -1638,14 +1573,14 @@ u32 *fn_80162E60(SeqCtx *ctx, SeqFrame *frame, u32 *pc) {
 #pragma dont_inline reset
 
 #pragma opt_common_subs on
-void fn_80164A74(SeqCtx *ctx, SeqScript *base, SeqRes *res, s32 offset, void *owner) {
-    SeqScript *script;
-    SeqFrame *vm;
+void fn_80164A74(SeqVmContext *ctx, SeqVmProgram *base, SeqVmResource *res, s32 offset, void *owner) {
+    SeqVmProgram *script;
+    SeqVmFrame *vm;
     s32 i;
 
     ctx->flags = 0;
     ctx->script = base;
-    script = (SeqScript *) ((u8 *) base + offset);
+    script = (SeqVmProgram *) ((u8 *) base + offset);
     if (res != NULL) {
         script->res = res;
     } else {

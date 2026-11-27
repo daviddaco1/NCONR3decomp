@@ -1,6 +1,8 @@
 #include "types.h"
+#include "eft_main_types.h"
 #include "m2c_macros.h"
 #include "system_work.h"
+#include "rvl_mtx.h"
 
 extern "C" {
 
@@ -19,15 +21,8 @@ struct EftEntry_80113348 {
 struct S_fn_801131D8_temp_r7 { s32 f_0; s32 f_4; u8 pad_8[0x4]; s32 f_C; };
 struct S_fn_80113270_temp_r6 { s32 f_0; s32 f_4; u8 pad_8[0x4]; s32 f_C; };
 struct SK_fn_8011371C_24 { s32 f_0; };
-struct S_fn_8011371C_arg0 { u8 pad_0[0x4]; s8 * f_4; u8 pad_8[0x8]; s32 f_10; s32 f_14; s32 f_18; s32 f_1C; };
-struct S_fn_8011371C_temp_r4 { u8 pad_0[0x114]; s32 f_114; s8 * f_118; };
-struct S_fn_8011371C_temp_r4_2 { u8 pad_0[0x114]; s32 f_114; u8 pad_118[0x4]; s8 * f_11C; };
-struct S_fn_8011371C_temp_r4_3 { u8 pad_0[0x114]; s32 f_114; u8 pad_118[0x8]; s8 * f_120; };
-struct S_fn_8011371C_temp_r4_4 { u8 pad_0[0x114]; s32 f_114; u8 pad_118[0xC]; s8 * f_124; };
 struct SK_fn_8011385C_34 { s32 f_0; };
-struct S_fn_8011385C_temp_r31 { u8 pad_0[0x114]; s32 f_114; s32 f_118; s32 f_11C; s32 f_120; s32 f_124; };
 struct SK_fn_80114A64_10 { u32 * f_0; f32 f_4; f32 f_8; f32 f_C; };
-struct S_fn_80114A64_var_r3 { u32 f_0; u8 pad_4[0x4]; s8 * f_8; };
 extern DispatchFn_8034E000 lbl_8034E000[];
 extern u8 lbl_803AA680[];
 extern u8 lbl_803AA740[];
@@ -56,7 +51,7 @@ s32 fn_801133A4(s32 arg0, s32 arg1);
 s32 fn_801133B0(s32 arg0, s32 arg1);
 s32 fn_801133BC(s32 arg0, s32 arg1, s32 arg2);
 s32 fn_801133CC(s32 arg0, s32 arg1, s32 arg2);
-void fn_8011371C(S_fn_8011371C_arg0 *arg0);
+void fn_8011371C(EftUnit *arg0);
 void fn_8011385C(s8 *arg0, s32 arg1, s32 arg2, f32 farg0);
 void fn_80113D58(s32 kind, void **out);
 u32 * fn_80113DE0(s32 ***arg0, s32 **arg1, u32 **arg2, u32 *arg3);
@@ -65,9 +60,9 @@ s32 * fn_80114A3C(s32 *arg0);
 s32 fn_80114A64(s32 arg0, s32 arg1, s32 arg2);
 s32 fn_80114CE8(s32 arg0, s32 arg1, s32 arg2);
 void fn_8011F188(s32 arg0, s32 arg1, s32 arg2);
-void fn_8011F190(s8 *arg0, s8 *arg1, s8 *arg2);
-void fn_8011F1C4(s8 *arg0, s8 *arg1, s8 *arg2);
-void fn_8011F208(s8 *arg0, s8 *arg1);
+void fn_8011F190(Vec *arg0, Vec *arg1, Vec *arg2);
+void fn_8011F1C4(f32 *arg0, f32 *arg1, f32 *arg2);
+void fn_8011F208(f32 *arg0, u8 *arg1);
 void fn_8011F2E4(void);
 void fn_80170E84(s32 arg0, s8 *arg1);
 void fn_80177654(s32 arg0, s32 arg1, s32 arg2);
@@ -106,24 +101,24 @@ void fn_8011F188(s32 arg0, s32 arg1, s32 arg2) {
     fn_8014125C((s8 *) ((s8 *) arg0), (s32) (arg1), (s32) (arg2), (s32) (1));
 }
 
-void fn_8011F190(s8 *arg0, s8 *arg1, s8 *arg2) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg2, f32 *, 0));
-    M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg2, f32 *, 4));
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg2, f32 *, 8));
+void fn_8011F190(Vec *arg0, Vec *arg1, Vec *arg2) {
+    arg0->x = (f32) (arg1->x * arg2->x);
+    arg0->y = (f32) (arg1->y * arg2->y);
+    arg0->z = (f32) (arg1->z * arg2->z);
 }
 
-void fn_8011F1C4(s8 *arg0, s8 *arg1, s8 *arg2) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg2, f32 *, 0));
-    M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg2, f32 *, 4));
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg2, f32 *, 8));
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (M2C_FIELD(arg1, f32 *, 0xC) * M2C_FIELD(arg2, f32 *, 0xC));
+void fn_8011F1C4(f32 *arg0, f32 *arg1, f32 *arg2) {
+    arg0[0] = (f32) (arg1[0] * arg2[0]);
+    arg0[1] = (f32) (arg1[1] * arg2[1]);
+    arg0[2] = (f32) (arg1[2] * arg2[2]);
+    arg0[3] = (f32) (arg1[3] * arg2[3]);
 }
 
-void fn_8011F208(s8 *arg0, s8 *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, u8 *, 2);
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg1, u8 *, 3);
+void fn_8011F208(f32 *arg0, u8 *arg1) {
+    arg0[0] = (f32) arg1[0];
+    arg0[1] = (f32) arg1[1];
+    arg0[2] = (f32) arg1[2];
+    arg0[3] = (f32) arg1[3];
 }
 
 void fn_8011F2E4(void) {
@@ -245,7 +240,7 @@ s32 fn_80113270(s32 arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_8011371C(S_fn_8011371C_arg0 *arg0) {
+void fn_8011371C(EftUnit *arg0) {
     SK_fn_8011371C_24 sp24;
     s32 sp20;
     s32 sp1C;
@@ -262,33 +257,33 @@ void fn_8011371C(S_fn_8011371C_arg0 *arg0) {
     s32 var_r30_2;
     s32 var_r30_3;
     s32 var_r30_4;
-    S_fn_8011371C_temp_r4 *temp_r4;
-    S_fn_8011371C_temp_r4_2 *temp_r4_2;
-    S_fn_8011371C_temp_r4_3 *temp_r4_3;
-    S_fn_8011371C_temp_r4_4 *temp_r4_4;
+    ModelObject *temp_r4;
+    ModelObject *temp_r4_2;
+    ModelObject *temp_r4_3;
+    ModelObject *temp_r4_4;
 
-    for (var_r29 = 0; var_r29 < (s32) arg0->f_10; var_r29++) {
-        temp_r4 = (S_fn_8011371C_temp_r4 *) (arg0->f_4);
-        sp20 = (s32) (((s32 *) temp_r4->f_118)[var_r29]);
-        sp24.f_0 = temp_r4->f_114;
+    for (var_r29 = 0; var_r29 < (s32) arg0->animCount[0]; var_r29++) {
+        temp_r4 = (ModelObject *) (arg0->owner);
+        sp20 = (s32) (((s32 *) temp_r4->anim[0])[var_r29]);
+        sp24.f_0 = temp_r4->scnMdl;
         fn_8002A30C((s32 *) (&sp24), (s32 *) (&sp20));
     }
-    for (var_r29_2 = 0; var_r29_2 < (s32) arg0->f_14; var_r29_2++) {
-        temp_r4_2 = (S_fn_8011371C_temp_r4_2 *) (arg0->f_4);
-        sp18 = (s32) (((s32 *) temp_r4_2->f_11C)[var_r29_2]);
-        sp1C = (s32) (temp_r4_2->f_114);
+    for (var_r29_2 = 0; var_r29_2 < (s32) arg0->animCount[1]; var_r29_2++) {
+        temp_r4_2 = (ModelObject *) (arg0->owner);
+        sp18 = (s32) (((s32 *) temp_r4_2->anim[1])[var_r29_2]);
+        sp1C = (s32) (temp_r4_2->scnMdl);
         fn_8002A30C((s32 *) (&sp1C), (s32 *) (&sp18));
     }
-    for (var_r29_3 = 0; var_r29_3 < (s32) arg0->f_18; var_r29_3++) {
-        temp_r4_3 = (S_fn_8011371C_temp_r4_3 *) (arg0->f_4);
-        sp10 = (s32) (((s32 *) temp_r4_3->f_120)[var_r29_3]);
-        sp14 = (s32) (temp_r4_3->f_114);
+    for (var_r29_3 = 0; var_r29_3 < (s32) arg0->animCount[2]; var_r29_3++) {
+        temp_r4_3 = (ModelObject *) (arg0->owner);
+        sp10 = (s32) (((s32 *) temp_r4_3->anim[2])[var_r29_3]);
+        sp14 = (s32) (temp_r4_3->scnMdl);
         fn_8002A30C((s32 *) (&sp14), (s32 *) (&sp10));
     }
-    for (var_r29_4 = 0; var_r29_4 < (s32) arg0->f_1C; var_r29_4++) {
-        temp_r4_4 = (S_fn_8011371C_temp_r4_4 *) (arg0->f_4);
-        sp8 = (s32) (((s32 *) temp_r4_4->f_124)[var_r29_4]);
-        spC = (s32) (temp_r4_4->f_114);
+    for (var_r29_4 = 0; var_r29_4 < (s32) arg0->animCount[3]; var_r29_4++) {
+        temp_r4_4 = (ModelObject *) (arg0->owner);
+        sp8 = (s32) (((s32 *) temp_r4_4->anim[3])[var_r29_4]);
+        spC = (s32) (temp_r4_4->scnMdl);
         fn_8002A30C((s32 *) (&spC), (s32 *) (&sp8));
     }
 }
@@ -296,6 +291,7 @@ void fn_8011371C(S_fn_8011371C_arg0 *arg0) {
 
 #pragma dont_inline on
 void fn_8011385C(s8 *arg0, s32 arg1, s32 arg2, f32 farg0) {
+    EftUnit *unit = (EftUnit *) arg0;
     SK_fn_8011385C_34 sp34;
     s32 sp30;
     s32 sp2C;
@@ -316,46 +312,46 @@ void fn_8011385C(s8 *arg0, s32 arg1, s32 arg2, f32 farg0) {
     s32 var_r28_2;
     s32 var_r28_3;
     s32 var_r28_4;
-    S_fn_8011385C_temp_r31 *temp_r31;
+    ModelObject *temp_r31;
 
     if (arg0 != NULL) {
-        temp_r31 = (S_fn_8011385C_temp_r31 *) (M2C_FIELD(arg0, s8 **, 4));
+        temp_r31 = (ModelObject *) (unit->owner);
         switch (arg1) {                             /* irregular */
         case 0x0:
-            for (var_r27 = 0; var_r27 < (s32) M2C_FIELD(arg0, s32 *, 0x10); var_r27++) {
-                sp2C = (s32) (((s32 *) M2C_FIELD(M2C_FIELD(arg0, s8 **, 4), s8 **, 0x118))[var_r27]);
-                sp30 = (s32) (temp_r31->f_114);
+            for (var_r27 = 0; var_r27 < (s32) unit->animCount[0]; var_r27++) {
+                sp2C = (s32) (((s32 *) unit->owner->anim[0])[var_r27]);
+                sp30 = (s32) (temp_r31->scnMdl);
                 fn_8002A30C((s32 *) (&sp30), (s32 *) (&sp2C));
             }
-            fn_8002AB78((s32 *) (&sp34), (s32 *) (temp_r31->f_118 + (arg2 * 4)));
+            fn_8002AB78((s32 *) (&sp34), (s32 *) (&temp_r31->anim[0][arg2]));
             break;
         case 0x1:
-            for (var_r27_2 = 0; var_r27_2 < (s32) M2C_FIELD(arg0, s32 *, 0x14); var_r27_2++) {
-                sp24 = (s32) (((s32 *) M2C_FIELD(M2C_FIELD(arg0, s8 **, 4), s8 **, 0x11C))[var_r27_2]);
-                sp28 = (s32) (temp_r31->f_114);
+            for (var_r27_2 = 0; var_r27_2 < (s32) unit->animCount[1]; var_r27_2++) {
+                sp24 = (s32) (((s32 *) unit->owner->anim[1])[var_r27_2]);
+                sp28 = (s32) (temp_r31->scnMdl);
                 fn_8002A30C((s32 *) (&sp28), (s32 *) (&sp24));
             }
-            fn_8002AB78((s32 *) (&sp34), (s32 *) (temp_r31->f_11C + (arg2 * 4)));
+            fn_8002AB78((s32 *) (&sp34), (s32 *) (&temp_r31->anim[1][arg2]));
             break;
         case 0x2:
-            for (var_r27_3 = 0; var_r27_3 < (s32) M2C_FIELD(arg0, s32 *, 0x18); var_r27_3++) {
-                sp1C = (s32) (((s32 *) M2C_FIELD(M2C_FIELD(arg0, s8 **, 4), s8 **, 0x120))[var_r27_3]);
-                sp20 = (s32) (temp_r31->f_114);
+            for (var_r27_3 = 0; var_r27_3 < (s32) unit->animCount[2]; var_r27_3++) {
+                sp1C = (s32) (((s32 *) unit->owner->anim[2])[var_r27_3]);
+                sp20 = (s32) (temp_r31->scnMdl);
                 fn_8002A30C((s32 *) (&sp20), (s32 *) (&sp1C));
             }
-            fn_8002AB78((s32 *) (&sp34), (s32 *) (temp_r31->f_120 + (arg2 * 4)));
+            fn_8002AB78((s32 *) (&sp34), (s32 *) (&temp_r31->anim[2][arg2]));
             break;
         case 0x3:
-            for (var_r27_4 = 0; var_r27_4 < (s32) M2C_FIELD(arg0, s32 *, 0x1C); var_r27_4++) {
-                sp14 = (s32) (((s32 *) M2C_FIELD(M2C_FIELD(arg0, s8 **, 4), s8 **, 0x124))[var_r27_4]);
-                sp18 = (s32) (temp_r31->f_114);
+            for (var_r27_4 = 0; var_r27_4 < (s32) unit->animCount[3]; var_r27_4++) {
+                sp14 = (s32) (((s32 *) unit->owner->anim[3])[var_r27_4]);
+                sp18 = (s32) (temp_r31->scnMdl);
                 fn_8002A30C((s32 *) (&sp18), (s32 *) (&sp14));
             }
-            fn_8002AB78((s32 *) (&sp34), (s32 *) (temp_r31->f_124 + (arg2 * 4)));
+            fn_8002AB78((s32 *) (&sp34), (s32 *) (&temp_r31->anim[3][arg2]));
             break;
         }
         spC = (s32) (sp34.f_0);
-        sp10 = (s32) (temp_r31->f_114);
+        sp10 = (s32) (temp_r31->scnMdl);
         fn_8002A17C((s32 *) (&sp10), (s32 *) (&spC));
         sp8 = (s32) (sp34.f_0);
         fn_8002A57C((s32 *) (&sp8), farg0);
@@ -390,6 +386,9 @@ void fn_80113D58(s32 kind, void **out) {
 
 #pragma dont_inline on
 s32 fn_80114A64(s32 arg0, s32 arg1, s32 arg2) {
+    EftGroup *group = (EftGroup *) arg0;
+    EftScriptState *script = (EftScriptState *) arg1;
+    u32 *command = (u32 *) arg2;
     SK_fn_80114A64_10 sp10;
     u32 *spC;
     u32 *p;
@@ -404,10 +403,10 @@ s32 fn_80114A64(s32 arg0, s32 arg1, s32 arg2) {
     u32 *temp_r3_4;
     u32 *var_r31_3;
     u32 temp_r3_3;
-    S_fn_80114A64_var_r3 *var_r3;
+    EftLink *var_r3;
 
     var_r31 = (s32) (arg2);
-    switch ((u8) ((u32) M2C_FIELD(arg2, u32 *, 0) >> 0x10U)) {
+    switch ((u8) ((u32) command[0] >> 0x10U)) {
     case 0:
         var_r31 = (s32) (arg2 + 4);
         while (1) {
@@ -419,25 +418,25 @@ s32 fn_80114A64(s32 arg0, s32 arg1, s32 arg2) {
         var_r31 += 4;
         break;
     case 1:
-        M2C_FIELD(arg1, u32 *, 0x7C) = (u32) ((u32) M2C_FIELD(arg2, u32 *, 4));
-        M2C_FIELD(arg1, s8 **, 0x60) = (s8 *) (fn_80114A3C((s32 *) (arg2 + 8)));
+        script->unk_7C = (u32) ((u32) command[1]);
+        script->subroutine = (s8 *) (fn_80114A3C((s32 *) (arg2 + 8)));
         var_r31 += 0xC;
         break;
     case 2:
         temp_r3_2 = (u32 *) (fn_80113DE0((s32 ***) ((s32 ***) arg0), (s32 **) ((s32 **) arg1), (u32 **) (&sp10), (u32 *) ((u32 *) var_r31)));
         temp_r31 = (u32 *) (temp_r3_2);
-        M2C_FIELD(arg1, u32 *, 0x7C) = (u32) ((u32) *sp10.f_0);
-        M2C_FIELD(arg1, s8 **, 0x60) = (s8 *) (fn_80114A3C((s32 *) ((s32 *) temp_r3_2)));
+        script->unk_7C = (u32) ((u32) *sp10.f_0);
+        script->subroutine = (s8 *) (fn_80114A3C((s32 *) ((s32 *) temp_r3_2)));
         var_r31 = (s32) (((s8 *)temp_r31 + 4));
         break;
     case 3:
         var_r6 = (s32) (0);
-        var_r3 = (S_fn_80114A64_var_r3 *) (M2C_FIELD(arg0, s8 **, 0x70));
-        while (var_r3->f_0 != 1U) {
-            var_r3 = (S_fn_80114A64_var_r3 *) ((S_fn_80114A64_var_r3 *) var_r3->f_8);
+        var_r3 = (EftLink *) (group->entries.next);
+        while (var_r3->owner != (EftEntry *) 1U) {
+            var_r3 = (EftLink *) ((EftLink *) var_r3->next);
             var_r6 += 1;
         }
-        M2C_FIELD(arg1, s32 *, 0x70) = (s32) (var_r6);
+        script->entryCount = (s32) (var_r6);
         var_r31 = (s32) (arg2 + 4);
         break;
     case 4:
@@ -459,17 +458,17 @@ s32 fn_80114A64(s32 arg0, s32 arg1, s32 arg2) {
         break;
     case 6:
         var_r31 = (s32) (fn_8011406C((s32 ***) ((s32 ***) arg0), (s32 **) ((s32 **) arg1), (u32 **) (&sp10), (u32 **) (&spC), (u32 *) ((u32 *) var_r31)));
-        temp_r4 = (s32) (M2C_FIELD(arg0, s32 *, 0) | *sp10.f_0);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (temp_r4);
-        M2C_FIELD(arg0, s32 *, 0) = (s32) ((temp_r4 & ~*spC));
+        temp_r4 = (s32) (group->flags | *sp10.f_0);
+        group->flags = (s32) (temp_r4);
+        group->flags = (s32) ((temp_r4 & ~*spC));
         break;
     case 7:
         var_r31 = (s32) (arg2 + 4);
-        M2C_FIELD(arg1, u32 *, 0x7C) = (u32) (0U);
+        script->unk_7C = (u32) (0U);
         break;
     case 8:
-        M2C_FIELD(arg1, s8 **, 0) = (s8 *) (fn_80114A3C((s32 *) (arg2 + 4)));
-        M2C_FIELD(arg1, s32 *, 0x74) = (s32) (0);
+        script->code = (s8 *) (fn_80114A3C((s32 *) (arg2 + 4)));
+        script->unk_74 = (s32) (0);
         var_r31 += 8;
         break;
     case 10:

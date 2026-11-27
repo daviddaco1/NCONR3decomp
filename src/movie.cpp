@@ -5,7 +5,20 @@
 
 extern "C" {
 
-struct SK_B60 { u32 a; u32 b; u32 c; u32 d; };
+// Indice de recursos con campos almacenados en little endian.
+struct MoviePackageEntry {
+    u32 unk_0;
+    u32 dataOffsetLE;
+    u32 unk_8;
+    u32 unk_C;
+};
+struct MoviePackage {
+    u8 pad_0[0x20];
+    u32 versionLE;
+    u16 entryCountLE;
+    u16 unk_26;
+    MoviePackageEntry entries[1];
+};
 
 /* Reproductor THP (estructura del THPPlayer de las demos del SDK, 0x1F8 bytes). */
 struct MovieHeader {
@@ -73,7 +86,10 @@ struct MoviePlayer {
     s32 initReadSize;
     s32 initReadFrame;
     u32 curField;
-    s64 retraceCount;
+    union {
+        s64 retraceCount;
+        struct { s32 retraceCountHigh, retraceCountLow; };
+    };
     s32 prevCount;
     s32 curCount;
     s32 videoDecodeCount;
@@ -92,7 +108,23 @@ struct MoviePlayer {
     s32 unk_1F0;
     s32 unk_1F4;
 };
-extern u8 lbl_8035A350[];
+struct MovieTask {
+    s32 state;
+    u32 unk_4;
+    s32 movieId;
+    s32 flags;
+    u8 pad_10[0xC];
+    void *buffer;
+    u8 pad_20[0x24];
+    s32 timer;
+    u8 pad_48[8];
+    const char *filename;
+    s32 enabled;
+    s32 opened;
+    s32 unk_5C;
+    u8 pad_60[8];
+};
+extern const char *lbl_8035A350[];
 extern u8 lbl_803A65E0[];
 extern u8 lbl_803A68F8[];
 extern u8 lbl_803A78F8[];
@@ -272,20 +304,23 @@ s32 memcpy(s32 arg0, s32 arg1, s32 arg2);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
 
 u16 * fn_80136B14(s32 arg0) {
-    return (u16 *) (arg0 + 0x24);
+    MoviePackage *package = (MoviePackage *) arg0;
+    return &package->entryCountLE;
 }
 
 s32 fn_80136B1C(s32 arg0) {
-    return (s32) (arg0 + 0x28);
+    MoviePackage *package = (MoviePackage *) arg0;
+    return (s32) package->entries;
 }
 
 s32 fn_80136BFC(s8 *arg0) {
+    MoviePackage *package = (MoviePackage *) arg0;
     s32 temp_r5;
 
     if (arg0 == NULL) {
         return (s32) (0);
     }
-    temp_r5 = (s32) (M2C_FIELD(arg0, s32 *, 0x20));
+    temp_r5 = (s32) (package->versionLE);
     return (s32) ((((u32) (temp_r5 & 0xFF000000) >> 0x18U) | ((u32) (temp_r5 & 0xFF0000) >> 8U) | (((u8) temp_r5 << 0x18) | ((temp_r5 & 0xFF00) << 8))) == 0x20061122);
 }
 
@@ -325,28 +360,28 @@ s32 fn_80136DB4(void) {
 }
 
 s32 fn_80136DDC(void) {
-    s32 *temp_r31;
+    MovieTask *temp_r31;
     s32 temp_r0;
 
-    temp_r31 = (s32 *) (lbl_8049D708);
+    temp_r31 = (MovieTask *) (lbl_8049D708);
     if (temp_r31 == NULL) {
         return (s32) (1);
     }
-    if ((s32) M2C_FIELD(temp_r31, s32 *, 0x44) < 0x3C) {
+    if ((s32) temp_r31->timer < 0x3C) {
         return (s32) (0);
     }
-    temp_r0 = (s32) (M2C_FIELD(temp_r31, s32 *, 0));
+    temp_r0 = (s32) (temp_r31->state);
     switch (temp_r0) {                              /* irregular */
     case 1:
-        if ((s32) M2C_FIELD(temp_r31, s32 *, 0x58) != 0) {
+        if ((s32) temp_r31->opened != 0) {
             fn_80138A58();
             fn_801383D8();
-            fn_801373D0((s32) (M2C_FIELD(temp_r31, s32 *, 0x1C)));
-            M2C_FIELD(temp_r31, s32 *, 0x58) = (s32) (0);
+            fn_801373D0((s32) (temp_r31->buffer));
+            temp_r31->opened = (s32) (0);
         }
         /* fallthrough */
     case 2:
-        M2C_FIELD(temp_r31, s32 *, 0) = (s32) (0xF0);
+        temp_r31->state = (s32) (0xF0);
         break;
     }
     fn_801773E0((s32) (temp_r31));
@@ -475,8 +510,8 @@ void fn_80138118(void) {
 }
 
 s32 fn_801383D8(void) {
-    if (((s32) M2C_FIELD(&lbl_803A7980, s32 *, 0xA0) != 0) && ((s32) M2C_FIELD(&lbl_803A7980, u8 *, 0xA4) == 0)) {
-        M2C_FIELD(&lbl_803A7980, s32 *, 0xA0) = (s32) (0);
+    if (((s32) lbl_803A7980.open != 0) && ((s32) lbl_803A7980.state == 0)) {
+        lbl_803A7980.open = (s32) (0);
         DVDClose((s32) (&lbl_803A7980));
         return (s32) (1);
     }
@@ -495,16 +530,16 @@ void fn_80138774(s32 ok) {
 }
 
 s32 fn_80138B10(void) {
-    if (((s32) M2C_FIELD(&lbl_803A7980, s32 *, 0xA0) != 0) && ((u8) M2C_FIELD(&lbl_803A7980, u8 *, 0xA4) == 2)) {
-        M2C_FIELD(&lbl_803A7980, s8 *, 0xA5) = (s8) (4);
-        M2C_FIELD(&lbl_803A7980, u8 *, 0xA4) = (u8) (4U);
+    if (((s32) lbl_803A7980.open != 0) && ((u8) lbl_803A7980.state == 2)) {
+        lbl_803A7980.internalState = (s8) (4);
+        lbl_803A7980.state = (u8) (4U);
         return (s32) (1);
     }
     return (s32) (0);
 }
 
 s32 fn_801390DC(void) {
-    return (s32) (M2C_FIELD(&lbl_803A7980, u8 *, 0xA4));
+    return (s32) (lbl_803A7980.state);
 }
 
 void fn_801390EC(MovieTextureSet *set) {
@@ -535,8 +570,8 @@ loop_1:
 }
 
 s32 fn_801397E0(void) {
-    if ((s32) M2C_FIELD(&lbl_803A7980, s32 *, 0xA0) != 0) {
-        return (s32) (M2C_FIELD(&lbl_803A7980, f32 *, 0xDC));
+    if ((s32) lbl_803A7980.open != 0) {
+        return (s32) (lbl_803A7980.curVolume);
     }
     return (s32) (-1);
 }
@@ -625,12 +660,12 @@ u16 fn_80136B24(s32 arg0) {
 
 #pragma dont_inline on
 s32 fn_801389F8(void) {
-    if (((s32) M2C_FIELD(&lbl_803A7980, s32 *, 0xA0) != 0) && (((u8) M2C_FIELD(&lbl_803A7980, u8 *, 0xA4) == 1) || ((u8) M2C_FIELD(&lbl_803A7980, u8 *, 0xA4) == 4))) {
-        M2C_FIELD(&lbl_803A7980, u8 *, 0xA4) = (u8) (2U);
-        M2C_FIELD(&lbl_803A7980, s32 *, 0xD0) = (s32) (0);
-        M2C_FIELD(&lbl_803A7980, s32 *, 0xD4) = (s32) (0);
-        M2C_FIELD(&lbl_803A7980, s32 *, 0xCC) = (s32) (-1);
-        M2C_FIELD(&lbl_803A7980, s32 *, 0xC8) = (s32) (-1);
+    if (((s32) lbl_803A7980.open != 0) && (((u8) lbl_803A7980.state == 1) || ((u8) lbl_803A7980.state == 4))) {
+        lbl_803A7980.state = (u8) (2U);
+        lbl_803A7980.prevCount = (s32) (0);
+        lbl_803A7980.curCount = (s32) (0);
+        lbl_803A7980.retraceCountLow = (s32) (-1);
+        lbl_803A7980.retraceCountHigh = (s32) (-1);
         return (s32) (1);
     }
     return (s32) (0);
@@ -639,8 +674,8 @@ s32 fn_801389F8(void) {
 
 #pragma dont_inline on
 s32 fn_8013904C(s32 arg0) {
-    if ((s32) M2C_FIELD(&lbl_803A7980, s32 *, 0xA0) != 0) {
-        memcpy((s32) (arg0), (s32) (((s8 *) &lbl_803A7980 + 0x80)), (s32) (0xC));
+    if ((s32) lbl_803A7980.open != 0) {
+        memcpy((s32) (arg0), (s32) &lbl_803A7980.videoInfo, (s32) (0xC));
         return (s32) (1);
     }
     return (s32) (0);
@@ -649,8 +684,8 @@ s32 fn_8013904C(s32 arg0) {
 
 #pragma dont_inline on
 s32 fn_80139094(s32 arg0) {
-    if ((s32) M2C_FIELD(&lbl_803A7980, s32 *, 0xA0) != 0) {
-        memcpy((s32) (arg0), (s32) (((s8 *) &lbl_803A7980 + 0x8C)), (s32) (0x10));
+    if ((s32) lbl_803A7980.open != 0) {
+        memcpy((s32) (arg0), (s32) &lbl_803A7980.audioInfo, (s32) (0x10));
         return (s32) (1);
     }
     return (s32) (0);
@@ -659,22 +694,22 @@ s32 fn_80139094(s32 arg0) {
 
 #pragma dont_inline on
 s32 * fn_80136E78(s32 arg0, s32 arg1) {
-    s32 *temp_r3;
+    MovieTask *temp_r3;
 
     if ((s32 *) lbl_8049D708 != NULL) {
         return (s32 *) (NULL);
     }
-    temp_r3 = (s32 *) (fn_801771D4((s32) (5), (s8 *) (fn_80136F28), (s32) (0x68)));
-    lbl_8049D708 = temp_r3;
+    temp_r3 = (MovieTask *) (fn_801771D4((s32) (5), (s8 *) (fn_80136F28), (s32) (0x68)));
+    lbl_8049D708 = (s32 *) temp_r3;
     memset((s32) (temp_r3), (s32) (0), (s32) (0x68));
-    M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg0);
-    M2C_FIELD(temp_r3, s32 *, 0xC) = (s32) (arg1);
-    M2C_FIELD(temp_r3, s32 *, 0x54) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 0x58) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 0x5C) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 0x50) = (s32) (*(s32 *)((s8 *) &lbl_8035A350 + (M2C_FIELD(temp_r3, s32 *, 8) * 4)));
-    M2C_FIELD(temp_r3, s32 *, 0x54) = (s32) (1);
-    M2C_FIELD(temp_r3, s32 *, 0x5C) = (s32) (0);
+    temp_r3->movieId = (s32) (arg0);
+    temp_r3->flags = (s32) (arg1);
+    temp_r3->enabled = (s32) (0);
+    temp_r3->opened = (s32) (0);
+    temp_r3->unk_5C = (s32) (0);
+    temp_r3->filename = lbl_8035A350[temp_r3->movieId];
+    temp_r3->enabled = (s32) (1);
+    temp_r3->unk_5C = (s32) (0);
     return (s32 *) (temp_r3);
 }
 #pragma dont_inline reset
@@ -764,9 +799,9 @@ s32 fn_80137FD4(s32 arg0) {
     s32 temp_r3;
 
     memset((s32) (&lbl_803A7980), (s32) (0), (s32) (0x1F8));
-    M2C_FIELD(&lbl_803A7980, s32 *, 0x1F0) = (s32) (1);
+    lbl_803A7980.unk_1F0 = (s32) (1);
     if (fn_8018DE10() == 3) {
-        M2C_FIELD(&lbl_803A7980, s32 *, 0x1F0) = (s32) (0);
+        lbl_803A7980.unk_1F0 = (s32) (0);
     }
     OSInitMessageQueue((s32) (&lbl_803A7BE0), (s32) (&lbl_803A7C00), (s32) (3));
     if (fn_80329400() == 0) {
@@ -838,25 +873,25 @@ void fn_80139184(void) {
 
 #pragma dont_inline on
 void fn_80138A58(void) {
-    if (((s32) M2C_FIELD(&lbl_803A7980, s32 *, 0xA0) != 0) && ((s32) M2C_FIELD(&lbl_803A7980, u8 *, 0xA4) != 0)) {
-        M2C_FIELD(&lbl_803A7980, s8 *, 0xA5) = (s8) (0);
-        M2C_FIELD(&lbl_803A7980, u8 *, 0xA4) = (u8) (0U);
+    if (((s32) lbl_803A7980.open != 0) && ((s32) lbl_803A7980.state != 0)) {
+        lbl_803A7980.internalState = (s8) (0);
+        lbl_803A7980.state = (u8) (0U);
         VISetPostRetraceCallback((s32) (lbl_8049D720));
-        if ((s32) M2C_FIELD(&lbl_803A7980, s32 *, 0xB0) == 0) {
+        if ((s32) lbl_803A7980.onMemory == 0) {
             DVDCancel((s32) (&lbl_803A7980));
             fn_801398E4();
         }
         fn_80139BD4();
-        if ((s32) M2C_FIELD(&lbl_803A7980, u8 *, 0xA7) != 0) {
+        if ((s32) lbl_803A7980.audioExist != 0) {
             fn_80137508();
         }
         do {
 
         } while (fn_80139100() != 0);
-        M2C_FIELD(&lbl_803A7980, f32 *, 0xDC) = (f32) M2C_FIELD(&lbl_803A7980, f32 *, 0xE0);
-        M2C_FIELD(&lbl_803A7980, s32 *, 0xE8) = (s32) (0);
-        M2C_FIELD(&lbl_803A7980, s32 *, 0xA8) = (s32) (0);
-        M2C_FIELD(&lbl_803A7980, s32 *, 0xAC) = (s32) (0);
+        lbl_803A7980.curVolume = (f32) lbl_803A7980.targetVolume;
+        lbl_803A7980.rampCount = (s32) (0);
+        lbl_803A7980.dvdError = (s32) (0);
+        lbl_803A7980.videoError = (s32) (0);
     }
 }
 #pragma dont_inline reset
@@ -866,17 +901,17 @@ void fn_80138A58(void) {
 u32 fn_8013842C(void) {
     u32 size;
 
-    if (M2C_FIELD(&lbl_803A7980, s32 *, 0xA0) != 0) {
-        if (M2C_FIELD(&lbl_803A7980, s32 *, 0xB0) != 0) {
-            size = (u32) ((M2C_FIELD(&lbl_803A7980, u32 *, 0x58) + 0x1F) & ~0x1F);
+    if (lbl_803A7980.open != 0) {
+        if (lbl_803A7980.onMemory != 0) {
+            size = (u32) ((lbl_803A7980.header.movieDataSize + 0x1F) & ~0x1F);
         } else {
-            size = (u32) (((M2C_FIELD(&lbl_803A7980, u32 *, 0x44) + 0x1F) & ~0x1F) * 10);
+            size = (u32) (((lbl_803A7980.header.bufSize + 0x1F) & ~0x1F) * 10);
         }
-        size += ((M2C_FIELD(&lbl_803A7980, u32 *, 0x80) * M2C_FIELD(&lbl_803A7980, u32 *, 0x84) + 0x1F) & ~0x1F) * 3;
-        size += ((M2C_FIELD(&lbl_803A7980, u32 *, 0x80) * M2C_FIELD(&lbl_803A7980, u32 *, 0x84) / 4 + 0x1F) & ~0x1F) * 3;
-        size += ((M2C_FIELD(&lbl_803A7980, u32 *, 0x80) * M2C_FIELD(&lbl_803A7980, u32 *, 0x84) / 4 + 0x1F) & ~0x1F) * 3;
-        if (M2C_FIELD(&lbl_803A7980, u8 *, 0xA7) != 0) {
-            size += ((M2C_FIELD(&lbl_803A7980, u32 *, 0x48) * 4 + 0x1F) & ~0x1F) * 6;
+        size += ((lbl_803A7980.videoInfo.xSize * lbl_803A7980.videoInfo.ySize + 0x1F) & ~0x1F) * 3;
+        size += ((lbl_803A7980.videoInfo.xSize * lbl_803A7980.videoInfo.ySize / 4 + 0x1F) & ~0x1F) * 3;
+        size += ((lbl_803A7980.videoInfo.xSize * lbl_803A7980.videoInfo.ySize / 4 + 0x1F) & ~0x1F) * 3;
+        if (lbl_803A7980.audioExist != 0) {
+            size += ((lbl_803A7980.header.audioMaxSamples * 4 + 0x1F) & ~0x1F) * 6;
         }
         return (u32) (size + 0x1000);
     }
@@ -887,11 +922,11 @@ u32 fn_8013842C(void) {
 
 #pragma dont_inline on
 s32 fn_80138DD4(void) {
-    if (M2C_FIELD(&lbl_803A7980, s32 *, 0x88) & 1) {
+    if (lbl_803A7980.videoInfo.videoType & 1) {
         if (VIGetNextField() == 0) {
             return (s32) (1);
         }
-    } else if (M2C_FIELD(&lbl_803A7980, s32 *, 0x88) & 2) {
+    } else if (lbl_803A7980.videoInfo.videoType & 2) {
         if (VIGetNextField() == 1U) {
             return (s32) (1);
         }
@@ -923,7 +958,7 @@ s32 fn_80138F7C(s32 arg0, s16 x, s16 y, s16 polygonWidth, s16 polygonHeight) {
 #pragma opt_common_subs on
 void fn_80139920(void) {
 //{
-    s32 **buf;
+    MovieReadBuffer *buf;
     s32 offset;
     s32 size;
     s32 frame;
@@ -933,28 +968,28 @@ void fn_80139920(void) {
 //}
 
     frame = (s32) (0);
-    offset = (s32) (M2C_FIELD(&lbl_803A7980, s32 *, 0xB8));
-    size = (s32) (M2C_FIELD(&lbl_803A7980, s32 *, 0xBC));
+    offset = (s32) (lbl_803A7980.initOffset);
+    size = (s32) (lbl_803A7980.initReadSize);
     while (1) {
-        buf = (s32 **) (fn_80139A48());
-        r = (s32) (DVDReadPrio((s32) (&lbl_803A7980), (s32) (M2C_FIELD(buf, s32 *, 0)), (s32) (size), (s32) (offset), (s32) (2)));
+        buf = (MovieReadBuffer *) fn_80139A48();
+        r = (s32) (DVDReadPrio((s32) (&lbl_803A7980), (s32) (buf->ptr), (s32) (size), (s32) (offset), (s32) (2)));
         if (r != size) {
             if (r == -1) {
-                M2C_FIELD(&lbl_803A7980, s32 *, 0xA8) = (s32) (-1);
+                lbl_803A7980.dvdError = (s32) (-1);
             }
             if (frame == 0) {
                 fn_80138774(0);
             }
             OSSuspendThread((s32) (&lbl_803A7FF8));
         }
-        M2C_FIELD(buf, s32 *, 4) = (s32) (frame);
+        buf->frameNumber = (s32) (frame);
         fn_80139A34((s32 **) (buf));
         offset += size;
-        size = (s32) (*M2C_FIELD(buf, s32 **, 0));
-        m = (u32) ((frame + M2C_FIELD(&lbl_803A7980, s32 *, 0xC0)) % M2C_FIELD(&lbl_803A7980, u32 *, 0x50));
-        if (m == M2C_FIELD(&lbl_803A7980, u32 *, 0x50) - 1) {
-            if (M2C_FIELD(&lbl_803A7980, u8 *, 0xA6) & 1) {
-                offset = (s32) (M2C_FIELD(&lbl_803A7980, s32 *, 0x64));
+        size = (s32) (*(s32 *) buf->ptr);
+        m = (u32) ((frame + lbl_803A7980.initReadFrame) % lbl_803A7980.header.numFrames);
+        if (m == lbl_803A7980.header.numFrames - 1) {
+            if (lbl_803A7980.playFlag & 1) {
+                offset = (s32) (lbl_803A7980.header.movieDataOffsets);
             } else {
                 OSSuspendThread((s32) (&lbl_803A7FF8));
             }
@@ -975,7 +1010,7 @@ s32 fn_80136B60(s32 arg0, s32 arg1) {
     if (((s32 (*)(s32)) fn_80136B24)(arg0) <= arg1) {
         return (s32) (0);
     }
-    v = (u32) (((SK_B60 *) fn_80136B1C((s32) (arg0)))[arg1].b);
+    v = (u32) (((MoviePackageEntry *) fn_80136B1C((s32) (arg0)))[arg1].dataOffsetLE);
     temp_r0 = (s32) (((v & 0xFF000000) >> 0x18U) | ((v & 0xFF0000) >> 8U) | (((v & 0xFF) << 0x18) | ((v & 0xFF00) << 8)));
     if (temp_r0 != 0) {
         var_r31 = (s32) (arg0 + temp_r0);

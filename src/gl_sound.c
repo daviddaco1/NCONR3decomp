@@ -1,4 +1,5 @@
 #include "types.h"
+#include "gl_sound_types.h"
 #include "m2c_macros.h"
 #include "system_work.h"
 
@@ -61,12 +62,6 @@ struct SK_fn_8018FCEC_8 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14
 struct SK_fn_8018FDD0_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; };
 struct SK_fn_8018FE8C_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; };
 struct SK_fn_8018DF84_8 { s32 f_0; s32 f_4; f32 f_8; s32 f_C; s32 f_10; f32 f_14; f32 f_18; f32 f_1C; };
-struct S_fn_8018DF84_arg0 {
-    s32 f_0;
-    s32 f_4;
-    s32 f_8;
-    s32 f_C;
-};
 struct S_fn_8018F810_temp_r4 {
     s32 f_0;
     s32 f_4;
@@ -78,11 +73,6 @@ typedef void (*FP_BasicSoundSetVolume)(void *, f32, s32);
 struct E_8018FF48 { s32 a; u8 b[0x18]; u8 c[0x14]; u8 d[0xC]; u8 e[0xC]; };
 
 struct Q_DB5C { s32 a[0x11]; s32 n; };
-struct SoundVec {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 struct SoundRenderMode {
     u8 pad_0[0xE];
     u16 viWidth;
@@ -95,23 +85,6 @@ struct SoundGroupQueue {
     s32 unk_0;
     s32 ids[16];
     s32 count;
-};
-struct SoundEntry {
-    u32 flags;
-    s32 id;
-    s32 type;
-    s32 frame;
-    s32 repeatId;
-    s32 delay;
-    s32 interval;
-    s32 repeatCount;
-    s32 stopDelay;
-    s32 fadeFrames;
-    struct SoundVec pos;
-    f32 volume;
-    f32 pan;
-    S_fn_8018DF84_arg0 info;
-    s32 handle;
 };
 struct SoundFade {
     f32 start;
@@ -259,7 +232,7 @@ void fn_8018DD8C(s32 arg0);
 s32 fn_8018DE10(void);
 s32 fn_8018DE8C(void);
 s32 fn_8018DEE4(s32 arg0);
-s32 fn_8018DF84(S_fn_8018DF84_arg0 *arg0, s32 arg1);
+s32 fn_8018DF84(SoundEntryInfo *arg0, s32 arg1);
 void fn_8018E018(void);
 void fn_8018E08C(void);
 void fn_8018E100(s8 *arg0);
@@ -1228,7 +1201,7 @@ s32 fn_8018FE8C(s32 arg0, s32 *arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8018DF84(S_fn_8018DF84_arg0 *arg0, s32 arg1) {
+s32 fn_8018DF84(SoundEntryInfo *arg0, s32 arg1) {
     SK_fn_8018DF84_8 sp8;
 
     if (IsAvailable__Q34nw4r3snd12SoundArchiveCFv((s8 *) (&lbl_803D1FBC)) == 0) {

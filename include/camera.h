@@ -11,7 +11,7 @@ struct CamNode;
 struct CamTcgList;
 struct CamAimTrack;
 
-struct CamSceneAnimation { u32 flags; s32 state; f32 frame; f32 prevFrame; u8 pad_10[0xC]; s32 mode; s32 resource; s32 sceneResource; s32 lightSet; };
+struct CamSceneAnimation { u32 flags; s32 state; f32 frame; f32 prevFrame; Vec pos; s32 mode; s32 resource; s32 sceneResource; s32 lightSet; };
 struct CamParams {
     s32 unk_0;
     f32 unk_4;

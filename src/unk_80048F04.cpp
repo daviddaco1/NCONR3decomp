@@ -1,4 +1,6 @@
 #include "types.h"
+#include "eft_main_types.h"
+#include "chara.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
 
@@ -8,7 +10,6 @@ struct EF4_Ent { s32 id; f32 x; f32 y; f32 z; s32 w; };
 struct EF4_Arg { s32 f_0; s32 f_4; s32 f_8; s32 f_C; s32 f_10; u8 pad_14[0xC]; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; f32 f_30; s32 f_34; s32 f_38; EF4_Ent ents[10]; };
 struct EF4_Vec { f32 x; f32 y; f32 z; };
 struct EF4_Obj { s32 f_0; s32 f_4; s32 f_8; s32 f_C; u8 pad_10[0x10]; s32 f_20[10]; s16 f_48; s16 f_4A; s32 f_4C; s32 f_50; f32 f_54; u8 pad_58[0x1D14]; EF4_Vec vecs[10]; f32 f_1DE4; f32 f_1DE8; f32 f_1DEC; f32 f_1DF0; f32 f_1DF4; f32 f_1DF8; s32 f_1DFC; s32 f_1E00[10]; s32 f_1E28; s32 f_1E2C; s32 f_1E30; s32 f_1E34; };
-struct S_fn_8004AC40_arg0 { s32 f_0; u8 pad_4[0x8]; s8 * f_C; };
 extern u8 lbl_80390580[];
 extern s32 lbl_8049D670;
 extern s32 lbl_8049D6B0;
@@ -31,7 +32,7 @@ void fn_80049B10(s8 *arg0);
 void fn_80049DA0(s32 arg0);
 void fn_8004A240(s32 arg0);
 void fn_8004A63C(s32 arg0);
-s32 fn_8004AC40(S_fn_8004AC40_arg0 *arg0);
+s32 fn_8004AC40(EftTexturedObject *arg0);
 void fn_8004AD74(void);
 void fn_8004AD78(f32 farg0, f32 farg1, s32 arg2);
 void fn_8004AD88(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
@@ -126,12 +127,13 @@ s8 * fn_80048F04(s32 arg0, s32 arg1, s8 *arg2) {
 #pragma opt_common_subs on
 #pragma dont_inline on
 void fn_80049B10(s8 *arg0) {
+    EftTexturedObject *effect = (EftTexturedObject *) arg0;
     s32 temp_r3_2;
 
-    if (((s32) M2C_FIELD(arg0, s32 *, 4) != 0) && (((((s32) ((M2C_FIELD(arg0, s32 *, 0)) & 0x40) == 0) != 0)) || ((s32) lbl_8049D6B0 != 0)) && (((s32) ((M2C_FIELD(arg0, s32 *, 0)) & 0x800000) == 0) || ((((M2C_FIELD(arg0, s8 **, 0xC)) == NULL) != 0)) || (fn_800609D8((s8 *) ((M2C_FIELD(arg0, s8 **, 0xC)))) != 0)) && (((s32) (M2C_FIELD(arg0, s32 *, 0) & 0x2000) != 0) || (fn_8005E7D4((s32) (0), (s32) (1)) == 0)) && (((s32) (M2C_FIELD(arg0, s32 *, 0) & 0x01000000) == 0) || ((s8 *) M2C_FIELD(arg0, s8 **, 0xC) == NULL) || (fn_8004AC40((S_fn_8004AC40_arg0 *) (arg0)) != 0)) && (((s32) (M2C_FIELD(arg0, s32 *, 0) & 0x3000) != 0) || ((s32) ((*(s32 *) &lbl_80390580) & 0x80) == 0))) {
+    if (((s32) effect->active != 0) && (((((s32) ((effect->flags) & 0x40) == 0) != 0)) || ((s32) lbl_8049D6B0 != 0)) && (((s32) ((effect->flags) & 0x800000) == 0) || ((((effect->owner) == NULL) != 0)) || (fn_800609D8((s8 *) ((effect->owner))) != 0)) && (((s32) (effect->flags & 0x2000) != 0) || (fn_8005E7D4((s32) (0), (s32) (1)) == 0)) && (((s32) (effect->flags & 0x01000000) == 0) || ((s8 *) effect->owner == NULL) || (fn_8004AC40((EftTexturedObject *) (arg0)) != 0)) && (((s32) (effect->flags & 0x3000) != 0) || ((s32) ((*(s32 *) &lbl_80390580) & 0x80) == 0))) {
         fn_800169F4((s32) (0));
-        fn_800163E4((s32) (M2C_FIELD(arg0, s32 *, 0)), (s32) (0x14));
-        temp_r3_2 = (s32) (M2C_FIELD(arg0, s32 *, 0));
+        fn_800163E4((s32) (effect->flags), (s32) (0x14));
+        temp_r3_2 = (s32) (effect->flags);
         if ((s32) (temp_r3_2 & 0x40) != 0) {
             GXLoadTexObj((s32) (lbl_8049D6B0 + 4), (s32) (0));
             GXClearVtxDesc();
@@ -143,7 +145,7 @@ void fn_80049B10(s8 *arg0) {
             GXSetVtxAttrFmt((s32) (0), (s32) (0xD), (s32) (1), (s32) (4), (s32) (0));
             fn_80049DA0((s32) (arg0));
         } else if ((s32) (temp_r3_2 & 0x80) != 0) {
-            GXLoadTexObj((s32) (M2C_FIELD(arg0, s32 *, 0x10)), (s32) (0));
+            GXLoadTexObj((s32) (effect->texture), (s32) (0));
             GXClearVtxDesc();
             GXSetVtxDesc((s32) (9), (s32) (1));
             GXSetVtxDesc((s32) (0xB), (s32) (1));
@@ -170,44 +172,44 @@ void fn_80049B10(s8 *arg0) {
 #pragma opt_loop_invariants off
 #pragma opt_common_subs on
 #pragma dont_inline on
-s32 fn_8004AC40(S_fn_8004AC40_arg0 *arg0) {
+s32 fn_8004AC40(EftTexturedObject *arg0) {
 //{
     s32 ok;
-    s8 *obj;
+    Chara *obj;
     s32 b20;
-    s8 *e;
-    s8 *p;
+    Chara *e;
+    CharaLink *p;
 //}
 
     ok = (s32) (1);
-    e = (s8 *) (NULL);
-    obj = (s8 *) (arg0->f_C);
+    e = (Chara *) (NULL);
+    obj = (Chara *) (arg0->owner);
     if (obj == NULL) {
         return (s32) (0);
     }
-    if (M2C_FIELD(obj, u32 *, 0x18) == 0xB && (!(b20 = arg0->f_0 & 0x100000) || !(arg0->f_0 & 0x200000))) {
+    if (obj->unk_18 == 0xB && (!(b20 = arg0->flags & 0x100000) || !(arg0->flags & 0x200000))) {
         if (b20) {
-            e = (s8 *) (fn_8005E564((s8 *) (obj), (u32) (0xCU)));
-        } else if (arg0->f_0 & 0x200000) {
-            e = (s8 *) (fn_8005E564((s8 *) (obj), (u32) (0xDU)));
+            e = (Chara *) (fn_8005E564((s8 *) (obj), (u32) (0xCU)));
+        } else if (arg0->flags & 0x200000) {
+            e = (Chara *) (fn_8005E564((s8 *) (obj), (u32) (0xDU)));
         }
         if (e == NULL) {
             ok = (s32) (0);
         }
-        if (e != NULL && !(M2C_FIELD(e, s32 *, 0) & 2)) {
+        if (e != NULL && !(e->flags & 2)) {
             ok = (s32) (0);
         }
-        if (e != NULL && (M2C_FIELD(e, s32 *, 0) & 0x1000) && (M2C_FIELD(e, s32 *, 0x58) & 2)) {
+        if (e != NULL && (e->flags & 0x1000) && (e->unk_58 & 2)) {
             ok = (s32) (0);
         }
         if (e != NULL && fn_800609D8((s8 *) (e)) == 0) {
             ok = (s32) (0);
         }
     } else {
-        p = (s8 *) (M2C_FIELD(M2C_FIELD(obj, s8 **, 0x3908), s8 **, 8));
+        p = (CharaLink *) (obj->group->next);
         while (p != NULL) {
             ok = (s32) (0);
-            p = (s8 *) (M2C_FIELD(p, s8 **, 8));
+            p = (CharaLink *) (p->next);
         }
     }
     return (s32) (ok);

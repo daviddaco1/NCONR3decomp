@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "rvl_mtx.h"
+#include "tcg_cell_types.h"
 
 struct TcgTrack {
     u32 flags;         /* 0x00 */
@@ -87,13 +88,14 @@ struct TcgCell {
     u8 pad_004[0x8];
     s32 unk_00C;                    /* 0x00C */
     s32 unk_010;                    /* 0x010 */
-    u8 pad_014[0x4];
+    s32 unk_014;
     s32 unk_018;                    /* 0x018 */
     u32 type;                       /* 0x01C */
     s32 unk_020;                    /* 0x020 */
     u32 flags2;                     /* 0x024 */
     s32 active;                     /* 0x028 */
-    u8 pad_02C[0x28];
+    f32 unk_02C[2];
+    TcgTextureQuad textureQuad;
     TcgTrack tracks[3];             /* 0x054 */
     TcgScaleTrack scaleTracks[3];   /* 0x0D8 */
     TcgAngleTrack angleTracks[3];   /* 0x138 */
@@ -107,7 +109,9 @@ struct TcgCell {
     s32 unk_2C4;                    /* 0x2C4 */
     Mtx mtx;                  /* 0x2C8 */
     TcgVec pos;                     /* 0x2F8 */
-    u8 unk_304[0x38];               /* 0x304 */
+    u8 unk_304[0x30];
+    s32 unk_334;
+    u8 pad_338[4];
 };
 
 #endif

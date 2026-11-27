@@ -998,50 +998,49 @@ void fn_800586E8(s32 arg0) {
 //{
     s32 i_ctr;
     s32 idx;
-    S_fn_800586E8_temp_r5 *temp_r5;
+    MatchState *match = (MatchState *) arg0;
 //}
     S_fn_800586E8_temp_r6 *temp_r6;
 
     for (i_ctr = 0; i_ctr < 4; i_ctr++) {
-        temp_r5 = (S_fn_800586E8_temp_r5 *) ((S_fn_800586E8_temp_r5 *) ((s8 *) &lbl_80395728 + i_ctr * 0x78));
-        idx = (s32) (temp_r5->f_28);
-        if (idx != 0 && temp_r5->f_34 == 0) {
-            ((s32 *) ((s8 *) &lbl_80395728 + 0xC1C))[i_ctr] = idx;
+        idx = ((GameSlot *) &lbl_80395728)[i_ctr].id;
+        if (idx != 0 && ((GameSlot *) &lbl_80395728)[i_ctr].unk_34 == 0) {
+            lbl_80395728.unk_C1C[i_ctr] = idx;
         } else {
-            ((s32 *) ((s8 *) &lbl_80395728 + 0xC1C))[i_ctr] = 0;
+            lbl_80395728.unk_C1C[i_ctr] = 0;
         }
     }
     fn_8005C748();
     memset((s32) (arg0), (s32) (0), (s32) (0x12C));
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (-1);
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0xBE4));
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0xBE8));
-    M2C_FIELD(arg0, s32 *, 0x118) = (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0xC04));
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0x14));
-    M2C_FIELD(arg0, s32 *, 0x58) = (s32) (-1);
-    M2C_FIELD(arg0, s32 *, 0x74) = (s32) (arg0);
-    M2C_FIELD(arg0, s32 *, 0x7C) = (s32) (-1);
-    if (((u32) M2C_FIELD(&lbl_80395728, u32 *, 4) == 0xCU) || ((u32) M2C_FIELD(&lbl_80395728, u32 *, 4) == 0x1EU)) {
-        M2C_FIELD(arg0, s32 *, 0x70) = (s32) (0);
-        M2C_FIELD(arg0, s32 *, 0x6C) = (s32) (4);
+    match->state = (s32) (-1);
+    match->stage = lbl_80395728.stage;
+    match->unk_2C = lbl_80395728.unk_BE8;
+    match->type = lbl_80395728.unk_C04;
+    match->unk_C = lbl_80395728.unk_14;
+    match->unk_58 = (s32) (-1);
+    match->link.owner = match;
+    match->link.unk_8 = (s32) (-1);
+    if ((lbl_80395728.mode == 0xCU) || (lbl_80395728.mode == 0x1EU)) {
+        match->unk_70 = (s32) (0);
+        match->unk_6C = (s32) (4);
     }
-    switch (M2C_FIELD(&lbl_80395728, u32 *, 4)) {
+    switch (lbl_80395728.mode) {
     default:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0xC9C));
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0xCA0));
+        match->unk_30 = lbl_80395728.unk_C9C;
+        match->unk_38 = lbl_80395728.unk_CA0;
         break;
     case 17:
     case 32:
     case 40:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0xCA4));
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0xCA8));
+        match->unk_30 = lbl_80395728.unk_CA4;
+        match->unk_38 = lbl_80395728.unk_CA8;
         break;
     case 3:
     case 4:
     case 9:
     case 10:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (2);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0xE10);
+        match->unk_30 = (s32) (2);
+        match->unk_38 = (s32) (0xE10);
         break;
     case 6:
     case 7:
@@ -1049,99 +1048,99 @@ void fn_800586E8(s32 arg0) {
     case 41:
     case 42:
     case 43:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0x1C20);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0x1C20);
         break;
     case 5:
     case 11:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0xE10);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0xE10);
         break;
     case 12:
     case 30:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (-0x78);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (-0x78);
         break;
     case 14:
     case 18:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0xC00));
+        match->unk_30 = (s32) (1);
+        match->unk_38 = lbl_80395728.unk_C00;
         break;
     case 15:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (2);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (-0x78);
+        match->unk_30 = (s32) (2);
+        match->unk_38 = (s32) (-0x78);
         break;
     case 16:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (-0x78);
-        M2C_FIELD(arg0, s32 *, 0x48) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) (1);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (-0x78);
+        match->unk_44[1] = (s32) (1);
+        match->unk_44[2] = (s32) (1);
+        match->unk_44[3] = (s32) (1);
         break;
     case 19:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (-0x78);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (-0x78);
         break;
     case 20:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0xE10);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0xE10);
         break;
     case 21:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0x1C20);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0x1C20);
         break;
     case 22:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0xE10);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0xE10);
         break;
     case 23:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0xE10);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0xE10);
         break;
     case 24:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0xE10);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0xE10);
         break;
     case 25:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0xE10);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0xE10);
         break;
     case 26:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0x1734);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0x1734);
         break;
     case 27:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (-0x78);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (-0x78);
         break;
     case 28:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (-0x78);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (-0x78);
         break;
     case 29:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (-0x78);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (-0x78);
         break;
     case 39:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0xE10);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0xE10);
         break;
     case 35:
     case 36:
     case 37:
     case 38:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (2);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0xE10);
+        match->unk_30 = (s32) (2);
+        match->unk_38 = (s32) (0xE10);
         break;
     case 44:
     case 45:
     case 46:
-        M2C_FIELD(arg0, s32 *, 0x30) = (s32) (1);
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (0x1C20);
+        match->unk_30 = (s32) (1);
+        match->unk_38 = (s32) (0x1C20);
         break;
     }
     fn_8005C808((s8 *) ((s8 *) arg0), (s32) (-0x100));
-    fn_80058A48((MatchState *) arg0);
+    fn_80058A48(match);
     fn_800A033C((s8 *) ((s8 *) arg0));
     if (fn_8005D018() != 0) {
         for (i_ctr = 0; i_ctr < 3; i_ctr++) {

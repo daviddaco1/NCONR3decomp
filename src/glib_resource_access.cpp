@@ -2,6 +2,17 @@
 #include "m2c_macros.h"
 
 
+// Cabecera de ResTexData (TEX0).
+struct GlibTextureResource {
+    u32 magic, size, revision;
+    s32 fileOffset, dataOffset, nameOffset;
+    u32 flags;
+    u16 width, height;
+    u32 format, mipmapCount;
+    f32 minLod, maxLod;
+    s32 pathOffset, userDataOffset;
+};
+
 extern "C" {
 
 
@@ -136,7 +147,8 @@ void fn_80035E80(s32 arg0) {
 }
 
 s32 fn_800361C0(s32 arg0) {
-    return (s32) ((M2C_FIELD(fn_800361F0((s32 *) ((s32 *) arg0)), s32 *, 0x18) & 1) != 0);
+    GlibTextureResource *texture = (GlibTextureResource *) fn_800361F0((s32 *) arg0);
+    return (texture->flags & 1) != 0;
 }
 
 s32 fn_800361F0(s32 *arg0) {

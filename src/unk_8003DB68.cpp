@@ -1,10 +1,10 @@
 #include "types.h"
+#include "eft_main_types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
 
 extern "C" {
 
-struct S_fn_8003DD34_var_r31 { u32 f_0; u8 pad_4[0x4]; S_fn_8003DD34_var_r31 * f_8; };
 extern s32 lbl_8049D694;
 __declspec(section ".sdata2") extern const f32 lbl_8049E938[];
 
@@ -44,14 +44,15 @@ void fn_8003F5B4(f32 farg0, f32 farg1, f32 farg2) {
 
 #pragma dont_inline on
 void fn_8003DD34(s8 *arg0) {
+    EftLinkedMesh *mesh = (EftLinkedMesh *) arg0;
     u32 temp_r4;
     s8 *temp_r31;
-    S_fn_8003DD34_var_r31 *var_r31;
+    ResLink *var_r31;
 
-    for (var_r31 = (S_fn_8003DD34_var_r31 *) M2C_FIELD(arg0, s8 **, 0xC); (temp_r4 = var_r31->f_0) != 1U; var_r31 = var_r31->f_8) {
+    for (var_r31 = (ResLink *) mesh->nodes.next; (temp_r4 = (u32) var_r31->obj) != 1U; var_r31 = var_r31->next) {
         fn_80019D94((s32 **) (lbl_8049D694), (s32) (temp_r4));
     }
-    temp_r31 = (s8 *) (M2C_FIELD(arg0, s8 **, 0x2C));
+    temp_r31 = (s8 *) (mesh->buffer);
     if (temp_r31 != NULL) {
         fn_80170E84((s32) (fn_8010E6AC((s32) (0))), (s8 *) (temp_r31));
     }

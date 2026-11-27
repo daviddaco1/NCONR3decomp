@@ -1,4 +1,5 @@
 #include "types.h"
+#include "eft_color.h"
 #include "m2c_macros.h"
 
 extern "C" {
@@ -29,10 +30,12 @@ void fn_8011FDDC(s8 *arg0) {
 }
 
 void fn_8011FE34(s8 *arg0, s8 *arg1) {
-    M2C_FIELD(arg0, s8 *, 0) = (s8) ((s8) M2C_FIELD(arg1, f32 *, 0));
-    M2C_FIELD(arg0, s8 *, 1) = (s8) ((s8) M2C_FIELD(arg1, f32 *, 4));
-    M2C_FIELD(arg0, s8 *, 2) = (s8) ((s8) M2C_FIELD(arg1, f32 *, 8));
-    M2C_FIELD(arg0, s8 *, 3) = (s8) ((s8) M2C_FIELD(arg1, f32 *, 0xC));
+    EftColorS8 *dst = (EftColorS8 *) arg0;
+    const EftColorF *src = (const EftColorF *) arg1;
+    dst->r = (s8) ((s8) src->r);
+    dst->g = (s8) ((s8) src->g);
+    dst->b = (s8) ((s8) src->b);
+    dst->a = (s8) ((s8) src->a);
 }
 
 } // extern "C"

@@ -1,6 +1,7 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "model.h"
+#include "chara.h"
 #include "rvl_gxfifo.h"
 #include "glib_draw_types.h"
 
@@ -68,7 +69,7 @@ s32 fn_80019C10(GlibTrail *arg0) {
     var_r31 = (s32) (1);
     var_r6 = (Chara *) (NULL);
     temp_r5 = arg0->chara;
-    if ((M2C_FIELD(temp_r5, u32 *, 0x18) == 0xBU) && ((temp_r3 = arg0->flags, temp_r4 = temp_r3 & 0x08000000, ((temp_r4 == 0) == 0)) || ((s32) (temp_r3 & 0x10000000) != 0))) {
+    if ((temp_r5->unk_18 == 0xBU) && ((temp_r3 = arg0->flags, temp_r4 = temp_r3 & 0x08000000, ((temp_r4 == 0) == 0)) || ((s32) (temp_r3 & 0x10000000) != 0))) {
         if (temp_r4 != 0) {
             var_r6 = (Chara *) (fn_8005E564((s8 *) (temp_r5), (u32) (0xCU)));
         } else if ((s32) (temp_r3 & 0x10000000) != 0) {
@@ -77,10 +78,10 @@ s32 fn_80019C10(GlibTrail *arg0) {
         if (var_r6 == NULL) {
             var_r31 = (s32) (0);
         }
-        if ((var_r6 != NULL) && ((s32) (M2C_FIELD(var_r6, u32 *, 0) & 2) == 0)) {
+        if ((var_r6 != NULL) && ((s32) (var_r6->flags & 2) == 0)) {
             var_r31 = (s32) (0);
         }
-        if ((var_r6 != NULL) && ((s32) (M2C_FIELD(var_r6, u32 *, 0) & 0x1000) != 0) && ((s32) (M2C_FIELD(var_r6, u32 *, 0x58) & 2) != 0)) {
+        if ((var_r6 != NULL) && ((s32) (var_r6->flags & 0x1000) != 0) && ((s32) (var_r6->unk_58 & 2) != 0)) {
             var_r31 = (s32) (0);
         }
         if ((var_r6 != NULL) && (fn_800609D8(var_r6) == 0)) {
@@ -93,25 +94,30 @@ s32 fn_80019C10(GlibTrail *arg0) {
 }
 
 s32 fn_80019D1C(s8 *arg0) {
+    Chara *chara = (Chara *) arg0;
     if (arg0 == NULL) {
         return (s32) (-1);
     }
-    return (s32) (M2C_FIELD(arg0, s32 *, 4) + 0x64);
+    return (s32) (chara->index + 0x64);
 }
 
 s8 * fn_80019D38(s8 *arg0, s8 *arg1, s8 *arg2) {
-    M2C_FIELD(M2C_FIELD(arg2, s8 **, 8), s8 **, 4) = (s8 *) (arg1);
-    M2C_FIELD(arg1, s8 **, 0) = (s8 *) (arg0);
-    M2C_FIELD(arg1, s8 **, 4) = (s8 *) (arg2);
-    M2C_FIELD(arg1, s8 **, 8) = (s8 *) ((s8 *) M2C_FIELD(arg2, s8 **, 8));
-    M2C_FIELD(arg2, s8 **, 8) = (s8 *) (arg1);
-    return (s8 *) (arg1);
+    ResLink *node = (ResLink *) arg1;
+    ResLink *head = (ResLink *) arg2;
+    head->next->prev = node;
+    node->obj = arg0;
+    node->prev = head;
+    node->next = head->next;
+    head->next = node;
+    return arg1;
 }
 
 void fn_80019D5C(s8 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (1);
-    M2C_FIELD(arg0, s8 **, 4) = (s8 *) (arg0);
-    M2C_FIELD(arg0, s8 **, 8) = (s8 *) (arg0);
+    ResLink *head = (ResLink *) arg0;
+
+    head->obj = (void *) 1;
+    head->prev = head;
+    head->next = head;
 }
 
 s8 * fn_80019D70(s32 **arg0) {
@@ -135,9 +141,11 @@ void fn_80019DA8(void) {
 }
 
 s32 fn_80019DAC(s8 *arg0, f32 *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    Vec *dst = (Vec *) arg0;
+    const Vec *src = (const Vec *) arg1;
+    dst->x = (f32) src->x;
+    dst->y = (f32) src->y;
+    dst->z = (f32) src->z;
     return (s32) (arg0);
 }
 
@@ -168,7 +176,7 @@ s32 fn_80019E18(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma dont_inline on
-void fn_80019B10(f32 *arg0, GlibTrail *arg1, GlibTrailPoint *arg2, f32 *arg3) {    s32 var_r3;
+void fn_80019B10(f32 *arg0, GlibTrail *arg1, GlibTrailPoint *arg2, f32 *arg3) {
     s32 var_r4;
     if ((s32) (arg1->flags & 0x40000000) != 0) {
         fn_80019DAC((s8 *) (arg0), (f32 *) (&arg2->pos));
@@ -180,15 +188,14 @@ void fn_80019B10(f32 *arg0, GlibTrail *arg1, GlibTrailPoint *arg2, f32 *arg3) { 
     }
     if ((s32) (arg1->flags & 0x40000) != 0) {
         if ((s32) (arg1->flags & 0x80000) != 0) {
-            var_r3 = (s32) (fn_80019E18((s32) (M2C_FIELD(arg1->chara, s32 *, 0x3780)), (s32) (arg1->model), (s32) (arg2->node)));
+            var_r4 = (s32) (fn_80019E18((s32) (arg1->chara->modelAlt), (s32) (arg1->model), (s32) (arg2->node)));
         } else {
-            var_r3 = (s32) (fn_80019E14((s32) (arg1->model), (s32) (arg2->node)));
+            var_r4 = (s32) (fn_80019E14((s32) (arg1->model), (s32) (arg2->node)));
         }
-        var_r4 = (s32) (var_r3);
-        if (var_r3 == 0) {
+        if (var_r4 == 0) {
             var_r4 = (s32) (arg2->mtx);
         } else {
-            arg2->mtx = (s32) (var_r3);
+            arg2->mtx = (s32) (var_r4);
         }
     } else {
         var_r4 = (s32) (arg2->mtx);
@@ -265,7 +272,7 @@ void fn_800192E8(GlibTrail *arg0) {
     if (!(arg0->flags & 0x2000) && fn_8005E7D4(0, 1) != 0) {
         return;
     }
-    if (arg0->chara != NULL && M2C_FIELD(arg0->chara, u32 *, 0x18) == 0xBU && fn_80019C10(arg0) == 0) {
+    if (arg0->chara != NULL && arg0->chara->unk_18 == 0xBU && fn_80019C10(arg0) == 0) {
         return;
     }
     fn_800169F4(0);

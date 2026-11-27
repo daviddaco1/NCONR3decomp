@@ -10,15 +10,14 @@ struct PackedNetVal_800AD4F8 {
     s16 h;
 };
 struct SK_fn_800AC43C_8 { s32 f_0;  s32 f_4; };
-struct SK_fn_800AE53C_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; f32 f_30; f32 f_34; f32 f_38; f32 f_3C; f32 f_40; f32 f_44; f32 f_48; f32 f_4C; f32 f_50; f32 f_54; f32 f_58; f32 f_5C; f32 f_60; f32 f_64; f32 f_68; f32 f_6C; f32 f_70; f32 f_74; f32 f_78; f32 f_7C; f32 f_80; f32 f_84; f32 f_88; f32 f_8C; f32 f_90; f32 f_94; f32 f_98; f32 f_9C; f32 f_A0; f32 f_A4; f32 f_A8; f32 f_AC; f32 f_B0; f32 f_B4; f32 f_B8; f32 f_BC; f32 f_C0; f32 f_C4; f32 f_C8; f32 f_CC; f32 f_D0; f32 f_D4; f32 f_D8; f32 f_DC; };
 extern u8 lbl_8034D100[];
 extern u8 lbl_8034D3C8[];
 extern u8 lbl_8034D3D8[];
 extern u8 lbl_8034D3E8[];
 extern u8 lbl_8034D4D0[];
 extern u8 lbl_803A2680[];
-extern u8 lbl_803A2CB8[];
-extern u8 lbl_803A2CCC[];
+extern u32 lbl_803A2CB8[];
+extern s32 lbl_803A2CCC[];
 extern NetBattle *lbl_8049C300;
 extern u32 lbl_8049C310;
 extern s32 lbl_8049C314;
@@ -346,7 +345,7 @@ s8 * fn_800AE1AC(u32 arg0) {
 #pragma dont_inline reset
 
 s32 fn_800AE2F0(s32 arg0) {
-    return ((s32 *)lbl_803A2CCC)[arg0];
+    return lbl_803A2CCC[arg0];
 }
 
 u32 fn_800AE428(void) {
@@ -361,12 +360,12 @@ s32 fn_800AE4CC(void) {
 
 #pragma dont_inline on
 void fn_800AE504(void) {
-    register u32 r4 = *(u32 *)&lbl_8049C31C;
-    *(u32 *)&lbl_8049D620 = r4;
-    *(u32 *)(lbl_803A2CB8 + 0x0) = *(u32 *)&lbl_8049C314;
-    *(u32 *)(lbl_803A2CB8 + 0x4) = *(u32 *)&lbl_8049C318;
-    *(u32 *)(lbl_803A2CB8 + 0x8) = r4;
-    *(u32 *)(lbl_803A2CB8 + 0xC) = *(u32 *)&lbl_8049C320;
+    register u32 r4 = lbl_8049C31C;
+    lbl_8049D620 = r4;
+    lbl_803A2CB8[0] = lbl_8049C314;
+    lbl_803A2CB8[1] = lbl_8049C318;
+    lbl_803A2CB8[2] = r4;
+    lbl_803A2CB8[3] = lbl_8049C320;
 }
 #pragma dont_inline reset
 
@@ -501,7 +500,7 @@ void fn_800AD14C(void) {
 
 #pragma dont_inline on
 void fn_800AE53C(s32 *arg0, s32 *arg1, s32 arg2, u8 *arg3, s32 arg4) {
-    SK_fn_800AE53C_8 sp8;
+    NetHmacContext sp8;
 
     fn_8032C8F0((s8 *) (&sp8), (s8 *) (fn_8032C41C()), (s32 *) (arg3), (u32) (arg4));
     fn_8032CB2C((s32) (&sp8), (s32) (arg1), (s32) (arg2));
@@ -923,7 +922,7 @@ void fn_800AE304(s32 arg0, s32 arg1) {
     cnt = (s32) (0);
     n = (s32) (0);
     for (i = 0; i < 5; i++) {
-        ((s32 *) &lbl_803A2CCC)[i] = -1;
+        lbl_803A2CCC[i] = -1;
     }
     if (arg1 == 0) {
         lo = (s32) (0);
@@ -942,7 +941,7 @@ void fn_800AE304(s32 arg0, s32 arg1) {
             t = (s32) (fn_800AC6AC((s32) (cur)));
             if (t == fn_8016CCB8()) {
                 if (arg0 <= k) {
-                    ((s32 *) &lbl_803A2CCC)[n] = cur;
+                    lbl_803A2CCC[n] = cur;
                     n++;
                 }
                 k++;

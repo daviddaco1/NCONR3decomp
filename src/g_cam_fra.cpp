@@ -6,108 +6,16 @@
 extern "C" {
 
 struct SK_fn_800A11B8_8 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; };
-struct S_fn_800A11B8_temp_r3 {
-    u8 pad_0[0x8];
-    s8 * f_8;
-    u8 pad_C[0xF0];
-    s32 f_FC;
-};
-struct S_fn_800A11B8_temp_r4 {
-    u8 pad_0[0x18];
-    s32 f_18;
-    u8 pad_1C[0x60];
-    s32 f_7C;
-};
 struct SK_fn_800A1234_8 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; };
-struct S_fn_800A1234_temp_r3 {
-    u8 pad_0[0x8];
-    s8 * f_8;
-    u8 pad_C[0xE8];
-    s32 f_F4;
-    u8 pad_F8[0x4];
-    s32 f_FC;
-};
-struct S_fn_800A1234_temp_r4 {
-    u8 pad_0[0x18];
-    s32 f_18;
-    u8 pad_1C[0x60];
-    s32 f_7C;
-};
-struct SK_fn_8009E7C4_14 { s32 * f_0; };
-struct SK_fn_8009E7C4_10 { s32 * f_0; };
-struct SK_fn_8009E7C4_C { s32 * f_0; };
-struct SK_fn_8009E7C4_8 { s32 * f_0; };
-struct S_fn_8009E7C4_arg0 {
-    u8 pad_0[0x10];
-    s32 f_10;
-};
-struct SK_fn_8009EFD0_14 { s32 * f_0; };
-struct SK_fn_8009EFD0_10 { s32 * f_0; };
-struct SK_fn_8009EFD0_C { s32 * f_0; };
-struct SK_fn_8009EFD0_8 { s32 * f_0; };
-struct S_fn_8009EFD0_arg0 {
-    u8 pad_0[0x10];
-    s32 f_10;
-};
-struct SK_fn_8009F0EC_14 { s32 * f_0; };
-struct SK_fn_8009F0EC_10 { s32 * f_0; };
-struct SK_fn_8009F0EC_C { s32 * f_0; };
-struct SK_fn_8009F0EC_8 { s32 * f_0; };
-struct S_fn_8009F0EC_arg0 {
-    u8 pad_0[0x10];
-    s32 f_10;
-};
-struct S_fn_8009EC0C_arg0 {
-    u8 pad_0[0x10];
-    s32 f_10;
-};
-struct S_fn_8009ED58_arg0 {
-    u8 pad_0[0x10];
-    s32 f_10;
-};
-struct SK_fn_8009EEA4_14 { s32 * f_0;  f32 f_4;  f32 f_8; };
-struct S_fn_8009EEA4_arg0 {
-    u8 pad_0[0xC];
-    s32 f_C;
-    s32 f_10;
-    s32 f_14;
-};
-struct SK_fn_8009F1BC_14 { s32 * f_0;  f32 f_4;  f32 f_8; };
-struct S_fn_8009F1BC_arg0 {
-    u8 pad_0[0xC];
-    s32 f_C;
-    s32 f_10;
-};
-struct S_fn_8009A7E4_temp_r6 {
-    s32 f_0;
-    s32 f_4;
-};
+struct SK_fn_8009EEA4_14 { CamFighter *f_0;  f32 f_4;  f32 f_8; };
+struct SK_fn_8009F1BC_14 { CamFighter *f_0;  f32 f_4;  f32 f_8; };
 struct SK_fn_800A1040_28 { f32 f_0;  f32 f_4;  f32 f_8;  f32 f_C;  f32 f_10;  f32 f_14;  f32 f_18;  f32 f_1C; };
 struct SK_fn_800A1040_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; };
-struct S_fn_800A1040_temp_r3 {
-    u8 pad_0[0x8];
-    s8 * f_8;
-    u8 pad_C[0xE8];
-    s32 f_F4;
-    s32 f_F8;
-    s32 f_FC;
-};
-struct S_fn_800A1040_temp_r4 {
-    u8 pad_0[0x18];
-    s32 f_18;
-    u8 pad_1C[0x60];
-    s32 f_7C;
-};
-struct SK_fn_8009D3F4_C { s32 * f_0; f32 f_4; f32 f_8; };
-struct S_fn_8009D3F4_arg0 { u8 pad_0[0x10]; s32 f_10; };
-struct SK_fn_8009D2A8_C { s32 * f_0; f32 f_4; f32 f_8; };
-struct S_fn_8009D2A8_arg0 { u8 pad_0[0xC]; s32 f_C; s32 f_10; };
-struct SK_fn_8009D76C_C { s32 * f_0; f32 f_4; f32 f_8; };
-struct S_fn_8009D76C_arg0 { u8 pad_0[0xC]; s32 f_C; s32 f_10; };
-struct SK_fn_8009D614_C { s32 * f_0; };
-struct S_fn_8009D614_arg0 { u8 pad_0[0xC]; s32 f_C; s32 f_10; s32 f_14; };
+struct SK_fn_8009D3F4_C { CamFighter *f_0; f32 f_4; f32 f_8; };
+struct SK_fn_8009D2A8_C { CamFighter *f_0; f32 f_4; f32 f_8; };
+struct SK_fn_8009D76C_C { CamFighter *f_0; f32 f_4; f32 f_8; };
 
-extern u8 lbl_8034B178[];
+extern s32 lbl_8034B178[];
 extern u8 lbl_8034CD6C[];
 /* Estado de la partida (parcial). */
 struct CamMatchState {
@@ -117,6 +25,10 @@ struct CamMatchState {
     u8 pad_14[0x58];
     s32 unk_6C;
     s32 unk_70;
+    u8 pad_74[0x98];
+    s32 mode;
+    u8 pad_110[0x4];
+    s32 unk_114;
 };
 
 struct CamMatch {
@@ -231,7 +143,8 @@ struct CamVoice {
     u8 pad_18[0x1C];
     f32 volume;
     f32 time;
-    u8 pad_3C[0x1C];
+    u8 pad_3C[0x18];
+    s32 owner;
 };
 
 /* Voces recientes: se olvidan tras dos pasadas. */
@@ -268,7 +181,23 @@ extern CamFraWork lbl_803A1C00;
 
 /* Formatos de ruta por idioma. */
 extern char lbl_8034CA58[];
-extern u8 lbl_803A1C88[];
+/* Reglas del combate en curso (0x48 bytes). */
+struct CamFraRules {
+    s32 unk_0;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1C;
+    s32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    s32 unk_2C;
+    u8 pad_30[0x18];
+};
+extern CamFraRules lbl_803A1C88;
 /* Entrada registrada en la lista de encuadre. */
 struct CamFraEntry {
     u8 pad_0[0x4];
@@ -292,6 +221,10 @@ struct CamFraEntry {
 struct CamFraHandle {
     u8 pad_0[0x8];
     CamFraEntry *entry;
+    u8 pad_C[0xE8];
+    s32 timer;
+    s32 index;
+    u32 flags;
 };
 
 /* Lista de entradas de encuadre (hasta 32). */
@@ -302,7 +235,12 @@ struct CamFraList {
 };
 extern CamFraList lbl_803A1CD0;
 extern u8 lbl_8049C308;
-extern s32 *lbl_8049D5B8;
+/* Reproductor de video activo (consultado junto con fn_80136DB4). */
+struct CamFraMovie {
+    u8 pad_0[0x44];
+    s32 unk_44;
+};
+extern CamFraMovie *lbl_8049D5B8;
 __declspec(section ".sdata2") extern const f32 lbl_8049F550[];
 __declspec(section ".sdata2") extern const f32 lbl_8049F560[];
 __declspec(section ".sdata2") extern const f32 lbl_8049F578[];
@@ -363,14 +301,14 @@ void fn_8009B028(s32 idx, CamFraShot *shot);
 void fn_8009B044(CamFraShot *shot);
 void fn_8009B05C(s32 arg0);
 void fn_8009D07C(void);
-s32 fn_8009D2A8(S_fn_8009D2A8_arg0 *arg0);
+s32 fn_8009D2A8(CamFraStep *arg0);
 s32 fn_8009D370(CamFraStep *step);
-s32 fn_8009D3F4(S_fn_8009D3F4_arg0 *arg0);
+s32 fn_8009D3F4(CamFraStep *arg0);
 s32 fn_8009D480(CamFraStep *step);
 s32 fn_8009D4FC(CamFraStep *step);
 s32 fn_8009D578(CamFraStep *step);
-s32 fn_8009D614(S_fn_8009D614_arg0 *arg0);
-s32 fn_8009D76C(S_fn_8009D76C_arg0 *arg0);
+s32 fn_8009D614(CamFraStep *arg0);
+s32 fn_8009D76C(CamFraStep *arg0);
 s32 fn_8009D95C(CamFraStep *step);
 s32 fn_8009DA88(CamFraStep *step);
 s32 fn_8009DB00(CamFraStep *step);
@@ -382,24 +320,24 @@ s32 fn_8009E0E0(CamFraStep *step);
 s32 fn_8009E178(CamFraStep *step);
 s32 fn_8009E524(CamFraStep *step);
 s32 fn_8009E690(CamFraStep *step);
-s32 fn_8009E7C4(S_fn_8009E7C4_arg0 *arg0);
-s32 fn_8009EC0C(S_fn_8009EC0C_arg0 *arg0);
-s32 fn_8009ED58(S_fn_8009ED58_arg0 *arg0);
-s32 fn_8009EEA4(S_fn_8009EEA4_arg0 *arg0);
-s32 fn_8009EFD0(S_fn_8009EFD0_arg0 *arg0);
-s32 fn_8009F0EC(S_fn_8009F0EC_arg0 *arg0);
-s32 fn_8009F1BC(S_fn_8009F1BC_arg0 *arg0);
-s32 fn_8009F2F4(s32 **arg0);
+s32 fn_8009E7C4(CamFraStep *arg0);
+s32 fn_8009EC0C(CamFraStep *arg0);
+s32 fn_8009ED58(CamFraStep *arg0);
+s32 fn_8009EEA4(CamFraStep *arg0);
+s32 fn_8009EFD0(CamFraStep *arg0);
+s32 fn_8009F0EC(CamFraStep *arg0);
+s32 fn_8009F1BC(CamFraStep *arg0);
+s32 fn_8009F2F4(CamFraSelCtx *arg0);
 s32 fn_8009F37C(CamFraSelCtx *arg0);
 s32 fn_8009F48C(CamFraSelCtx *arg0);
 s32 fn_8009F6E8(CamFraSelCtx *arg0);
 s32 fn_8009F7F8(CamFraSelCtx *arg0);
-s32 fn_8009F908(s32 **arg0);
-s32 fn_8009FA44(s32 **arg0);
-s32 fn_8009FB54(s32 **arg0);
-s32 fn_8009FCAC(s32 **arg0);
-s32 fn_8009FDE8(s32 **arg0);
-s32 fn_8009FEF8(s32 **arg0);
+s32 fn_8009F908(CamFraSelCtx *arg0);
+s32 fn_8009FA44(CamFraSelCtx *arg0);
+s32 fn_8009FB54(CamFraSelCtx *arg0);
+s32 fn_8009FCAC(CamFraSelCtx *arg0);
+s32 fn_8009FDE8(CamFraSelCtx *arg0);
+s32 fn_8009FEF8(CamFraSelCtx *arg0);
 void fn_800A0008(CamFraSel **sel);
 void fn_80181EE4(s32 arg0);
 void fn_8006AEA0(CamFighter *f, f32 arg1);
@@ -411,7 +349,7 @@ void fn_80170E18(void *p);
 void fn_800A00F8(CamFraSel **sel);
 void fn_800A01E8(CamFighter **out0, CamFighter **out1);
 void fn_800A0240(CamFighter **out0, CamFighter **out1);
-void fn_800A0310(s8 *arg0, s8 *arg1);
+void fn_800A0310(CamFighter *arg0, CamFighter *arg1);
 void fn_800A033C(s8 *arg0);
 void fn_800A06C4(s32 arg0);
 s32 * fn_800A0BF0(void);
@@ -499,10 +437,10 @@ s32 * fn_8009A02C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 s32 * fn_8009A09C(s32 arg0, s32 arg1) {
-    s32 *temp_r3;
-    s32 *temp_r3_2;
+    CamVoice *temp_r3;
+    CamVoice *temp_r3_2;
     s32 var_r30;
-    s8 *temp_r31;
+    CamFighter *temp_r31;
 
     if ((s32) lbl_8049C308 == 0) {
         return (s32 *) (NULL);
@@ -510,13 +448,13 @@ s32 * fn_8009A09C(s32 arg0, s32 arg1) {
     if (arg0 < 0) {
         return (s32 *) (NULL);
     }
-    temp_r31 = (s8 *) (fn_8005E2CC((u32) ((u32) arg1)));
+    temp_r31 = (CamFighter *) (fn_8005E2CC((u32) ((u32) arg1)));
     var_r30 = (s32) (0);
 loop_5:
-    temp_r3_2 = (s32 *) (fn_8018E734((s32) (var_r30)));
-    if (((s32) (M2C_FIELD(temp_r3_2, s32 *, 0) & 0x40) != 0) && ((s32) M2C_FIELD(temp_r3_2, s32 *, 0x54) == arg1)) {
+    temp_r3_2 = (CamVoice *) (fn_8018E734((s32) (var_r30)));
+    if (((s32) (temp_r3_2->flags & 0x40) != 0) && (temp_r3_2->owner == arg1)) {
         if (temp_r31 != NULL) {
-            if ((s32) (M2C_FIELD(temp_r31, s32 *, 0x68) & 0x10000) != 0) {
+            if ((s32) (temp_r31->unk_68 & 0x10000) != 0) {
                 return (s32 *) (NULL);
             }
             fn_8018EA44((s32 *) (temp_r3_2));
@@ -528,27 +466,27 @@ loop_5:
     if (var_r30 >= 0x18) {
 block_12:
         if (temp_r31 != NULL) {
-            M2C_FIELD(temp_r31, s32 *, 0x68) = (s32) ((M2C_FIELD(temp_r31, s32 *, 0x68) & 0xFFFEFFFF));
+            temp_r31->unk_68 &= ~0x10000;
         }
-        temp_r3 = (s32 *) (fn_8018E7C4((s32 *) ((s32 *) arg0)));
+        temp_r3 = (CamVoice *) (fn_8018E7C4((s32 *) ((s32 *) arg0)));
         if (temp_r3 == NULL) {
             return (s32 *) (NULL);
         }
-        M2C_FIELD(temp_r3, s32 *, 0) |= 0x40;
-        M2C_FIELD(temp_r3, s32 *, 0x54) = (s32) (arg1);
+        temp_r3->flags |= 0x40;
+        temp_r3->owner = (s32) (arg1);
         return (s32 *) (temp_r3);
     }
     goto loop_5;
 }
 
 void fn_8009A198(s32 arg0, s32 arg1) {
-    s32 *temp_r3;
+    CamVoice *temp_r3;
     s32 var_r31;
 
     var_r31 = (s32) (0);
     do {
-        temp_r3 = (s32 *) (fn_8018E734((s32) (var_r31)));
-        if (((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 0x40) != 0) && ((s32) M2C_FIELD(temp_r3, s32 *, 0x54) == arg0)) {
+        temp_r3 = (CamVoice *) (fn_8018E734((s32) (var_r31)));
+        if (((s32) (temp_r3->flags & 0x40) != 0) && (temp_r3->owner == arg0)) {
             fn_8018EAB0((s32 *) (temp_r3), (s32) (arg1));
         }
         var_r31 += 1;
@@ -556,13 +494,13 @@ void fn_8009A198(s32 arg0, s32 arg1) {
 }
 
 void fn_8009A208(s32 arg0, s32 arg1) {
-    s32 *temp_r3;
+    CamVoice *temp_r3;
     s32 var_r31;
 
     var_r31 = (s32) (0);
     do {
-        temp_r3 = (s32 *) (fn_8018E734((s32) (var_r31)));
-        if (((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 0x40) != 0) && ((s32) M2C_FIELD(temp_r3, s32 *, 0x54) == arg0)) {
+        temp_r3 = (CamVoice *) (fn_8018E734((s32) (var_r31)));
+        if (((s32) (temp_r3->flags & 0x40) != 0) && (temp_r3->owner == arg0)) {
             fn_8018EB84((s32 *) (temp_r3), (s32) (arg1));
         }
         var_r31 += 1;
@@ -570,13 +508,13 @@ void fn_8009A208(s32 arg0, s32 arg1) {
 }
 
 void fn_8009A278(s32 arg0, s32 arg1) {
-    s32 *temp_r3;
+    CamVoice *temp_r3;
     s32 var_r31;
 
     var_r31 = (s32) (0);
     do {
-        temp_r3 = (s32 *) (fn_8018E734((s32) (var_r31)));
-        if (((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 0x40) != 0) && ((s32) M2C_FIELD(temp_r3, s32 *, 0x54) == arg0)) {
+        temp_r3 = (CamVoice *) (fn_8018E734((s32) (var_r31)));
+        if (((s32) (temp_r3->flags & 0x40) != 0) && (temp_r3->owner == arg0)) {
             fn_8018EC38((s32) (temp_r3), (s32) (arg1));
         }
         var_r31 += 1;
@@ -584,15 +522,15 @@ void fn_8009A278(s32 arg0, s32 arg1) {
 }
 
 void fn_8009A3A8(s32 arg0) {
-    s32 *temp_r3;
+    CamVoice *temp_r3;
     s32 var_r29;
 
     var_r29 = (s32) (0);
     do {
-        temp_r3 = (s32 *) (fn_8018E734((s32) (var_r29)));
-        if ((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 0x10) != 0) {
+        temp_r3 = (CamVoice *) (fn_8018E734((s32) (var_r29)));
+        if ((s32) (temp_r3->flags & 0x10) != 0) {
             fn_8018EAB0((s32 *) (temp_r3), (s32) (arg0));
-            M2C_FIELD(temp_r3, s32 *, 4) = (s32) (-1);
+            temp_r3->id = -1;
         }
         var_r29 += 1;
     } while (var_r29 < 0x18);
@@ -711,8 +649,8 @@ s32 fn_8009A88C(void) {
     s32 var_r31;
 
     var_r31 = (s32) (-1);
-    if (((s32 *) lbl_8049D5B8 != NULL) && (fn_80136DB4() == 0)) {
-        var_r31 = (s32) (M2C_FIELD(lbl_8049D5B8, s32 *, 0x44));
+    if ((lbl_8049D5B8 != NULL) && (fn_80136DB4() == 0)) {
+        var_r31 = lbl_8049D5B8->unk_44;
     }
     return (s32) (var_r31);
 }
@@ -766,7 +704,7 @@ s32 fn_8009D370(CamFraStep *step) {
     fn_800A01E8(&a, &b);
     skip = fn_8008CCC8();
     if ((a->action == 0xE0 && a->unk_15F8 == 6) || skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 3;
     }
@@ -783,7 +721,7 @@ s32 fn_8009D480(CamFraStep *step) {
     fn_800A01E8(&a, &b);
     skip = fn_8008CCC8();
     if ((u32)(a->action - 0x30) <= 0xC || skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 5;
     }
@@ -800,7 +738,7 @@ s32 fn_8009D4FC(CamFraStep *step) {
     fn_800A01E8(&a, &b);
     skip = fn_8008CCC8();
     if ((a->unk_6C & 0x10000000) || skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 6;
     }
@@ -818,7 +756,7 @@ s32 fn_8009D578(CamFraStep *step) {
     skip = fn_8008CCC8();
     a->status |= 0x20000000;
     if ((a->unk_50 & 0x40) || skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 7;
         a->status &= ~0x20000000;
@@ -836,7 +774,7 @@ s32 fn_8009D95C(CamFraStep *step) {
     fn_800A01E8(&a, &b);
     skip = fn_8008CCC8();
     if (a->unk_164C == 1 || skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = -1;
         lbl_80390580.state->unk_6C &= ~0x30;
@@ -854,7 +792,7 @@ s32 fn_8009DA88(CamFraStep *step) {
     fn_800A01E8(&a, &b);
     skip = fn_8008CCC8();
     if (a->unk_164C == 1 || skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = -1;
     }
@@ -869,7 +807,7 @@ s32 fn_8009DB00(CamFraStep *step) {
     ret = -1;
     fn_800A01E8(&a, &b);
     if (step->sub == 4) {
-        fn_800A0310((s8 *)b, (s8 *)b);
+        fn_800A0310(b, b);
         ret = 7;
         step->next = 0xE;
     }
@@ -905,20 +843,20 @@ s32 fn_8009DB68(CamFraStep *step) {
         break;
     case 3:
         if (a->unk_38B8 == 0 && (u32)(a->motion->index - 0x207) <= 1) {
-            fn_800A0310((s8 *)a, (s8 *)b);
+            fn_800A0310(a, b);
             ret = 7;
             step->next = 0x10;
         }
         break;
     }
     if (step->sub != 0 && a->action == 1) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 6;
         step->unk_8 = 0xF;
         step->sub = 4;
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x10;
     }
@@ -958,7 +896,7 @@ s32 fn_8009DCF0(CamFraStep *step) {
         break;
     case 3:
         if (a->unk_38B8 == 0 && (u32)(a->motion->index - 0x207) <= 1) {
-            fn_800A0310((s8 *)a, (s8 *)b);
+            fn_800A0310(a, b);
             ret = 7;
             step->next = -1;
             step->unk_18 = 0;
@@ -966,14 +904,14 @@ s32 fn_8009DCF0(CamFraStep *step) {
         break;
     }
     if ((step->sub != 0 && a->action == 1) || step->unk_18 >= 600) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 6;
         step->unk_8 = 0x11;
         step->sub = 4;
         step->unk_18 = 0;
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = -1;
         step->unk_18 = 0;
@@ -1001,7 +939,7 @@ s32 fn_8009DEC4(CamFraStep *step) {
         break;
     case 1:
         if (b->motion->index == 0x58) {
-            fn_800A0310((s8 *)a, (s8 *)b);
+            fn_800A0310(a, b);
             ret = 7;
             step->next = 0x14;
         }
@@ -1010,14 +948,14 @@ s32 fn_8009DEC4(CamFraStep *step) {
     if (step->sub != 0) {
         index = a->motion->index;
         if (index != 0x261 && index != 0x262) {
-            fn_800A0310((s8 *)a, (s8 *)b);
+            fn_800A0310(a, b);
             ret = 6;
             step->unk_8 = 0x13;
             step->sub = 4;
         }
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x14;
     }
@@ -1048,14 +986,14 @@ s32 fn_8009DFD4(CamFraStep *step) {
         break;
     case 2:
         if (a->motion->index == 0x66) {
-            fn_800A0310((s8 *)a, (s8 *)b);
+            fn_800A0310(a, b);
             ret = 7;
             step->next = 0x15;
         }
         break;
     }
     if (skip != 0 && lbl_80390580.state->phase != 9) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x15;
     }
@@ -1072,12 +1010,12 @@ s32 fn_8009E0E0(CamFraStep *step) {
     fn_800A01E8(&a, &b);
     skip = fn_8008CCC8();
     if (step->sub == 2) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x16;
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x16;
         step->sub = 3;
@@ -1095,18 +1033,18 @@ s32 fn_8009E178(CamFraStep *step) {
     fn_800A01E8(&a, &b);
     skip = fn_8008CCC8();
     if (step->sub == 1) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x18;
     }
     if (a->motion->index == 0x262) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 6;
         step->unk_8 = 0x17;
         step->sub = 3;
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x18;
         step->sub = 2;
@@ -1144,7 +1082,7 @@ s32 fn_8009E524(CamFraStep *step) {
         }
         break;
     case 3:
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = -1;
         break;
@@ -1152,13 +1090,13 @@ s32 fn_8009E524(CamFraStep *step) {
     cur = step->sub;
     if ((cur == 1 && ((index = a->motion->index) == 0x262 || index == 0x264)) ||
         (cur == 2 && a->motion->index == 0x262)) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 6;
         step->unk_8 = 0x1D;
         step->sub = 4;
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = -1;
     }
@@ -1189,33 +1127,33 @@ s32 fn_8009E690(CamFraStep *step) {
         }
         break;
     case 3:
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = -1;
         break;
     }
     if (b->motion->index == 0x31) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 6;
         step->unk_8 = 0x1F;
         step->sub = 4;
         a->unk_5C &= ~0x20000;
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = -1;
     }
     return ret;
 }
 
-s32 fn_8009F2F4(s32 **arg0) {
+s32 fn_8009F2F4(CamFraSelCtx *arg0) {
     s32 temp_r5;
     s32 var_r4;
     s32 var_r6;
 
     var_r6 = (s32) (-1);
-    temp_r5 = (s32) (**arg0);
+    temp_r5 = (s32) (arg0->sel->flags);
     if ((s32) (temp_r5 & 0xC000060F) != 0) {
         var_r4 = (s32) (0);
         if (((s32) (temp_r5 & 0xA) == 0) && ((s32) (temp_r5 & 0x10) != 0)) {
@@ -1223,11 +1161,11 @@ s32 fn_8009F2F4(s32 **arg0) {
         }
         switch (var_r4) {                           /* irregular */
         case 1:
-            fn_800A0008((CamFraSel **) (arg0));
+            fn_800A0008(&arg0->sel);
             var_r6 = (s32) (0xA);
             break;
         case 0:
-            fn_800A00F8((CamFraSel **) (arg0));
+            fn_800A00F8(&arg0->sel);
             var_r6 = (s32) (0xA);
             break;
         }
@@ -1386,43 +1324,43 @@ s32 fn_8009F7F8(CamFraSelCtx *arg0) {
     return (s32) (var_r29);
 }
 
-s32 fn_8009F908(s32 **arg0) {
-    s32 *temp_r28;
-    s32 *temp_r29;
+s32 fn_8009F908(CamFraSelCtx *arg0) {
+    CamFraSel *temp_r28;
+    CamFighter *temp_r29;
     s32 temp_r0;
     s32 temp_r4_2;
     s32 var_r31;
     s32 var_r3;
-    s8 *temp_r3;
-    s8 *temp_r4;
+    CamFighter *temp_r3;
+    CamFighterLink *temp_r4;
 
-    temp_r28 = (s32 *) (M2C_FIELD(arg0, s8 **, 0));
+    temp_r28 = arg0->sel;
     var_r31 = (s32) (-1);
-    temp_r29 = (s32 *) (fn_8005E41C((u32) (1U)));
-    temp_r3 = (s8 *) (fn_8005E41C((u32) (0x18U)));
-    if (((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
-        temp_r4 = (s8 *) (M2C_FIELD(temp_r3, s8 **, 0x3864));
-        if ((temp_r4 != NULL) && ((u32) M2C_FIELD(temp_r4, u32 *, 0x18) == 1U) && ((temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x9C4), ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x194))) {
+    temp_r29 = (CamFighter *) (fn_8005E41C((u32) (1U)));
+    temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x18U)));
+    if (((s32) (temp_r3->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+        temp_r4 = temp_r3->link;
+        if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 1U) && ((temp_r0 = temp_r3->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x194))) {
             M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
         }
     }
-    if (((s32) (*temp_r29 & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
-        fn_800A00F8((CamFraSel **) (arg0));
+    if (((s32) (temp_r29->flags & 0x1000) != 0) && (arg0->locked == 0)) {
+        fn_800A00F8(&arg0->sel);
         var_r31 = (s32) (0xA);
     }
-    temp_r4_2 = (s32) (*temp_r28);
+    temp_r4_2 = (s32) (temp_r28->flags);
     if ((s32) (temp_r4_2 & 0xC000060F) != 0) {
         var_r3 = (s32) (0);
-        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 0)) {
+        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && (arg0->locked != 0)) {
             var_r3 = (s32) (1);
         }
         switch (var_r3) {                           /* irregular */
         case 1:
-            fn_800A0008((CamFraSel **) (arg0));
+            fn_800A0008(&arg0->sel);
             var_r31 = (s32) (0xA);
             break;
         case 0:
-            fn_800A00F8((CamFraSel **) (arg0));
+            fn_800A00F8(&arg0->sel);
             var_r31 = (s32) (0xA);
             break;
         }
@@ -1430,38 +1368,38 @@ s32 fn_8009F908(s32 **arg0) {
     return (s32) (var_r31);
 }
 
-s32 fn_8009FA44(s32 **arg0) {
-    s32 *temp_r30;
+s32 fn_8009FA44(CamFraSelCtx *arg0) {
+    CamFraSel *temp_r30;
     s32 temp_r0;
     s32 temp_r4_2;
     s32 var_r29;
     s32 var_r3;
-    s8 *temp_r3;
-    s8 *temp_r4;
+    CamFighter *temp_r3;
+    CamFighterLink *temp_r4;
 
-    temp_r30 = (s32 *) (M2C_FIELD(arg0, s8 **, 0));
+    temp_r30 = arg0->sel;
     var_r29 = (s32) (-1);
     fn_8005E41C((u32) (7U));
-    temp_r3 = (s8 *) (fn_8005E41C((u32) (0x19U)));
-    if (((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
-        temp_r4 = (s8 *) (M2C_FIELD(temp_r3, s8 **, 0x3864));
-        if ((temp_r4 != NULL) && ((u32) M2C_FIELD(temp_r4, u32 *, 0x18) == 7U) && ((temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x9C4), ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x193))) {
+    temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x19U)));
+    if (((s32) (temp_r3->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+        temp_r4 = temp_r3->link;
+        if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 7U) && ((temp_r0 = temp_r3->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x193))) {
             M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
         }
     }
-    temp_r4_2 = (s32) (*temp_r30);
+    temp_r4_2 = (s32) (temp_r30->flags);
     if ((s32) (temp_r4_2 & 0xC000060F) != 0) {
         var_r3 = (s32) (0);
-        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 0)) {
+        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && (arg0->locked != 0)) {
             var_r3 = (s32) (1);
         }
         switch (var_r3) {                           /* irregular */
         case 1:
-            fn_800A0008((CamFraSel **) (arg0));
+            fn_800A0008(&arg0->sel);
             var_r29 = (s32) (0xA);
             break;
         case 0:
-            fn_800A00F8((CamFraSel **) (arg0));
+            fn_800A00F8(&arg0->sel);
             var_r29 = (s32) (0xA);
             break;
         }
@@ -1469,45 +1407,45 @@ s32 fn_8009FA44(s32 **arg0) {
     return (s32) (var_r29);
 }
 
-s32 fn_8009FB54(s32 **arg0) {
-    s32 *temp_r27;
-    s32 *temp_r28;
-    s32 *temp_r3;
+s32 fn_8009FB54(CamFraSelCtx *arg0) {
+    CamFraSel *temp_r27;
+    CamFighter *temp_r28;
+    CamFighter *temp_r3;
     s32 temp_r0;
     s32 temp_r4_2;
     s32 var_r31;
     s32 var_r3;
-    s8 *temp_r29;
-    s8 *temp_r4;
+    CamFighter *temp_r29;
+    CamFighterLink *temp_r4;
 
-    temp_r27 = (s32 *) (M2C_FIELD(arg0, s8 **, 0));
+    temp_r27 = arg0->sel;
     var_r31 = (s32) (-1);
-    temp_r28 = (s32 *) (fn_8005E41C((u32) (2U)));
-    temp_r29 = (s8 *) (fn_8005E41C((u32) (0x1BU)));
-    temp_r3 = (s32 *) (fn_8005E41C((u32) (0x2CU)));
-    if (((s32) (M2C_FIELD(temp_r29, s32 *, 0) & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
-        temp_r4 = (s8 *) (M2C_FIELD(temp_r29, s8 **, 0x3864));
-        if ((temp_r4 != NULL) && ((u32) M2C_FIELD(temp_r4, u32 *, 0x18) == 2U) && ((temp_r0 = M2C_FIELD(temp_r29, s32 *, 0x9C4), ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x193))) {
+    temp_r28 = (CamFighter *) (fn_8005E41C((u32) (2U)));
+    temp_r29 = (CamFighter *) (fn_8005E41C((u32) (0x1BU)));
+    temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x2CU)));
+    if (((s32) (temp_r29->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+        temp_r4 = temp_r29->link;
+        if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 2U) && ((temp_r0 = temp_r29->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x193))) {
             M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
         }
     }
-    if ((((s32) (*temp_r28 & 0x1000) != 0) || ((s32) (*temp_r3 & 0x1000) != 0)) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
-        fn_800A00F8((CamFraSel **) (arg0));
+    if ((((s32) (temp_r28->flags & 0x1000) != 0) || ((s32) (temp_r3->flags & 0x1000) != 0)) && (arg0->locked == 0)) {
+        fn_800A00F8(&arg0->sel);
         var_r31 = (s32) (0xA);
     }
-    temp_r4_2 = (s32) (*temp_r27);
+    temp_r4_2 = (s32) (temp_r27->flags);
     if ((s32) (temp_r4_2 & 0xC000060F) != 0) {
         var_r3 = (s32) (0);
-        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 0)) {
+        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && (arg0->locked != 0)) {
             var_r3 = (s32) (1);
         }
         switch (var_r3) {                           /* irregular */
         case 1:
-            fn_800A0008((CamFraSel **) (arg0));
+            fn_800A0008(&arg0->sel);
             var_r31 = (s32) (0xA);
             break;
         case 0:
-            fn_800A00F8((CamFraSel **) (arg0));
+            fn_800A00F8(&arg0->sel);
             var_r31 = (s32) (0xA);
             break;
         }
@@ -1515,46 +1453,46 @@ s32 fn_8009FB54(s32 **arg0) {
     return (s32) (var_r31);
 }
 
-s32 fn_8009FCAC(s32 **arg0) {
-    s32 *temp_r28;
-    s32 *temp_r29;
+s32 fn_8009FCAC(CamFraSelCtx *arg0) {
+    CamFraSel *temp_r28;
+    CamFighter *temp_r29;
     s32 temp_r0;
     s32 temp_r4_2;
     s32 var_r31;
     s32 var_r3;
     s32 var_r5;
-    s8 *temp_r3;
-    s8 *temp_r4;
+    CamFighter *temp_r3;
+    CamFighterLink *temp_r4;
 
-    temp_r28 = (s32 *) (M2C_FIELD(arg0, s8 **, 0));
+    temp_r28 = arg0->sel;
     var_r31 = (s32) (-1);
-    temp_r29 = (s32 *) (fn_8005E41C((u32) (3U)));
-    temp_r3 = (s8 *) (fn_8005E41C((u32) (0x1AU)));
-    temp_r4 = (s8 *) (M2C_FIELD(temp_r3, s8 **, 0x3864));
-    if ((temp_r4 != NULL) && ((u32) M2C_FIELD(temp_r4, u32 *, 0x18) == 3U) && ((temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x9C4), ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x198))) {
-        M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
+    temp_r29 = (CamFighter *) (fn_8005E41C((u32) (3U)));
+    temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x1AU)));
+    temp_r4 = temp_r3->link;
+    if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 3U) && ((temp_r0 = temp_r3->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x198))) {
+        arg0->locked = 1;
     }
-    if (((s32) (*temp_r29 & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
-        fn_800A00F8((CamFraSel **) (arg0));
+    if (((s32) (temp_r29->flags & 0x1000) != 0) && (arg0->locked == 0)) {
+        fn_800A00F8(&arg0->sel);
         var_r31 = (s32) (0xA);
     }
-    temp_r4_2 = (s32) (*temp_r28);
+    temp_r4_2 = (s32) (temp_r28->flags);
     if ((s32) (temp_r4_2 & 0xC000060F) != 0) {
         var_r5 = (s32) (0);
-        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 0)) {
+        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && (arg0->locked != 0)) {
             var_r5 = (s32) (1);
         }
         var_r3 = (s32) (0);
-        if ((var_r5 != 0) || ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 0)) {
+        if ((var_r5 != 0) || (arg0->locked != 0)) {
             var_r3 = (s32) (1);
         }
         switch (var_r3) {                           /* irregular */
         case 1:
-            fn_800A0008((CamFraSel **) (arg0));
+            fn_800A0008(&arg0->sel);
             var_r31 = (s32) (0xA);
             break;
         case 0:
-            fn_800A00F8((CamFraSel **) (arg0));
+            fn_800A00F8(&arg0->sel);
             var_r31 = (s32) (0xA);
             break;
         }
@@ -1562,38 +1500,38 @@ s32 fn_8009FCAC(s32 **arg0) {
     return (s32) (var_r31);
 }
 
-s32 fn_8009FDE8(s32 **arg0) {
-    s32 *temp_r30;
+s32 fn_8009FDE8(CamFraSelCtx *arg0) {
+    CamFraSel *temp_r30;
     s32 temp_r0;
     s32 temp_r4_2;
     s32 var_r29;
     s32 var_r3;
-    s8 *temp_r3;
-    s8 *temp_r4;
+    CamFighter *temp_r3;
+    CamFighterLink *temp_r4;
 
-    temp_r30 = (s32 *) (M2C_FIELD(arg0, s8 **, 0));
+    temp_r30 = arg0->sel;
     var_r29 = (s32) (-1);
     fn_8005E41C((u32) (0x2CU));
-    temp_r3 = (s8 *) (fn_8005E41C((u32) (0x1CU)));
-    if (((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
-        temp_r4 = (s8 *) (M2C_FIELD(temp_r3, s8 **, 0x3864));
-        if ((temp_r4 != NULL) && ((u32) M2C_FIELD(temp_r4, u32 *, 0x18) == 0x2CU) && ((temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x9C4), ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x193))) {
+    temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x1CU)));
+    if (((s32) (temp_r3->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+        temp_r4 = temp_r3->link;
+        if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 0x2CU) && ((temp_r0 = temp_r3->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x193))) {
             M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
         }
     }
-    temp_r4_2 = (s32) (*temp_r30);
+    temp_r4_2 = (s32) (temp_r30->flags);
     if ((s32) (temp_r4_2 & 0xC000060F) != 0) {
         var_r3 = (s32) (0);
-        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 0)) {
+        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && (arg0->locked != 0)) {
             var_r3 = (s32) (1);
         }
         switch (var_r3) {                           /* irregular */
         case 1:
-            fn_800A0008((CamFraSel **) (arg0));
+            fn_800A0008(&arg0->sel);
             var_r29 = (s32) (0xA);
             break;
         case 0:
-            fn_800A00F8((CamFraSel **) (arg0));
+            fn_800A00F8(&arg0->sel);
             var_r29 = (s32) (0xA);
             break;
         }
@@ -1601,38 +1539,38 @@ s32 fn_8009FDE8(s32 **arg0) {
     return (s32) (var_r29);
 }
 
-s32 fn_8009FEF8(s32 **arg0) {
-    s32 *temp_r30;
+s32 fn_8009FEF8(CamFraSelCtx *arg0) {
+    CamFraSel *temp_r30;
     s32 temp_r0;
     s32 temp_r4_2;
     s32 var_r29;
     s32 var_r3;
-    s8 *temp_r3;
-    s8 *temp_r4;
+    CamFighter *temp_r3;
+    CamFighterLink *temp_r4;
 
-    temp_r30 = (s32 *) (M2C_FIELD(arg0, s8 **, 0));
+    temp_r30 = arg0->sel;
     var_r29 = (s32) (-1);
     fn_8005E41C((u32) (1U));
-    temp_r3 = (s8 *) (fn_8005E41C((u32) (0x1AU)));
-    if (((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
-        temp_r4 = (s8 *) (M2C_FIELD(temp_r3, s8 **, 0x3864));
-        if ((temp_r4 != NULL) && ((u32) M2C_FIELD(temp_r4, u32 *, 0x18) == 1U) && ((temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x9C4), ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x195))) {
+    temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x1AU)));
+    if (((s32) (temp_r3->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+        temp_r4 = temp_r3->link;
+        if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 1U) && ((temp_r0 = temp_r3->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x195))) {
             M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
         }
     }
-    temp_r4_2 = (s32) (*temp_r30);
+    temp_r4_2 = (s32) (temp_r30->flags);
     if ((s32) (temp_r4_2 & 0xC000060F) != 0) {
         var_r3 = (s32) (0);
-        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 0)) {
+        if (((s32) (temp_r4_2 & 0xA) == 0) && ((s32) (temp_r4_2 & 0x10) != 0) && (arg0->locked != 0)) {
             var_r3 = (s32) (1);
         }
         switch (var_r3) {                           /* irregular */
         case 1:
-            fn_800A0008((CamFraSel **) (arg0));
+            fn_800A0008(&arg0->sel);
             var_r29 = (s32) (0xA);
             break;
         case 0:
-            fn_800A00F8((CamFraSel **) (arg0));
+            fn_800A00F8(&arg0->sel);
             var_r29 = (s32) (0xA);
             break;
         }
@@ -1657,7 +1595,7 @@ void fn_800A01E8(CamFighter **out0, CamFighter **out1) {
     *out1 = NULL;
 }
 
-void fn_800A0310(s8 *arg0, s8 *arg1) {
+void fn_800A0310(CamFighter *arg0, CamFighter *arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x58) = (s32) ((M2C_FIELD(arg0, s32 *, 0x58) | 0x80040000));
     }
@@ -1668,10 +1606,11 @@ void fn_800A0310(s8 *arg0, s8 *arg1) {
 
 #pragma dont_inline on
 void fn_800A033C(s8 *arg0) {
+    CamMatchState *state = (CamMatchState *) arg0;
     s32 val = lbl_80395728.mode;
-    *(s32 *)(arg0 + 0x10C) = val;
+    state->mode = val;
     if (val == 0x1A) {
-        *(s32 *)(arg0 + 0x114) = 0xA;
+        state->unk_114 = 0xA;
     }
 }
 #pragma dont_inline reset
@@ -1701,15 +1640,15 @@ s32 fn_800A0D6C(CamFraEntry *e) {
 }
 
 s32 fn_800A12D4(s32 arg0, s32 arg1) {
-    s32 *temp_r3;
-    s8 *temp_r4;
+    CamFraHandle *temp_r3;
+    CamFraEntry *temp_r4;
 
-    temp_r3 = (s32 *) (fn_800A4DFC((s32) (arg0)));
-    temp_r4 = (s8 *) (M2C_FIELD(temp_r3, s8 **, 8));
-    if ((s32) (M2C_FIELD(temp_r4, s32 *, 0x7C) & 2) == 0) {
+    temp_r3 = (CamFraHandle *) (fn_800A4DFC((s32) (arg0)));
+    temp_r4 = temp_r3->entry;
+    if ((s32) (temp_r4->flags & 2) == 0) {
         return (s32) (0);
     }
-    if ((s32) (M2C_FIELD(temp_r3, s32 *, 0xFC) & 2) != 0) {
+    if ((s32) (temp_r3->flags & 2) != 0) {
         return (s32) (0);
     }
     fn_80075B5C((s8 *) (temp_r4), (s32) (arg1));
@@ -1717,23 +1656,24 @@ s32 fn_800A12D4(s32 arg0, s32 arg1) {
 }
 
 void fn_800A1344(s32 arg0, s32 arg1) {
-    fn_80182BB4((s32) (M2C_FIELD(M2C_FIELD(fn_800A4DFC((s32) (arg0)), s8 **, 8), s32 *, 0x377C)), (s32) (-1), (s32) (0), (s32) (arg1));
+    CamFraHandle *handle = (CamFraHandle *) fn_800A4DFC(arg0);
+    fn_80182BB4(handle->entry->unk_377C, -1, 0, arg1);
 }
 
 #pragma dont_inline on
 s32 fn_800A11B8(s32 arg0, s32 arg1) {
     SK_fn_800A11B8_8 sp8;
-    S_fn_800A11B8_temp_r3 *temp_r3;
-    S_fn_800A11B8_temp_r4 *temp_r4;
+    CamFraHandle *temp_r3;
+    CamFraEntry *temp_r4;
 
-    temp_r3 = (S_fn_800A11B8_temp_r3 *) (fn_800A4DFC((s32) (arg0)));
-    temp_r4 = (S_fn_800A11B8_temp_r4 *) (temp_r3->f_8);
-    if ((s32) (temp_r4->f_7C & 2) == 0) {
+    temp_r3 = (CamFraHandle *) (fn_800A4DFC((s32) (arg0)));
+    temp_r4 = temp_r3->entry;
+    if ((s32) (temp_r4->flags & 2) == 0) {
         return (s32) (0);
     }
-    fn_800A5008((s32) (&sp8), (s32) (temp_r4->f_18));
-    fn_80074FF4((s8 *) (temp_r3->f_8), (s32) (arg1));
-    temp_r3->f_FC = (s32) (temp_r3->f_FC | 2);
+    fn_800A5008((s32) (&sp8), (s32) (temp_r4->id));
+    fn_80074FF4((s8 *) (temp_r3->entry), (s32) (arg1));
+    temp_r3->flags = (s32) (temp_r3->flags | 2);
     return (s32) (1);
 }
 #pragma dont_inline reset
@@ -1741,24 +1681,24 @@ s32 fn_800A11B8(s32 arg0, s32 arg1) {
 #pragma dont_inline on
 s32 fn_800A1234(s32 arg0, s32 arg1) {
     SK_fn_800A1234_8 sp8;
-    S_fn_800A1234_temp_r3 *temp_r3;
-    S_fn_800A1234_temp_r4 *temp_r4;
+    CamFraHandle *temp_r3;
+    CamFraEntry *temp_r4;
 
-    temp_r3 = (S_fn_800A1234_temp_r3 *) (fn_800A4DFC((s32) (arg0)));
-    temp_r4 = (S_fn_800A1234_temp_r4 *) (temp_r3->f_8);
-    if ((s32) (temp_r4->f_7C & 2) == 0) {
+    temp_r3 = (CamFraHandle *) (fn_800A4DFC((s32) (arg0)));
+    temp_r4 = temp_r3->entry;
+    if ((s32) (temp_r4->flags & 2) == 0) {
         return (s32) (0);
     }
-    fn_800A5008((s32) (&sp8), (s32) (temp_r4->f_18));
-    fn_80075850((s32) (temp_r3->f_8), (s32) (&sp8), (s32) (arg1));
-    temp_r3->f_F4 = (s32) fn_8005CF48(60.0f, lbl_8049F578[1]);
-    temp_r3->f_FC = (s32) (temp_r3->f_FC & 0xFFFFFFEF);
+    fn_800A5008((s32) (&sp8), (s32) (temp_r4->id));
+    fn_80075850((s32) (temp_r3->entry), (s32) (&sp8), (s32) (arg1));
+    temp_r3->timer = (s32) fn_8005CF48(60.0f, lbl_8049F578[1]);
+    temp_r3->flags = (s32) (temp_r3->flags & 0xFFFFFFEF);
     return (s32) (1);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8009E7C4(S_fn_8009E7C4_arg0 *arg0) {
+s32 fn_8009E7C4(CamFraStep *arg0) {
     CamFighter *sp14;
     CamFighter *sp10;
     CamFighter *spC;
@@ -1785,17 +1725,17 @@ s32 fn_8009E7C4(S_fn_8009E7C4_arg0 *arg0) {
         var_r3 = (s32) (1);
     }
     if (var_r3 != 0) {
-        fn_800A0310((s8 *) (sp14), (s8 *) (sp10));
-        fn_800A0310((s8 *) (spC), (s8 *) (sp8));
+        fn_800A0310(sp14, sp10);
+        fn_800A0310(spC, sp8);
         var_r31 = (s32) (7);
-        arg0->f_10 = 0x22;
+        arg0->next = 0x22;
     }
     return (s32) (var_r31);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8009EFD0(S_fn_8009EFD0_arg0 *arg0) {
+s32 fn_8009EFD0(CamFraStep *arg0) {
     CamFighter *sp14;
     CamFighter *sp10;
     CamFighter *spC;
@@ -1822,17 +1762,17 @@ s32 fn_8009EFD0(S_fn_8009EFD0_arg0 *arg0) {
         var_r3 = (s32) (1);
     }
     if (var_r3 != 0) {
-        fn_800A0310((s8 *) (sp14), (s8 *) (sp10));
-        fn_800A0310((s8 *) (spC), (s8 *) (sp8));
+        fn_800A0310(sp14, sp10);
+        fn_800A0310(spC, sp8);
         var_r31 = (s32) (7);
-        arg0->f_10 = 0x28;
+        arg0->next = 0x28;
     }
     return (s32) (var_r31);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8009F0EC(S_fn_8009F0EC_arg0 *arg0) {
+s32 fn_8009F0EC(CamFraStep *arg0) {
     CamFighter *sp14;
     CamFighter *sp10;
     CamFighter *spC;
@@ -1853,17 +1793,17 @@ s32 fn_8009F0EC(S_fn_8009F0EC_arg0 *arg0) {
         var_r3 = (s32) (1);
     }
     if (var_r3 != 0) {
-        fn_800A0310((s8 *) (sp14), (s8 *) (sp10));
-        fn_800A0310((s8 *) (spC), (s8 *) (sp8));
+        fn_800A0310(sp14, sp10);
+        fn_800A0310(spC, sp8);
         var_r31 = (s32) (7);
-        arg0->f_10 = 0x29;
+        arg0->next = 0x29;
     }
     return (s32) (var_r31);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8009EC0C(S_fn_8009EC0C_arg0 *arg0) {
+s32 fn_8009EC0C(CamFraStep *arg0) {
 
     CamFighter *sp14;
     CamFighter *sp10;
@@ -1893,17 +1833,17 @@ s32 fn_8009EC0C(S_fn_8009EC0C_arg0 *arg0) {
     if (var_r3 != 0) {
         fn_80096D38((s32) (sp10->unk_3774));
         lbl_80390580.state->unk_70 = (0);
-        fn_800A0310((s8 *) (sp14), (s8 *) (sp10));
-        fn_800A0310((s8 *) (spC), (s8 *) (sp8));
+        fn_800A0310(sp14, sp10);
+        fn_800A0310(spC, sp8);
         var_r31 = (s32) (7);
-        arg0->f_10 = 0x25;
+        arg0->next = 0x25;
     }
     return (s32) (var_r31);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8009ED58(S_fn_8009ED58_arg0 *arg0) {
+s32 fn_8009ED58(CamFraStep *arg0) {
 
     CamFighter *sp14;
     CamFighter *sp10;
@@ -1933,10 +1873,10 @@ s32 fn_8009ED58(S_fn_8009ED58_arg0 *arg0) {
         var_r3 = (s32) (1);
     }
     if (var_r3 != 0) {
-        fn_800A0310((s8 *) (sp14), (s8 *) (sp10));
-        fn_800A0310((s8 *) (spC), (s8 *) (sp8));
+        fn_800A0310(sp14, sp10);
+        fn_800A0310(spC, sp8);
         var_r31 = (s32) (7);
-        arg0->f_10 = 0x26;
+        arg0->next = 0x26;
     }
     return (s32) (var_r31);
 }
@@ -1944,11 +1884,11 @@ s32 fn_8009ED58(S_fn_8009ED58_arg0 *arg0) {
 
 #pragma dont_inline on
 #pragma peephole on
-s32 fn_8009EEA4(S_fn_8009EEA4_arg0 *arg0) {
-    s32 *sp10;
-    s32 *spC;
+s32 fn_8009EEA4(CamFraStep *arg0) {
+    CamFighter *sp10;
+    CamFighter *spC;
     SK_fn_8009EEA4_14 sp14;
-    s32 *sp8;
+    CamFighter *sp8;
     s32 temp_r0_2;
     s32 temp_r0;
     s32 var_r30;
@@ -1958,36 +1898,36 @@ s32 fn_8009EEA4(S_fn_8009EEA4_arg0 *arg0) {
     var_r29 = (s32) (0);
     fn_800A01E8((CamFighter **) (&sp14), (CamFighter **) (&sp10));
     fn_800A0240((CamFighter **) (&spC), (CamFighter **) (&sp8));
-    switch (arg0->f_C) {                              /* irregular */
+    switch (arg0->sub) {                              /* irregular */
     case 0x0:
-        if ((s32) M2C_FIELD(sp14.f_0, s32 *, 0x140) == 0x249) {
-            arg0->f_14 = 0;
-            arg0->f_C = (s32) (1 + arg0->f_C);
+        if ((s32) sp14.f_0->action == 0x249) {
+            arg0->timer = 0;
+            arg0->sub = (s32) (1 + arg0->sub);
         }
         break;
     case 0x1:
-        temp_r0 = (s32) (1 + arg0->f_14);
-        arg0->f_14 = temp_r0;
+        temp_r0 = (s32) (1 + arg0->timer);
+        arg0->timer = temp_r0;
         if (0x14 < temp_r0) {
             fn_800602FC((s8 *) (sp10), (s8 *) (spC));
-            arg0->f_C = (s32) (arg0->f_C + 1);
+            arg0->sub = (s32) (arg0->sub + 1);
         }
         break;
     case 0x2:
-        temp_r0_2 = (s32) (1 + arg0->f_14);
-        arg0->f_14 = temp_r0_2;
+        temp_r0_2 = (s32) (1 + arg0->timer);
+        arg0->timer = temp_r0_2;
         if (0x3C < temp_r0_2) {
             var_r29 = (s32) (1);
         }
         break;
     }
     if (var_r29 != 0) {
-        fn_80096D38((s32) (M2C_FIELD(sp10, s32 *, 0x3774)));
+        fn_80096D38((s32) (sp10->unk_3774));
         lbl_80390580.state->unk_70 = (0);
-        fn_800A0310((s8 *) (sp14.f_0), (s8 *) (sp10));
-        fn_800A0310((s8 *) (spC), (s8 *) (sp8));
+        fn_800A0310(sp14.f_0, sp10);
+        fn_800A0310(spC, sp8);
         var_r30 = (s32) (7);
-        arg0->f_10 = 0x27;
+        arg0->next = 0x27;
     }
     return (s32) (var_r30);
 }
@@ -2007,11 +1947,11 @@ s32 fn_800A0D24(CamFraEntry *arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8009F1BC(S_fn_8009F1BC_arg0 *arg0) {
-    s32 *sp10;
+s32 fn_8009F1BC(CamFraStep *arg0) {
+    CamFighter *sp10;
     SK_fn_8009F1BC_14 sp14;
-    s32 *spC;
-    s32 *sp8;
+    CamFighter *spC;
+    CamFighter *sp8;
     s32 var_r31;
     s32 var_r30;
 
@@ -2019,25 +1959,25 @@ s32 fn_8009F1BC(S_fn_8009F1BC_arg0 *arg0) {
     fn_800A01E8((CamFighter **) (&sp14), (CamFighter **) (&sp10));
     fn_800A0240((CamFighter **) (&spC), (CamFighter **) (&sp8));
     var_r30 = (s32) (fn_8008CCC8());
-    if ((s32) (M2C_FIELD(sp14.f_0, s32 *, 0xB94) & 1) != 0) {
-        M2C_FIELD(sp14.f_0, s32 *, 0x74) = (s32) ((M2C_FIELD(sp14.f_0, s32 *, 0x74) & 0xFBFFFFFF));
+    if ((s32) (sp14.f_0->unk_B94 & 1) != 0) {
+        sp14.f_0->unk_74 = (s32) ((sp14.f_0->unk_74 & 0xFBFFFFFF));
     } else {
-        M2C_FIELD(sp14.f_0, s32 *, 0x74) = (s32) ((M2C_FIELD(sp14.f_0, s32 *, 0x74) | 0x04000000));
+        sp14.f_0->unk_74 = (s32) ((sp14.f_0->unk_74 | 0x04000000));
     }
-    if (((s32) M2C_FIELD(sp14.f_0, s32 *, 0x44) != (s32) M2C_FIELD(sp14.f_0, s32 *, 0x40)) || ((s32) M2C_FIELD(spC, s32 *, 0x44) != (s32) M2C_FIELD(spC, s32 *, 0x40))) {
-        M2C_FIELD(sp14.f_0, s32 *, 0x74) = (s32) ((M2C_FIELD(sp14.f_0, s32 *, 0x74) | 0x04000000));
+    if (((s32) sp14.f_0->unk_44 != (s32) sp14.f_0->unk_40) || ((s32) spC->unk_44 != (s32) spC->unk_40)) {
+        sp14.f_0->unk_74 = (s32) ((sp14.f_0->unk_74 | 0x04000000));
     }
-    if ((s32) M2C_FIELD(sp14.f_0, s32 *, 0x140) == 0x1D0) {
-        arg0->f_C = 1;
+    if ((s32) sp14.f_0->action == 0x1D0) {
+        arg0->sub = 1;
     }
-    if (((s32) arg0->f_C == 1) && ((fn_8005E7D4((s32) (0), (s32) (1)) == 0) || ((s32) (M2C_FIELD(sp10, s32 *, 0x50) & 0x8000) == 0))) {
+    if (((s32) arg0->sub == 1) && ((fn_8005E7D4((s32) (0), (s32) (1)) == 0) || ((s32) (sp10->unk_50 & 0x8000) == 0))) {
         var_r30 = (s32) (1);
     }
     if (var_r30 != 0) {
-        fn_800A0310((s8 *) (sp14.f_0), (s8 *) (sp10));
-        fn_800A0310((s8 *) (spC), (s8 *) (sp8));
+        fn_800A0310(sp14.f_0, sp10);
+        fn_800A0310(spC, sp8);
         var_r31 = (s32) (7);
-        arg0->f_10 = -1;
+        arg0->next = -1;
     }
     return (s32) (var_r31);
 }
@@ -2046,16 +1986,16 @@ s32 fn_8009F1BC(S_fn_8009F1BC_arg0 *arg0) {
 #pragma dont_inline on
 s32 fn_8009A7E4(s32 arg0) {
     s32 i_ctr;
-    S_fn_8009A7E4_temp_r6 *temp_r6;
+    CamVoiceSlot *temp_r6;
 
     if (arg0 == 0) {
         return (s32) (0);
     }
     for (i_ctr = 0; i_ctr < 0x40; i_ctr++) {
-        temp_r6 = (S_fn_8009A7E4_temp_r6 *) ((s8 *) &lbl_803A19E8 + (i_ctr * 8));
-        if ((s32) temp_r6->f_0 == 0) {
-            temp_r6->f_0 = arg0;
-            temp_r6->f_4 = 0;
+        temp_r6 = &lbl_803A19E8[i_ctr];
+        if (temp_r6->voice == NULL) {
+            temp_r6->voice = (CamVoice *) arg0;
+            temp_r6->age = 0;
             return (s32) (1);
         }
     }
@@ -2104,35 +2044,35 @@ void fn_8009B05C(s32 arg0) {
 void fn_800A1040(s32 arg0) {
     SK_fn_800A1040_28 sp28;
     SK_fn_800A1040_8 sp8;
-    S_fn_800A1040_temp_r3 *temp_r3;
-    S_fn_800A1040_temp_r4 *temp_r4;
+    CamFraHandle *temp_r3;
+    CamFraEntry *temp_r4;
 
-    temp_r3 = (S_fn_800A1040_temp_r3 *) (fn_800A4DFC((s32) (arg0)));
-    temp_r4 = (S_fn_800A1040_temp_r4 *) (temp_r3->f_8);
-    if ((s32) (temp_r4->f_7C & 2) != 0) {
-        fn_800A5008((s32) (&sp28), (s32) (temp_r4->f_18));
-        if (((s32) (temp_r3->f_FC & 2) != 0) && (fn_800753E4((s8 *) (temp_r3->f_8), (s32) (&sp28), (s8 *) (NULL), (s32) (0)) == 0)) {
-            temp_r3->f_FC = (s32) (temp_r3->f_FC & 0xFFFFFFFD);
+    temp_r3 = (CamFraHandle *) (fn_800A4DFC((s32) (arg0)));
+    temp_r4 = temp_r3->entry;
+    if ((s32) (temp_r4->flags & 2) != 0) {
+        fn_800A5008((s32) (&sp28), (s32) (temp_r4->id));
+        if (((s32) (temp_r3->flags & 2) != 0) && (fn_800753E4((s8 *) (temp_r3->entry), (s32) (&sp28), (s8 *) (NULL), (s32) (0)) == 0)) {
+            temp_r3->flags = (s32) (temp_r3->flags & 0xFFFFFFFD);
         }
-        if ((s32) (temp_r3->f_FC & 0x20) == 0) {
-            if (temp_r3->f_F4 >= 0) {
-                temp_r3->f_F4 = (s32) (temp_r3->f_F4 - 1);
+        if ((s32) (temp_r3->flags & 0x20) == 0) {
+            if (temp_r3->timer >= 0) {
+                temp_r3->timer = (s32) (temp_r3->timer - 1);
                 return;
             }
-            if ((s32) (temp_r3->f_FC & 0x10) != 0) {
-                fn_80075A30((s8 *) (temp_r3->f_8), (s32) (&sp28));
-                temp_r3->f_F4 = (s32) fn_8005CF48(60.0f, lbl_8049F578[1]);
-                temp_r3->f_FC = (s32) (temp_r3->f_FC & 0xFFFFFFEF);
+            if ((s32) (temp_r3->flags & 0x10) != 0) {
+                fn_80075A30((s8 *) (temp_r3->entry), (s32) (&sp28));
+                temp_r3->timer = (s32) fn_8005CF48(60.0f, lbl_8049F578[1]);
+                temp_r3->flags = (s32) (temp_r3->flags & 0xFFFFFFEF);
                 return;
             }
-            if (temp_r3->f_F8 >= 0xB) {
-                sprintf((char *) &sp8, (const char *) &lbl_8034CD6C, M2C_FIELD(&lbl_8034B178, s32 *, 0x2C), temp_r3->f_F8 - 0xB);
+            if (temp_r3->index >= 0xB) {
+                sprintf((char *) &sp8, (const char *) &lbl_8034CD6C, lbl_8034B178[11], temp_r3->index - 0xB);
             } else {
-                sprintf((char *) &sp8, (const char *) &lbl_8034CD6C + 7, *(s32 *)((s8 *) &lbl_8034B178 + (temp_r3->f_F8 * 4)), temp_r3->f_F8);
+                sprintf((char *) &sp8, (const char *) &lbl_8034CD6C + 7, lbl_8034B178[temp_r3->index], temp_r3->index);
             }
-            fn_80075858((s8 *) (temp_r3->f_8), (s32) (&sp28), (u8 *) (&sp8), (s32) (0));
-            temp_r3->f_F4 = 2;
-            temp_r3->f_FC = (s32) (temp_r3->f_FC | 0x10);
+            fn_80075858((s8 *) (temp_r3->entry), (s32) (&sp28), (u8 *) (&sp8), (s32) (0));
+            temp_r3->timer = 2;
+            temp_r3->flags = (s32) (temp_r3->flags | 0x10);
         }
     }
 }
@@ -2215,19 +2155,19 @@ s32 * fn_8009A2E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma dont_inline on
 #pragma opt_common_subs off
-s32 fn_8009D3F4(S_fn_8009D3F4_arg0 *arg0) {
+s32 fn_8009D3F4(CamFraStep *arg0) {
     SK_fn_8009D3F4_C spC;
-    s32 *sp8;
+    CamFighter *sp8;
     s32 var_r31;
     s32 r;
 
     var_r31 = (s32) (-1);
     fn_800A01E8((CamFighter **) (&spC), (CamFighter **) (&sp8));
     r = (s32) (fn_8008CCC8());
-    if ((((u32) (M2C_FIELD(spC.f_0, s32 *, 0x140) - 0x190) <= 2U) || (r != 0)) && ((s32) (M2C_FIELD(spC.f_0, s32 *, 0x50) & 0x20000000) == 0)) {
-        fn_800A0310((s8 *) (spC.f_0), (s8 *) (sp8));
+    if ((((u32) (spC.f_0->action - 0x190) <= 2U) || (r != 0)) && ((s32) (spC.f_0->unk_50 & 0x20000000) == 0)) {
+        fn_800A0310(spC.f_0, sp8);
         var_r31 = (s32) (7);
-        arg0->f_10 = 4;
+        arg0->next = 4;
     }
     return (s32) (var_r31);
 }
@@ -2236,28 +2176,28 @@ s32 fn_8009D3F4(S_fn_8009D3F4_arg0 *arg0) {
 
 #pragma dont_inline on
 #pragma opt_common_subs off
-s32 fn_8009D2A8(S_fn_8009D2A8_arg0 *arg0) {
+s32 fn_8009D2A8(CamFraStep *arg0) {
     SK_fn_8009D2A8_C spC;
-    s32 *sp8;
+    CamFighter *sp8;
     s32 temp_r3;
     s32 var_r31;
 
     var_r31 = (s32) (-1);
     fn_800A01E8((CamFighter **) (&spC), (CamFighter **) (&sp8));
     temp_r3 = (s32) (fn_8008CCC8());
-    switch ((arg0->f_C)) {                              /* irregular */
+    switch ((arg0->sub)) {                              /* irregular */
     case 0x0:
-        if (((u32) (M2C_FIELD(spC.f_0, s32 *, 0x140) - 0xB0) <= 0xFU) || (temp_r3 != 0)) {
-            arg0->f_C = (s32) (arg0->f_C + 1);
+        if (((u32) (spC.f_0->action - 0xB0) <= 0xFU) || (temp_r3 != 0)) {
+            arg0->sub = (s32) (arg0->sub + 1);
             fn_80099F64((s32) (0x7D9));
         }
         break;
     case 0x1: {
-        s32 *p = spC.f_0;
-        if (((u32) (M2C_FIELD(p, s32 *, 0x140) - 0xA0) <= 0xFU) || (temp_r3 != 0)) {
-            fn_800A0310((s8 *) (p), (s8 *) (sp8));
+        CamFighter *p = spC.f_0;
+        if (((u32) (p->action - 0xA0) <= 0xFU) || (temp_r3 != 0)) {
+            fn_800A0310(p, sp8);
             var_r31 = (s32) (7);
-            arg0->f_10 = 2;
+            arg0->next = 2;
         }
         break;
     }
@@ -2269,28 +2209,28 @@ s32 fn_8009D2A8(S_fn_8009D2A8_arg0 *arg0) {
 
 #pragma dont_inline on
 #pragma opt_common_subs off
-s32 fn_8009D76C(S_fn_8009D76C_arg0 *arg0) {
+s32 fn_8009D76C(CamFraStep *arg0) {
     SK_fn_8009D76C_C spC;
-    s32 *sp8;
+    CamFighter *sp8;
     s32 temp_r3;
     s32 var_r31;
 
     var_r31 = (s32) (-1);
     fn_800A01E8((CamFighter **) (&spC), (CamFighter **) (&sp8));
     temp_r3 = (s32) (fn_8008CCC8());
-    switch ((arg0->f_C)) {                              /* irregular */
+    switch ((arg0->sub)) {                              /* irregular */
     case 0x0:
-        if (((s32) (M2C_FIELD(spC.f_0, s32 *, 0x50) & 0x20) != 0) || (temp_r3 != 0)) {
-            arg0->f_C = (s32) (arg0->f_C + 1);
+        if (((s32) (spC.f_0->unk_50 & 0x20) != 0) || (temp_r3 != 0)) {
+            arg0->sub = (s32) (arg0->sub + 1);
             fn_80099F64((s32) (0x7D9));
         }
         break;
     case 0x1: {
-        s32 *p = spC.f_0;
-        if (((M2C_FIELD(p, s32 *, 0x140)) == 0x1C3) || ((M2C_FIELD(p, s32 *, 0x140)) == 0x1C4) || (temp_r3 != 0)) {
-            fn_800A0310((s8 *) (p), (s8 *) (sp8));
+        CamFighter *p = spC.f_0;
+        if (((p->action) == 0x1C3) || ((p->action) == 0x1C4) || (temp_r3 != 0)) {
+            fn_800A0310(p, sp8);
             var_r31 = (s32) (7);
-            arg0->f_10 = 9;
+            arg0->next = 9;
         }
         break;
     }
@@ -2317,46 +2257,46 @@ void fn_8009A4D4(f32 farg0, s32 arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_8009D614(S_fn_8009D614_arg0 *arg0) {
-    SK_fn_8009D614_C spC;
-    s32 *sp8;
+s32 fn_8009D614(CamFraStep *arg0) {
+    CamFighter *spC;
+    CamFighter *sp8;
     s32 var_r29;
     s32 var_r31;
 
     var_r31 = (s32) (-1);
     var_r29 = (s32) (0);
-    fn_800A01E8((CamFighter **) (&spC), (CamFighter **) (&sp8));
-    if ((s32) (M2C_FIELD(spC.f_0, s32 *, 0x58) & 0x40000) == 0) {
+    fn_800A01E8(&spC, &sp8);
+    if ((s32) (spC->status & 0x40000) == 0) {
         var_r29 = (s32) (fn_8008CCC8());
     }
-    switch (arg0->f_C) {                              /* irregular */
+    switch (arg0->sub) {                              /* irregular */
     case 0x0:
-        if (((s32) (M2C_FIELD(spC.f_0, s32 *, 0x50) & 0x20) != 0) || (var_r29 != 0)) {
-            arg0->f_C++;
+        if (((s32) (spC->unk_50 & 0x20) != 0) || (var_r29 != 0)) {
+            arg0->sub++;
             fn_80099F64((s32) (0x7D9));
         }
         break;
     case 0x1:
-        if ((var_r29 != 0) || ((s32) (arg0->f_14 & 0x20) == 0)) {
-            fn_800A0310((s8 *) (spC.f_0), (s8 *) (sp8));
+        if ((var_r29 != 0) || ((s32) (arg0->timer & 0x20) == 0)) {
+            fn_800A0310(spC, sp8);
             var_r31 = (s32) (7);
-            arg0->f_10 = 8;
+            arg0->next = 8;
         }
         break;
     case 0xA:
-        if ((s32) (M2C_FIELD(sp8, s32 *, 0x50) & 0x20) != 0) {
-            M2C_FIELD(sp8, s32 *, 0x58) = (s32) ((M2C_FIELD(sp8, s32 *, 0x58) | 0x80040000));
-            arg0->f_C = (s32) (arg0->f_C + 1);
+        if ((s32) (sp8->unk_50 & 0x20) != 0) {
+            sp8->status = (s32) ((sp8->status | 0x80040000));
+            arg0->sub = (s32) (arg0->sub + 1);
         }
         break;
     case 0xB:
-        if ((s32) (M2C_FIELD(sp8, s32 *, 0x50) & 0x20) == 0) {
-            M2C_FIELD(sp8, s32 *, 0x58) = (s32) ((M2C_FIELD(sp8, s32 *, 0x58) | 0x80040000));
-            arg0->f_C = 0;
+        if ((s32) (sp8->unk_50 & 0x20) == 0) {
+            sp8->status = (s32) ((sp8->status | 0x80040000));
+            arg0->sub = 0;
         }
         break;
     }
-    arg0->f_14 = (s32) M2C_FIELD(spC.f_0, s32 *, 0x50);
+    arg0->timer = (s32) spC->unk_50;
     return (s32) (var_r31);
 }
 #pragma dont_inline reset
@@ -2407,8 +2347,8 @@ void fn_800A06C4(s32 arg0) {
 
     if (arg0 == 0) {
         memset(p, 0, 0x48);
-        M2C_FIELD(p, s32 *, 0) = (s32) (1);
-        M2C_FIELD(p, s32 *, 8) = (s32) (0);
+        M2C_FIELD(p, s32 *, 0x0) = (s32) (1);
+        M2C_FIELD(p, s32 *, 0x8) = (s32) (0);
         M2C_FIELD(p, s32 *, 0xC) = (s32) (1);
         M2C_FIELD(p, s32 *, 0x10) = (s32) (1);
         M2C_FIELD(p, s32 *, 0x14) = (s32) (1);
@@ -2500,7 +2440,7 @@ s32 fn_8009D9EC(CamFraStep *step) {
         }
     } else if (b->unk_161C >= lbl_8049F560[0]) {
     apply:
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 10;
     }
@@ -2603,19 +2543,19 @@ s32 fn_8009E414(CamFraStep *step) {
         a->status &= 0x7FFCFFFF;
         break;
     case 2:
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x1C;
         break;
     }
     if (step->sub == 1 && fn_8007F21C(b, 1) == 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 6;
         step->unk_8 = 0x1B;
         step->sub = 4;
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x1C;
     }
@@ -2645,7 +2585,7 @@ s32 fn_8009D838(CamFraStep *step) {
             }
         } else if ((u32)(a->action - 0x1AA) <= 1 || a->action == 0x1A4 || a->action == 0x1A6 || a->action == 0x1A8) {
         apply:
-            fn_800A0310((s8 *)a, (s8 *)b);
+            fn_800A0310(a, b);
             ret = 7;
             step->next = 0xB;
         }
@@ -2771,8 +2711,8 @@ s32 fn_8009EA94(CamFraStep *step) {
     if (skip != 0) {
         fn_80096D38(b->unk_3774);
         lbl_80390580.state->unk_70 = 0;
-        fn_800A0310((s8 *)a, (s8 *)b);
-        fn_800A0310((s8 *)c, (s8 *)d);
+        fn_800A0310(a, b);
+        fn_800A0310(c, d);
         ret = 7;
         step->next = 0x24;
     }
@@ -2800,8 +2740,8 @@ s32 fn_8009E8E0(CamFraStep *step) {
         }
         if (a->action == 0x241 || a->action == 0x243 || a->action == 0x245 || a->action == 0x247) {
             step->timer = 0;
-            fn_800A0310((s8 *)a, (s8 *)b);
-            fn_800A0310((s8 *)c, (s8 *)d);
+            fn_800A0310(a, b);
+            fn_800A0310(c, d);
             step->sub++;
         }
         break;
@@ -2818,8 +2758,8 @@ s32 fn_8009E8E0(CamFraStep *step) {
         lbl_80390580.state->unk_70 = 0;
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
-        fn_800A0310((s8 *)c, (s8 *)d);
+        fn_800A0310(a, b);
+        fn_800A0310(c, d);
         ret = 7;
         step->next = 0x23;
     }
@@ -2858,20 +2798,20 @@ s32 fn_8009E240(CamFraStep *step) {
         }
         break;
     case 2:
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x1A;
         break;
     }
     if (step->sub == 1 && fn_8007F21C(b, 1) == 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 6;
         step->unk_8 = 0x19;
         step->sub = 4;
         step->unk_18 = 0;
     }
     if (skip != 0) {
-        fn_800A0310((s8 *)a, (s8 *)b);
+        fn_800A0310(a, b);
         ret = 7;
         step->next = 0x1A;
     }
@@ -3013,7 +2953,7 @@ s32 fn_8009D080(CamFraStep *step) {
         break;
     case 7:
         if ((a->unk_50 & 0x200) || skip != 0) {
-            fn_800A0310((s8 *)a, (s8 *)b);
+            fn_800A0310(a, b);
             ret = 7;
             step->next = 1;
         }

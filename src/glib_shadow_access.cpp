@@ -4,6 +4,7 @@
 #include "glib_shadow.h"
 #include "glib_camera.h"
 #include "glib_physics.h"
+#include "gauge_types.h"
 
 extern "C" {
 
@@ -41,7 +42,7 @@ s32 fn_8003D500(s32 arg0, s32 arg1);
 s32 * fn_8003D540(void);
 s32 fn_8003D544(s32 arg0);
 void fn_8003D578(s32 arg0);
-s32 fn_8003D57C(s8 *arg0, f32 farg0, f32 farg1);
+GaugeSize *fn_8003D57C(GaugeSize *arg0, f32 farg0, f32 farg1);
 void fn_8003D588(void);
 s32 fn_8003D58C(s8 *arg0);
 void fn_8003D594(s32 arg0, s32 arg1);
@@ -142,10 +143,10 @@ s32 fn_8003D544(s32 arg0) {
 void fn_8003D578(s32 arg0) {
 }
 
-s32 fn_8003D57C(s8 *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0) = farg0;
-    M2C_FIELD(arg0, f32 *, 4) = farg1;
-    return (s32) (arg0);
+GaugeSize *fn_8003D57C(GaugeSize *arg0, f32 farg0, f32 farg1) {
+    arg0->width = farg0;
+    arg0->height = farg1;
+    return arg0;
 }
 
 void fn_8003D588(void) {

@@ -21,4 +21,15 @@ struct NetProfile {
     u8 signature[0x10];
 };
 
+// Cabecera del registro de combate DMV6 (0x58).
+struct NetReplayHeader {
+    u32 magic;
+    s32 type, id, unk_C;
+    s32 stat[4];
+    s32 score, initialScore, frame;
+    u8 signature[16];
+    char timestamp[16];
+    s32 rank;
+    s32 charaId[2];
+};
 #endif

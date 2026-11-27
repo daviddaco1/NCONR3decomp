@@ -19,16 +19,21 @@ struct CamFighterLink {
 
 struct CamFighter {
     u32 flags;
-    u8 pad_4[0x4C];
+    u8 pad_4[0x3C];
+    s32 unk_40;
+    s32 unk_44;
+    u8 pad_48[0x8];
     u32 unk_50;
     u32 unk_54;
     u32 status;
     u32 unk_5C;
     u8 pad_60[0x4];
     u32 unk_64;
-    u8 pad_68[0x4];
+    u32 unk_68;
     u32 unk_6C;
-    u8 pad_70[0x50];
+    u8 pad_70[0x4];
+    u32 unk_74;
+    u8 pad_78[0x48];
     u32 unk_C0;
     u8 pad_C4[0x54];
     s32 unk_118;
