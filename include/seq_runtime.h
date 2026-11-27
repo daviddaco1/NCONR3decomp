@@ -37,9 +37,11 @@ struct SeqVmFrame {
     };
 };
 
+/* Resource descriptor returned by fn_80186C78 (same layout as ModelResource) */
 typedef struct SeqVmResource {
     u32 flags;
-    u8 pad_4[0x58];
+    u8 pad_4[0x18];
+    char name[0x40];
     struct SeqVmProgram *script;
 } SeqVmResource;
 

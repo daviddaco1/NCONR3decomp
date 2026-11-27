@@ -1338,10 +1338,10 @@ s32 fn_8009F908(CamFraSelCtx *arg0) {
     var_r31 = (s32) (-1);
     temp_r29 = (CamFighter *) (fn_8005E41C((u32) (1U)));
     temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x18U)));
-    if (((s32) (temp_r3->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+    if (((s32) (temp_r3->flags & 0x1000) != 0) && (arg0->locked == 0)) {
         temp_r4 = temp_r3->link;
         if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 1U) && ((temp_r0 = temp_r3->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x194))) {
-            M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
+            arg0->locked = 1;
         }
     }
     if (((s32) (temp_r29->flags & 0x1000) != 0) && (arg0->locked == 0)) {
@@ -1381,10 +1381,10 @@ s32 fn_8009FA44(CamFraSelCtx *arg0) {
     var_r29 = (s32) (-1);
     fn_8005E41C((u32) (7U));
     temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x19U)));
-    if (((s32) (temp_r3->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+    if (((s32) (temp_r3->flags & 0x1000) != 0) && (arg0->locked == 0)) {
         temp_r4 = temp_r3->link;
         if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 7U) && ((temp_r0 = temp_r3->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x193))) {
-            M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
+            arg0->locked = 1;
         }
     }
     temp_r4_2 = (s32) (temp_r30->flags);
@@ -1423,10 +1423,10 @@ s32 fn_8009FB54(CamFraSelCtx *arg0) {
     temp_r28 = (CamFighter *) (fn_8005E41C((u32) (2U)));
     temp_r29 = (CamFighter *) (fn_8005E41C((u32) (0x1BU)));
     temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x2CU)));
-    if (((s32) (temp_r29->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+    if (((s32) (temp_r29->flags & 0x1000) != 0) && (arg0->locked == 0)) {
         temp_r4 = temp_r29->link;
         if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 2U) && ((temp_r0 = temp_r29->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x193))) {
-            M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
+            arg0->locked = 1;
         }
     }
     if ((((s32) (temp_r28->flags & 0x1000) != 0) || ((s32) (temp_r3->flags & 0x1000) != 0)) && (arg0->locked == 0)) {
@@ -1513,10 +1513,10 @@ s32 fn_8009FDE8(CamFraSelCtx *arg0) {
     var_r29 = (s32) (-1);
     fn_8005E41C((u32) (0x2CU));
     temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x1CU)));
-    if (((s32) (temp_r3->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+    if (((s32) (temp_r3->flags & 0x1000) != 0) && (arg0->locked == 0)) {
         temp_r4 = temp_r3->link;
         if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 0x2CU) && ((temp_r0 = temp_r3->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x193))) {
-            M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
+            arg0->locked = 1;
         }
     }
     temp_r4_2 = (s32) (temp_r30->flags);
@@ -1552,10 +1552,10 @@ s32 fn_8009FEF8(CamFraSelCtx *arg0) {
     var_r29 = (s32) (-1);
     fn_8005E41C((u32) (1U));
     temp_r3 = (CamFighter *) (fn_8005E41C((u32) (0x1AU)));
-    if (((s32) (temp_r3->flags & 0x1000) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x14) == 0)) {
+    if (((s32) (temp_r3->flags & 0x1000) != 0) && (arg0->locked == 0)) {
         temp_r4 = temp_r3->link;
         if ((temp_r4 != NULL) && ((u32) temp_r4->kind == 1U) && ((temp_r0 = temp_r3->unk_9C4, ((temp_r0 == 0x101) != 0)) || (temp_r0 == 0x195))) {
-            M2C_FIELD(arg0, s32 *, 0x14) = (s32) (1);
+            arg0->locked = 1;
         }
     }
     temp_r4_2 = (s32) (temp_r30->flags);
@@ -1597,10 +1597,10 @@ void fn_800A01E8(CamFighter **out0, CamFighter **out1) {
 
 void fn_800A0310(CamFighter *arg0, CamFighter *arg1) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x58) = (s32) ((M2C_FIELD(arg0, s32 *, 0x58) | 0x80040000));
+        arg0->status = arg0->status | 0x80040000;
     }
     if (arg1 != NULL) {
-        M2C_FIELD(arg1, s32 *, 0x58) = (s32) ((M2C_FIELD(arg1, s32 *, 0x58) | 0x80040000));
+        arg1->status = arg1->status | 0x80040000;
     }
 }
 
@@ -2343,24 +2343,24 @@ void fn_8009A544(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_800A06C4(s32 arg0) {
-    s8 *p = (s8 *) &lbl_803A1C88;
+    CamFraRules *p = &lbl_803A1C88;
 
     if (arg0 == 0) {
         memset(p, 0, 0x48);
-        M2C_FIELD(p, s32 *, 0x0) = (s32) (1);
-        M2C_FIELD(p, s32 *, 0x8) = (s32) (0);
-        M2C_FIELD(p, s32 *, 0xC) = (s32) (1);
-        M2C_FIELD(p, s32 *, 0x10) = (s32) (1);
-        M2C_FIELD(p, s32 *, 0x14) = (s32) (1);
-        M2C_FIELD(p, s32 *, 0x18) = (s32) (1);
-        M2C_FIELD(p, s32 *, 0x20) = (s32) (5);
-        M2C_FIELD(p, s32 *, 0x24) = (s32) (0);
-        M2C_FIELD(p, s32 *, 0x2C) = (s32) (1);
-        M2C_FIELD(p, s32 *, 0x28) = (s32) (1);
+        p->unk_0 = (s32) (1);
+        p->unk_8 = (s32) (0);
+        p->unk_C = (s32) (1);
+        p->unk_10 = (s32) (1);
+        p->unk_14 = (s32) (1);
+        p->unk_18 = (s32) (1);
+        p->unk_20 = (s32) (5);
+        p->unk_24 = (s32) (0);
+        p->unk_2C = (s32) (1);
+        p->unk_28 = (s32) (1);
         if (lbl_80395728.mode == 0x12) {
-            M2C_FIELD(p, s32 *, 0x20) = (s32) (fn_8009AF9C());
-            M2C_FIELD(p, s32 *, 0x10) = (s32) (fn_8009AFAC());
-            M2C_FIELD(p, s32 *, 0x2C) = (s32) (fn_8009AFBC());
+            p->unk_20 = (s32) (fn_8009AF9C());
+            p->unk_10 = (s32) (fn_8009AFAC());
+            p->unk_2C = (s32) (fn_8009AFBC());
         }
     }
 }

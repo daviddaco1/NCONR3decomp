@@ -26,10 +26,10 @@ import json, os, re, subprocess, sys
 
 # Trinquete de macros de m2c (Etapa 1) en src/ e include/: solo puede bajar.
 # Actualizarlo a la baja al cerrar cada lote de refactor; meta 0.
-M2C_MAX = 630
-CAST_MAX = 715
+M2C_MAX = 427
+CAST_MAX = 691
 # Funciones declaradas con firmas distintas en fuentes activas de src/ (prototipos locales).
-PROTO_MAX = 521
+PROTO_MAX = 513
 M2C_RE = re.compile(r'\bM2C_(?:FIELD|UNK|ERROR|CARRY)\b')
 LOCAL_PATH_RE = r'[A-Za-z]:[\\/](Users|Proyectos)|/home/[a-z]'
 # Lista local de palabras prohibidas (una por linea, sin versionar).

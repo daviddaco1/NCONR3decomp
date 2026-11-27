@@ -1,6 +1,8 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
+#include "glib_scene.h"
+#include "unk_8002AF44_types.h"
 
 extern "C" {
 
@@ -17,8 +19,10 @@ s32 fn_8002D7FC(s8 *arg0);
 s32 fn_8002D80C(s8 *arg0);
 
 void fn_8002BCD0(s8 *arg0) {
+    GlibSceneCopy *copy = (GlibSceneCopy *) arg0;
+
     if ((fn_8002D7FC((s8 *) (arg0)) != 0) && (fn_8002D7E8((s8 *) (arg0), (s32) (1)) != 0)) {
-        fn_8002BA28((s8 *) (arg0 + 0xC), (s32) (fn_8002B99C((s8 *) (M2C_FIELD(arg0, s8 **, 8)))));
+        fn_8002BA28((s8 *) &copy->param, (s32) (fn_8002B99C((s8 *) copy->texture)));
     }
 }
 
@@ -40,15 +44,21 @@ void fn_8002D7D8(f32 farg0, f32 farg1) {
 }
 
 s32 fn_8002D7E8(s8 *arg0, s32 arg1) {
-    return (s32) ((M2C_FIELD(arg0, s32 *, 0xC) & arg1) != 0);
+    GlibSceneCopy *copy = (GlibSceneCopy *) arg0;
+
+    return (s32) ((copy->param.flags & arg1) != 0);
 }
 
 s32 fn_8002D7FC(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 8) != 0);
+    GlibSceneCopy *copy = (GlibSceneCopy *) arg0;
+
+    return (s32) (copy->texture != NULL);
 }
 
 s32 fn_8002D80C(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x2C) != 0);
+    GlibScene *scene = (GlibScene *) arg0;
+
+    return (s32) (scene->unk_2C != NULL);
 }
 
 } // extern "C"

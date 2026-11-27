@@ -212,29 +212,6 @@ struct FileTaskState {
     u8 pad_134[0x138 - 0x134];
 };
 
-/* Transferencia de datos (0x10). En lbl_803C1940, buffer == 1 copia desde SystemWork::iparam. */
-struct TaskTransfer {
-    void *buffer;
-    u32 size;
-    u32 unk_8;
-    s32 unk_C;
-};
-
-/* Nodo de la lista circular de tareas; los datos de la tarea siguen a la cabecera. */
-struct TaskNode {
-    TaskNode *next;
-    TaskNode *prev;
-    TaskCallback callback;
-    BlockPool *pool;
-    u8 unk_10;
-    u8 unk_11;
-    s16 unk_12;
-    s32 unk_14;
-    s32 unk_18;
-    s32 unk_1C;
-    TaskTransfer transfer;
-};
-
 /* Bloque de la lista circular de un heap (lbl_803BCF58). */
 struct HeapBlock {
     HeapBlock *next;

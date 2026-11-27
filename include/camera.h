@@ -155,7 +155,8 @@ struct CamTcgList { u8 pad_0[0xC]; s32 cmd; u8 pad_10[0x28]; CamTcgRes *res; };
 
 struct CamScene {
     u32 flags;
-    u8 pad_4[0xC];
+    s32 unk_4;
+    u8 pad_8[0x8];
     s32 mode;
     u8 pad_14[0x14];
     s32 unk_28;

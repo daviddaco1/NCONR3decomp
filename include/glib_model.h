@@ -13,6 +13,8 @@ struct GlibUserParam {
     s32 count;
 };
 
+struct ModelObject;
+
 // Nodo seguido por glib::Model (0x280)
 struct GlibModelNode {
     u32 flags;          // 0x000
@@ -22,7 +24,8 @@ struct GlibModelNode {
     GlibUserParam params[3];  // 0x010 datos de usuario del nodo
     u8 pad_34[0xC];
     ModelNodeXform local;    // 0x040 transformacion local
-    u8 pad_150[0x10];
+    struct ModelObject *owner;  // 0x150 owning game model
+    u8 pad_154[0xC];
     u32 nodeId;         // 0x160 0xFFFF: sin nodo
     Mtx mtxA;           // 0x164
     Mtx unk_194;        // 0x194

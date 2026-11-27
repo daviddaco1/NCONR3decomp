@@ -9,6 +9,8 @@
 #include "model.h"
 #include "glib_g3d_types.h"
 #include "unk_8004ADC4_types.h"
+#include "unk_80044854_types.h"
+#include "unk_8004C1CC_types.h"
 
 extern "C" {
 
@@ -1816,11 +1818,11 @@ void fn_80022C18(u32 obj);
 void fn_8004F380(u32 obj);
 void fn_800218F4(u32 obj);
 void fn_8001FF08(u32 obj);
-void fn_8004C6DC(u32 obj);
+void fn_8004C6DC(EftObjA *obj);
 void fn_80024768(u32 obj);
 void fn_8003EBA8(u32 obj);
 void fn_800401B8(u32 obj);
-void fn_80045374(u32 obj);
+void fn_80045374(EftObj44 *obj);
 void fn_80046610(u32 obj);
 void fn_80042050(u32 obj);
 void fn_80042CC0(u32 obj);
@@ -1872,7 +1874,7 @@ void fn_8010EA34(EftLink *list, u32 arg1, s32 layer) {
             fn_8001FF08(entry->id);
             break;
         case 10:
-            fn_8004C6DC(entry->id);
+            fn_8004C6DC((EftObjA *) entry->id);
             break;
         case 11:
             fn_80024768(entry->id);
@@ -1884,7 +1886,7 @@ void fn_8010EA34(EftLink *list, u32 arg1, s32 layer) {
             fn_800401B8(entry->id);
             break;
         case 14:
-            fn_80045374(entry->id);
+            fn_80045374((EftObj44 *) entry->id);
             break;
         case 15:
             fn_80046610(entry->id);
@@ -2017,38 +2019,6 @@ s8 * fn_8010F5E0(s32 arg0, EftChara *chara, u32 id, EftCmdDir *data) {
 }
 #pragma dont_inline reset
 
-// Efecto creado por fn_80044854 con posicion relativa al recurso.
-struct EftObj44 {
-    u8 pad_0[0x14];
-    u32 ownerId;        // 0x14
-    u8 pad_18[0xC];
-    s32 handle;         // 0x24
-    u8 pad_28[0x18];
-    f32 pos[3];         // 0x40
-    u8 pad_4C[0xBF4];
-    f32 unk_C40[3];     // 0xC40
-    u8 pad_C4C[0x60C];
-    Vec ofs;            // 0x1258
-    u8 pad_1264[0xC];
-    s32 unk_1270;       // 0x1270
-    s32 unk_1274;       // 0x1274
-    u8 pad_1278[0x4];
-    s16 unk_127C;       // 0x127C
-    u8 pad_127E[0x6];
-    s16 unk_1284;       // 0x1284
-    u8 pad_1286[0x2];
-    s32 unk_1288;       // 0x1288
-    s32 unk_128C;       // 0x128C
-    s32 unk_1290;       // 0x1290
-    u8 pad_1294[0x4];
-    f32 unk_1298;       // 0x1298
-    f32 unk_129C;       // 0x129C
-    f32 unk_12A0[4];    // 0x12A0
-    f32 unk_12B0;       // 0x12B0
-    f32 unk_12B4;       // 0x12B4
-    s32 unk_12B8;       // 0x12B8
-};
-
 struct S_fn_8011190C_arg4 { s32 f_0; s32 f_4; s32 f_8; s32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; s32 f_30; s32 f_34; s32 f_38; s32 f_3C; s32 f_40; s32 f_44; };
 struct S_fn_8011190C_arg3 { f32 f_0; f32 f_4; f32 f_8; };
 
@@ -2060,8 +2030,8 @@ EftObj44 * fn_8011190C(EftChara *chara, u32 id, u32 resId, S_fn_8011190C_arg3 *a
 
     obj = fn_80044854((s32) chara, arg4->f_0, arg4->f_4);
     if (obj != NULL) {
-        ((void (*)(s8 *, s32)) fn_8001A940)((s8 *) &obj->unk_1270, arg4->f_8);
-        ((void (*)(s8 *, s32)) fn_8001A940)((s8 *) &obj->unk_1274, arg4->f_C);
+        ((void (*)(s8 *, s32)) fn_8001A940)((s8 *) obj->colorA, arg4->f_8);
+        ((void (*)(s8 *, s32)) fn_8001A940)((s8 *) obj->colorB, arg4->f_C);
         obj->ownerId = id;
         obj->unk_12B0 = arg4->f_10;
         obj->unk_12B4 = arg4->f_14;
@@ -2087,8 +2057,8 @@ EftObj44 * fn_8011190C(EftChara *chara, u32 id, u32 resId, S_fn_8011190C_arg3 *a
         }
         if (obj->handle != 0) {
             fn_80018B0C((s32 *) &obj->ofs, lbl_804A0858[2] * (f32) arg3->f_0, lbl_804A0858[2] * arg3->f_4, lbl_804A0858[2] * arg3->f_8);
-            fn_80018AF8(obj->pos, obj->handle, &obj->ofs);
-            fn_80019DAC((s8 *) obj->unk_C40, obj->pos);
+            fn_80018AF8(&obj->points[0].x, obj->handle, &obj->ofs);
+            fn_80019DAC((s8 *) &obj->unk_C40[0], &obj->points[0].x);
         }
     }
     return obj;

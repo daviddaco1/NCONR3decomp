@@ -8,6 +8,7 @@
 #include "glib_shadow.h"
 #include "glib_camera.h"
 #include "glib_reflection.h"
+#include "unk_800423DC_types.h"
 
 
 // Identificador de un elemento de glib::Manager: indice en la tabla y tipo del gestor
@@ -49,7 +50,7 @@ struct S_fn_80036774_arg0 {
 };
 struct SK_fn_80037B00_8 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; };
 struct GS_Handle { u16 idx; u16 f_2; };
-struct S_fn_80037400_arg0 { u8 pad_0[0x18]; s8 ** f_18; s32 f_1C; GS_Handle f_20; u8 pad_24[0x4]; s8 * f_28; };
+struct S_fn_80037400_arg0 { u8 pad_0[0x18]; s8 ** f_18; s32 f_1C; GS_Handle f_20; u8 pad_24[0x4]; SceneCapture * f_28; };
 struct GS_Vec { f32 x; f32 y; f32 z; };
 
 struct SK_fn_80037584_10 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; };
@@ -202,11 +203,11 @@ s32 fn_8003AEBC(s8 *arg0, s8 *arg1);
 s32 fn_8003B0AC(s8 *arg0, s32 arg1);
 s32 fn_8003B2B4(s8 *arg0, s32 arg1);
 void fn_8003D62C(s32 arg0);
-void fn_800425FC(s8 *arg0);
+void fn_800425FC(SceneCapture *arg0);
 s32 fn_8004267C(s8 *arg0);
-s32 fn_80042A14(s8 *arg0);
-void fn_80042B3C(s8 *arg0, s32 arg1);
-void fn_80042BF0(s8 *arg0, s32 arg1);
+s32 fn_80042A14(SceneCapture *arg0);
+void fn_80042B3C(SceneCapture *arg0, s32 arg1);
+void fn_80042BF0(SceneCapture *arg0, s32 arg1);
 s32 fn_8004875C(s8 *arg0, s32 *arg1);
 f32 fn_801A331C(s32 arg0, f64 farg0);
 f32 fn_801A3344(f64 farg0);
@@ -235,7 +236,7 @@ void fn_800364C8(s8 *arg0) {
 void fn_80036828(s32 *arg0) {
     GlibScene *self = (GlibScene *) arg0;
     if ((fn_800381E0((s8 *) (arg0)) != 0) && (fn_800381CC((s32 *) (arg0), (s32) (0xA)) != 1)) {
-        fn_800425FC((s8 *) (self->unk_28));
+        fn_800425FC((SceneCapture *) self->unk_28);
     }
 }
 
@@ -619,7 +620,7 @@ s32 fn_80037400(S_fn_80037400_arg0 *arg0) {
             fn_80038228((void *) ((s32) arg0->f_18), (void *) (fn_80038240((s32 *) ((s32 *) arg0), (s32 *) ((s32 *) &sp10))));
             SetCurrentCamera__Q34nw4r3g3d7ScnRootFi((s8 *) (arg0->f_18), (s32) (scene->cameras[scene->camera.s.index].cameraId));
             spC = (s8 *) (GetCurrentCamera__Q34nw4r3g3d7ScnRootFv((s8 *) (arg0->f_18)));
-            fn_80042B3C((s8 *) (arg0->f_28), (s32) (&spC));
+            fn_80042B3C(arg0->f_28, (s32) (&spC));
             CalcView__Q34nw4r3g3d7ScnRootFv((s8 *) (arg0->f_18));
             GatherDrawScnObj__Q34nw4r3g3d7ScnRootFv((s8 *) (arg0->f_18));
             ZSort__Q34nw4r3g3d7ScnRootFv((s8 *) (arg0->f_18));
@@ -629,9 +630,9 @@ s32 fn_80037400(S_fn_80037400_arg0 *arg0) {
             GXSetAlphaUpdate((s32) (0));
             DrawXlu__Q34nw4r3g3d7ScnRootFv((s8 *) (arg0->f_18));
             sp8 = (s8 *) (GetCurrentCamera__Q34nw4r3g3d7ScnRootFv((s8 *) (arg0->f_18)));
-            fn_80042BF0((s8 *) (arg0->f_28), (s32) (&sp8));
+            fn_80042BF0(arg0->f_28, (s32) (&sp8));
         }
-        return (s32) (fn_80042A14((s8 *) (arg0->f_28)));
+        return (s32) (fn_80042A14(arg0->f_28));
     }
     return (s32) (0);
 }

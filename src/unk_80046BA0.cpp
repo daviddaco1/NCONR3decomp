@@ -1,14 +1,30 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
+#include "chara.h"
+#include "camera.h"
 
 extern "C" {
 
-extern u8 lbl_80390580[];
+// Effect object of 0x48 bytes created by fn_80046BA0 (type 0x12).
+struct EftCharaLink {
+    u8 pad_0[0x4];
+    s32 state;          // 0x04
+    s32 id;             // 0x08
+    s32 unk_C;          // 0x0C
+    s32 unk_10;         // 0x10
+    Chara *chara;       // 0x14
+    Chara *target;      // 0x18
+    u8 pad_1C[0x8];
+    s32 timer;          // 0x24
+};
+
+extern CamSceneWork lbl_80390580;
 
 s32 GXSetTexCoordGen2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void fn_80046CDC(s32 arg0);
-void fn_800470CC(s8 *arg0);
+struct EftCharaLink;
+void fn_800470CC(EftCharaLink *arg0);
 void fn_80047BE4(void);
 void fn_80047BE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_80047BF4(f32 farg0, f32 farg1);
@@ -23,23 +39,23 @@ void fn_80046CDC(s32 arg0) {
     }
 }
 
-void fn_800470CC(s8 *arg0) {
-    s32 temp_r4_2;
-    s8 *temp_r4;
+void fn_800470CC(EftCharaLink *arg0) {
+    Chara *target;
+    Chara *chara;
 
-    temp_r4 = (s8 *) (M2C_FIELD(arg0, s8 **, 0x14));
-    if ((s32) (M2C_FIELD(temp_r4, s32 *, 0) & 0x1000) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) (0x3C);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (2);
+    chara = arg0->chara;
+    if ((s32) (chara->flags & 0x1000) != 0) {
+        arg0->timer = 0x3C;
+        arg0->state = 2;
         return;
     }
-    temp_r4_2 = (s32) (M2C_FIELD(temp_r4, s32 *, 0x3854));
-    if ((temp_r4_2 != 0) && ((u32) temp_r4_2 != (u32) M2C_FIELD(arg0, u32 *, 0x18))) {
-        M2C_FIELD(arg0, u32 *, 0x18) = (u32) ((u32) temp_r4_2);
+    target = chara->link;
+    if ((target != NULL) && (target != arg0->target)) {
+        arg0->target = target;
     }
-    if (((s32) M2C_FIELD(M2C_FIELD(&lbl_80390580, s8 **, 0xC), s32 *, 4) == 1) && (fn_8005E5AC() <= 2)) {
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) (0x1E);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (2);
+    if ((lbl_80390580.scene->unk_4 == 1) && (fn_8005E5AC() <= 2)) {
+        arg0->timer = 0x1E;
+        arg0->state = 2;
     }
 }
 

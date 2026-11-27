@@ -70,6 +70,9 @@ struct TcgMesh { u8 pad_0[0x60]; TcgVtxBlock *vtx; };
 struct TcgCmdSprite { TcgNode node; f32 pos[4][2]; f32 uv[4][2]; u32 color[4]; s32 unk_58; s32 unk_5C; u32 flags; };
 struct TcgCmdSprite3D { TcgNode node; f32 pos[4][3]; f32 uv[4][2]; u32 color[4]; s32 unk_68; s32 unk_6C; };
 struct TcgResData { u8 pad_0[0x18]; s32 unk_18; u16 unk_1C; };
+/* Cabeceras PLT0 y TEX0 de g3d: desplazamientos relativos al propio bloque. */
+struct TcgPlttData { u32 magic; u32 size; u32 revision; s32 toResFileData; s32 toPlttData; s32 name; };
+struct TcgTexData { u32 magic; u32 size; u32 revision; s32 toResFileData; s32 toTexData; s32 name; };
 struct TcgItem { TcgNode *head; TcgNode *tail; u32 count; };
 /* Comandos de dibujo encolados (cabecera TcgNode; tipo en node.type). */
 struct TcgCmd03 { TcgNode node; s32 unk_8; s32 unk_C; TcgXform xform; };
@@ -625,12 +628,12 @@ s32 fn_80126F28(s32 arg0) {
 
 s8 * fn_80126F4C(s32 arg0) {
     s32 temp_r0;
-    s8 *temp_r3;
+    TcgPlttData *temp_r3;
 
-    temp_r3 = (s8 *) (fn_80126F84((s32 *) ((s32 *) arg0)));
-    temp_r0 = (s32) (M2C_FIELD(temp_r3, s32 *, 0x10));
+    temp_r3 = (TcgPlttData *) (fn_80126F84((s32 *) ((s32 *) arg0)));
+    temp_r0 = temp_r3->toPlttData;
     if (temp_r0 != 0) {
-        return (s8 *) (temp_r3 + temp_r0);
+        return (s8 *) temp_r3 + temp_r0;
     }
     return (s8 *) (NULL);
 }
@@ -777,7 +780,8 @@ s32 * fn_80126FF0(s32 *arg0, s32 arg1) {
 
 #pragma dont_inline on
 s32 fn_801270D4(s32 *arg0) {
-    return (s32) (fn_801270B0((s8 **) (arg0), (s32) (M2C_FIELD(fn_800361F0((s32 *) (arg0)), s32 *, 0x14))));
+    TcgTexData *tex = (TcgTexData *) fn_800361F0((s32 *) (arg0));
+    return (s32) (fn_801270B0((s8 **) (arg0), tex->name));
 }
 #pragma dont_inline reset
 

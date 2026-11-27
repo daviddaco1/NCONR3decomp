@@ -30,14 +30,12 @@ struct SK_fn_80181A90_8 { s32 f_0; f32 f_4; f32 f_8; };
 struct SK_fn_80181B2C_14 { s32 f_0; };
 struct SK_fn_80181BB0_18 { s32 f_0; };
 struct SK_fn_80182084_8 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; };
-struct S_fn_80182140_var_r5 { s32 * f_0; u8 pad_4[0x4]; S_fn_80182140_var_r5 * f_8; };
-struct S_fn_801821BC_var_r4 { u32 f_0; u8 pad_4[0x4]; s8 * f_8; };
 
 extern u8 lbl_8035E250[];
 extern u8 lbl_8035E278[];
 extern u8 lbl_8035E288[];
 extern u8 lbl_8035EB18[];
-extern u8 lbl_803D1CA0[];
+extern ModelRegistry lbl_803D1CA0;
 __declspec(section ".sdata2") extern const f32 lbl_804A0F88[];
 __declspec(section ".sdata2") extern const f32 lbl_804A0FC0[];
 
@@ -123,13 +121,13 @@ void fn_80181EA8(void);
 void fn_80182048(s32 *arg0);
 void fn_80182068(s8 *arg0);
 void fn_80182080(s32 arg0);
-s32 * fn_80182140(s32 *arg0, s32 arg1);
+ModelObject * fn_80182140(ModelObject *arg0, s32 arg1);
 s32 fn_801821BC(s32 arg0);
 f32 fn_801826B8(s32 arg0, s32 arg1);
 void fn_80182A38(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void fn_80182BA0(s8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_80182BB4(s8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 fn_80182BC8(s8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 fn_80182BC8(ModelObject *arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_80182CEC(s32 arg0, s32 arg1, s32 arg2);
 void fn_80182D00(s32 arg0, s32 arg1, s32 arg2);
 void fn_80182EC4(s32 arg0, s32 arg1, s32 arg2);
@@ -296,7 +294,7 @@ ModelNodeXform *fn_8018149C(ModelObject *arg0, s32 arg1) {
         return NULL;
     }
     sp8 = arg0->scnMdl;
-    return (ModelNodeXform *) ((s8 *) M2C_FIELD(fn_800341DC((s32 *) (&sp8)), s32 *, 0xD0) + (temp_r3 * 0x280) + 0x40);
+    return &fn_800341DC(&sp8)->nodes[temp_r3].local;
 }
 
 s32 * fn_80181568(ModelObject *arg0, s32 arg1) {
@@ -363,7 +361,7 @@ loop_1:
 
 #pragma dont_inline on
 void fn_80182068(s8 *arg0) {
-    (*(s16 *)lbl_803D1CA0)--;
+    lbl_803D1CA0.count--;
     fn_8002211C(arg0 + 4);
 }
 #pragma dont_inline reset
@@ -393,19 +391,19 @@ void fn_80182600(ModelObject *arg0, Vec *arg1) {
 }
 
 void fn_80182744(ModelObject *arg0, Vec *arg1) {
-    s32 *temp_r3;
+    ModelNodeXform *temp_r3;
     s32 temp_r4;
 
-    temp_r3 = (s32 *) (fn_8018149C(arg0, (s32) (0)));
+    temp_r3 = fn_8018149C(arg0, (s32) (0));
     if (temp_r3 != NULL) {
-        temp_r4 = (s32) (*temp_r3);
+        temp_r4 = temp_r3->flags;
         if ((s32) (temp_r4 & 0x40) != 0) {
             if ((s32) (temp_r4 & 0x80) == 0) {
                 fn_8019103C((s8 *) (temp_r3), (s32) (0));
             }
-            arg1->x = (f32) M2C_FIELD(temp_r3, f32 *, 0xEC);
-            arg1->y = (f32) M2C_FIELD(temp_r3, f32 *, 0xFC);
-            arg1->z = (f32) M2C_FIELD(temp_r3, f32 *, 0x10C);
+            arg1->x = temp_r3->baseTransform[0][3];
+            arg1->y = temp_r3->baseTransform[1][3];
+            arg1->z = temp_r3->baseTransform[2][3];
         }
     }
 }
@@ -441,11 +439,11 @@ void fn_80182BB4(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma dont_inline reset
 
 void fn_80182CEC(s32 arg0, s32 arg1, s32 arg2) {
-    fn_80182BC8((s8 *) ((s8 *) arg0), (s32) (0), (s32) (arg1), (s32) (arg2));
+    fn_80182BC8((ModelObject *) arg0, (s32) (0), (s32) (arg1), (s32) (arg2));
 }
 
 void fn_80182D00(s32 arg0, s32 arg1, s32 arg2) {
-    fn_80182BC8((s8 *) ((s8 *) arg0), (s32) (1), (s32) (arg1), (s32) (arg2));
+    fn_80182BC8((ModelObject *) arg0, (s32) (1), (s32) (arg1), (s32) (arg2));
 }
 
 void fn_80182EC4(s32 arg0, s32 arg1, s32 arg2) {
@@ -776,8 +774,8 @@ s32 fn_8017F490(CollSphere *sphere, CollBox *box) {
 #pragma dont_inline reset
 
 void fn_80182048(s32 *arg0) {
-    (*(s16 *)lbl_803D1CA0)++;
-    fn_8001D9A4((s32)arg0, (s32)arg0 + 4, (s8 *)(lbl_803D1CA0 + 4));
+    lbl_803D1CA0.count++;
+    fn_8001D9A4((s32)arg0, (s32)arg0 + 4, (s8 *)&lbl_803D1CA0.head);
 }
 
 #pragma dont_inline on
@@ -786,8 +784,8 @@ void fn_801810B8(void) {
         fn_800344F8((s32) (&lbl_8035EB18));
     }
     fn_8002A980();
-    (*(s16 *) &lbl_803D1CA0) = 0;
-    fn_80019D5C((s8 *) ((s8 *) &lbl_803D1CA0 + 4));
+    lbl_803D1CA0.count = 0;
+    fn_80019D5C((s8 *) &lbl_803D1CA0.head);
 }
 #pragma dont_inline reset
 
@@ -985,7 +983,7 @@ void fn_80181A90(ModelObject *arg0) {
     fn_80181610((s8 *) (arg0));
     for (i = 0; i < arg0->nodeCount; i++) {
         sp8 = arg0->scnMdl;
-        M2C_FIELD((M2C_FIELD(fn_800341DC((s32 *) (&sp8)), s8 **, 0xD0) + i * 0x280), s8 **, 0x150) = (s8 *) (arg0);
+        fn_800341DC(&sp8)->nodes[i].owner = arg0;
     }
     if (fn_80181454(arg0, (s32) (0)) >= 0) {
         fn_8018149C(arg0, 0)->flags |= 0x40;
@@ -1027,11 +1025,11 @@ s32 fn_80181E28(u32 arg0) {
     s32 cnt;
     ModelObject *o;
 
-    if ((s16) M2C_FIELD(&lbl_803D1CA0, s16 *, 0) == 0) {
+    if (lbl_803D1CA0.count == 0) {
         return (s32) (0);
     }
     cnt = (s32) (0);
-    for (n = M2C_FIELD(&lbl_803D1CA0, ModelLink **, 0xC); (o = n->owner) != (ModelObject *) 1; n = n->next) {
+    for (n = lbl_803D1CA0.head.next; (o = n->owner) != (ModelObject *) 1; n = n->next) {
         if (o->heap == arg0) {
             fn_80181D3C(o);
             cnt++;
@@ -1067,27 +1065,27 @@ s32 fn_80182084(ModelObject *arg0, s8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 * fn_80182140(s32 *arg0, s32 arg1) {
-    S_fn_80182140_var_r5 *n;
+ModelObject * fn_80182140(ModelObject *arg0, s32 arg1) {
+    ModelLink *n;
     s32 i;
 
     i = (s32) (1);
-    if (arg1 == 0 && !(*arg0 & 0x20000)) {
-        return (s32 *) (arg0);
+    if (arg1 == 0 && !(arg0->flags & 0x20000)) {
+        return arg0;
     }
-    for (n = M2C_FIELD(arg0, S_fn_80182140_var_r5 **, 0x18); (arg0 = n->f_0) != (s32 *) 1; i++, n = n->f_8) {
+    for (n = arg0->children.next; (arg0 = n->owner) != (ModelObject *) 1; i++, n = n->next) {
         if (arg1 < 0) {
-            if (!(*arg0 & 0x20000)) {
-                return (s32 *) (arg0);
+            if (!(arg0->flags & 0x20000)) {
+                return arg0;
             }
         } else if (i == arg1) {
-            if (!(*arg0 & 0x20000)) {
-                return (s32 *) (arg0);
+            if (!(arg0->flags & 0x20000)) {
+                return arg0;
             }
-            return (s32 *) (NULL);
+            return NULL;
         }
     }
-    return (s32 *) (NULL);
+    return NULL;
 }
 #pragma dont_inline reset
 
@@ -1095,22 +1093,22 @@ s32 * fn_80182140(s32 *arg0, s32 arg1) {
 s32 fn_801821BC(s32 arg0) {
     s32 var_r5;
     u32 temp_r0;
-    S_fn_801821BC_var_r4 *var_r4;
+    ModelLink *var_r4;
 
     if (arg0 < 0) {
         return (s32) (0);
     }
-    if (arg0 >= (s16) M2C_FIELD(&lbl_803D1CA0, s16 *, 0)) {
+    if (arg0 >= lbl_803D1CA0.count) {
         return (s32) (0);
     }
     var_r5 = (s32) (0);
-    var_r4 = (S_fn_801821BC_var_r4 *) ((S_fn_801821BC_var_r4 *) M2C_FIELD(&lbl_803D1CA0, s8 **, 0xC));
-    while ((temp_r0 = var_r4->f_0) != 1U) {
+    var_r4 = lbl_803D1CA0.head.next;
+    while ((temp_r0 = (u32) var_r4->owner) != 1U) {
         if (var_r5 == arg0) {
             return (s32) (temp_r0);
         }
         var_r5 += 1;
-        var_r4 = (S_fn_801821BC_var_r4 *) ((S_fn_801821BC_var_r4 *) var_r4->f_8);
+        var_r4 = var_r4->next;
     }
     return (s32) (0);
 }
@@ -1118,21 +1116,21 @@ s32 fn_801821BC(s32 arg0) {
 
 #pragma dont_inline on
 f32 fn_801826B8(s32 arg0, s32 arg1) {
-    s32 *temp_r3;
+    ModelNodeXform *temp_r3;
     s32 temp_r4;
 
-    temp_r3 = (s32 *) (fn_8018149C((ModelObject *) arg0, (s32) (0)));
+    temp_r3 = fn_8018149C((ModelObject *) arg0, (s32) (0));
     if (temp_r3 == NULL) {
         return lbl_804A0FC0[1];
     }
-    temp_r4 = (s32) (M2C_FIELD(temp_r3, s32 *, 0));
+    temp_r4 = temp_r3->flags;
     if ((s32) (temp_r4 & 0x40) == 0) {
         return lbl_804A0FC0[1];
     }
     if ((s32) (temp_r4 & 0x80) == 0) {
         fn_8019103C((s8 *) (temp_r3), (s32) (0));
     }
-    return lbl_804A0FC0[4] * ((f32 (*)(f32, f32))fn_80041264)(M2C_FIELD(temp_r3, f32 *, 0x100), M2C_FIELD(temp_r3, f32 *, 0xE0));
+    return lbl_804A0FC0[4] * ((f32 (*)(f32, f32))fn_80041264)(temp_r3->baseTransform[2][0], temp_r3->baseTransform[0][0]);
 }
 #pragma dont_inline reset
 
@@ -1216,7 +1214,7 @@ s32 fn_8017D5C0(CollHit *hit, CollSphere *a, CollSphere *b) {
     return 1;
 }
 
-s32 fn_80182BC8(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_80182BC8(ModelObject *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SK_fn_80182BC8_28 sp28;
     s32 sp24;
     s32 sp20;
@@ -1229,7 +1227,7 @@ s32 fn_80182BC8(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_ret;
     s8 *temp_r3;
 
-    sp14 = M2C_FIELD(arg0, s32 *, 0x114);
+    sp14 = arg0->scnMdl;
     temp_r3 = (s8 *) fn_8003452C(&sp14);
     sp10 = fn_8002AE00(temp_r3);
     fn_8002E628(&sp20, (s32) &sp10);

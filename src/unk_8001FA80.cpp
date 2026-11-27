@@ -1,6 +1,7 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
+#include "unk_8001FA80_types.h"
 
 extern "C" {
 
@@ -37,21 +38,21 @@ void fn_80201A20(s32 arg0, s32 arg1, s32 arg2);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
 
 s8 * fn_8001FA80(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r3;
+    EftObj9 *obj;
 
-    temp_r3 = (s32) (fn_80177280((s32) (0x12), (s32 *) ((s32 *) fn_8001FB38), (s32 **) (lbl_8049D648)));
-    if (temp_r3 == 0) {
+    obj = (EftObj9 *) (fn_80177280((s32) (0x12), (s32 *) ((s32 *) fn_8001FB38), (s32 **) (lbl_8049D648)));
+    if (obj == NULL) {
         return (s8 *) (NULL);
     }
-    memset((s32) (temp_r3), (s32) (0), (s32) (0x80));
-    M2C_FIELD(temp_r3, s32 *, 4) = (s32) ((arg1 | 0x40));
-    M2C_FIELD(temp_r3, s32 *, 8) = (s32) (arg2);
-    M2C_FIELD(temp_r3, s32 *, 0x10) = (s32) (arg0);
-    M2C_FIELD(temp_r3, f32 *, 0x5C) = (f32) lbl_8049E708;
-    if ((fn_8010E90C((u32) (9U), (s32) (M2C_FIELD(temp_r3, s32 *, 8)), (s32) (temp_r3), (s32) (0)) != 0) && (temp_r3 != 0)) {
-        fn_8001FB34((s32) (temp_r3));
+    memset((s32) (obj), (s32) (0), (s32) (sizeof(EftObj9)));
+    obj->flags = (s32) ((arg1 | 0x40));
+    obj->id = (s32) (arg2);
+    obj->owner = (s32) (arg0);
+    obj->unk_5C = (f32) lbl_8049E708;
+    if ((fn_8010E90C((u32) (9U), (s32) (obj->id), (s32) (obj), (s32) (0)) != 0) && (obj != NULL)) {
+        fn_8001FB34((s32) (obj));
     }
-    return (s8 *) ((s8 *) temp_r3);
+    return (s8 *) (obj);
 }
 
 void fn_8001FB34(s32 arg0) {
@@ -59,25 +60,27 @@ void fn_8001FB34(s32 arg0) {
 }
 
 void fn_8001FE98(s8 *arg0) {
+    EftObj9 *obj = (EftObj9 *) arg0;
     s32 temp_r4;
 
-    if ((s32) (M2C_FIELD(arg0, s32 *, 4) & 0x20000) == 0) {
-        temp_r4 = (s32) (M2C_FIELD(arg0, s32 *, 0x1C));
+    if ((s32) (obj->flags & 0x20000) == 0) {
+        temp_r4 = (s32) (obj->mtx);
         if (temp_r4 != 0) {
-            fn_80018AF8((s32) ((arg0 + 0x2C)), (s32) (temp_r4), (s32) ((arg0 + 0x20)));
+            fn_80018AF8((s32) (&obj->unk_2C), (s32) (temp_r4), (s32) (&obj->unk_20));
         }
     }
-    M2C_FIELD(arg0, f32 *, 0x60) = (f32) (M2C_FIELD(arg0, f32 *, 0x60) + M2C_FIELD(arg0, f32 *, 0x6C));
-    M2C_FIELD(arg0, f32 *, 0x74) = (f32) (M2C_FIELD(arg0, f32 *, 0x74) - M2C_FIELD(arg0, f32 *, 0x78));
+    obj->unk_60 = (f32) (obj->unk_60 + obj->unk_6C);
+    obj->unk_74 = (f32) (obj->unk_74 - obj->unk_78);
 }
 
 void fn_8001FF08(s8 *arg0) {
+    EftObj9 *obj = (EftObj9 *) arg0;
     s32 temp_r4;
 
-    if (((s32) M2C_FIELD(arg0, s32 *, 0xC) != 0) && ((temp_r4 = M2C_FIELD(arg0, s32 *, 4), (((s32) (temp_r4 & 0x40) == 0) != 0)) || ((s32) lbl_8049D6B0 != 0)) && (fn_80016C30((s32) (0), (s32) (temp_r4)) == 0)) {
+    if ((obj->active != 0) && ((temp_r4 = obj->flags, (((s32) (temp_r4 & 0x40) == 0) != 0)) || ((s32) lbl_8049D6B0 != 0)) && (fn_80016C30((s32) (0), (s32) (temp_r4)) == 0)) {
         fn_800169F4((s32) (0));
-        fn_800163E4((s32) (M2C_FIELD(arg0, s32 *, 4)), (s32) (9));
-        if ((s32) (M2C_FIELD(arg0, s32 *, 4) & 0x40) != 0) {
+        fn_800163E4((s32) (obj->flags), (s32) (9));
+        if ((s32) (obj->flags & 0x40) != 0) {
             GXLoadTexObj((s32) (lbl_8049D6B0 + 4), (s32) (0));
             GXClearVtxDesc();
             GXSetVtxDesc((s32) (9), (s32) (1));

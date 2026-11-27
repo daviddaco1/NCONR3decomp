@@ -8574,3 +8574,32 @@ workspace sin problemas. Las 11.292 funciones del reporte conservan su porcentaj
 por dirección (0 pérdidas, 0 cambios). Trinquetes en su valor verificado:
 `M2C_MAX = 630`, `CAST_MAX = 715`, `PROTO_MAX = 521`. C real estable:
 **50,63%** (1.670.376 B; 9.161 funciones).
+
+
+## Refactor de Etapa 2 — Efectos, captura de escena y secuencias (2026-11-27)
+
+Las unidades del juego quedan sin macros controladas salvo tres usos en
+`tcg_main.c`. Cabeceras nuevas por módulo: `unk_8001FA80_types.h` (`EftObj9`),
+`unk_80020D84_types.h` (segmentos y puntos de estela de `EftObj12`),
+`unk_80023E54_types.h` (`EftObj11`), `unk_8002AF44_types.h` (copia y filtro de
+escena sobre `GlibCopyTexture`), `unk_800423DC_types.h` (`SceneCapture`: texturas
+de color y alfa, estado, viewport y scissor), `unk_80044854_types.h` (`EftObj44`,
+0x12BC bytes con tres arrays de 128 puntos) y `unk_8004C1CC_types.h` (`EftObjA`).
+
+`EftObj12` recupera la lista de segmentos, banderas, id, dirección y propietario.
+`GlibModelNode` expone el `ModelObject` propietario en 0x150; `ModelRegistry`
+(`lbl_803D1CA0`) pasa a `model.h` y `CamScene` recupera su campo en +4.
+`TaskNode` y `TaskTransfer` pasan de `file_task.c` a `file_task.h`, y
+`seq_cmdtcg.c` deja su copia local. `eft_main.c` y `glib_scene.cpp` usan los
+tipos reales, lo que retira ocho firmas contradictorias.
+
+En `g_cam_fra.cpp` y `seq_cmdtcg.c` el cambio solo renumera etiquetas locales
+`@N` de constantes; instrucciones, destinos y contenido de secciones son
+idénticos. Pendiente en `tcg_main.c`: `fn_8012479C` (incluir `model.h` renumera
+etiquetas dentro del bloque `extern "C"`) y `fn_80122DA4` (el acceso por campo
+invierte `slwi`/`clrlwi`).
+
+Trinquetes: `M2C_MAX` 630 → 427 (-203), `CAST_MAX` 715 → 691, `PROTO_MAX`
+521 → 513. Recompilación completa, SHA-1 correcto, relocaciones en cero,
+workspace sin problemas y 0 cambios por dirección en las 11.292 funciones.
+C real estable: **50,63%** (1.670.376 B; 9.161 funciones).

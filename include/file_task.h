@@ -19,6 +19,29 @@ typedef struct TaskTransfer TaskTransfer;
 
 typedef s32 (*TaskCallback)(void *data, s32 arg);
 
+/* Data transfer (0x10). In lbl_803C1940, buffer == 1 copies from SystemWork::iparam. */
+struct TaskTransfer {
+    void *buffer;
+    u32 size;
+    u32 unk_8;
+    s32 unk_C;
+};
+
+/* Node of the circular task list (0x30); the task data follows the header. */
+struct TaskNode {
+    TaskNode *next;
+    TaskNode *prev;
+    TaskCallback callback;
+    BlockPool *pool;
+    u8 unk_10;
+    u8 unk_11;
+    s16 unk_12;         /* 0x12: mode, set by fn_80177304 */
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1C;         /* 0x1C: value set by fn_8017733C */
+    TaskTransfer transfer;
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

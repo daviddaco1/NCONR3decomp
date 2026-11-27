@@ -49,6 +49,13 @@ struct ModelObject {
     s32 *anim[4];       /* 0x118: one table per resource animation kind */
 };
 
+/* Global model registry (lbl_803D1CA0): instance count and list of ModelObject::registry links. */
+struct ModelRegistry {
+    s16 count;          /* 0x00 */
+    u8 pad_2[0x2];
+    ModelLink head;     /* 0x04 */
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

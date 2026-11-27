@@ -11,13 +11,6 @@ struct SubStruct_80390668 {
     s32 count;
     s32 entries[25];
 };
-struct S_fn_80057FFC_arg0 {
-    s32 f_0;
-    u8 pad_4[0x14];
-    u32 f_18;
-    u8 pad_1C[0x375C];
-    s32 f_3778;
-};
 struct S_fn_80058220_e { u8 pad_0[0x28]; s32 f_28; u8 pad_2C[0x4C]; };
 struct SK_fn_80057BF4_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; f32 f_30; f32 f_34; f32 f_38; f32 f_3C; f32 f_40; f32 f_44; f32 f_48; f32 f_4C; f32 f_50; f32 f_54; f32 f_58; f32 f_5C; f32 f_60; f32 f_64; f32 f_68; f32 f_6C; f32 f_70; f32 f_74; f32 f_78; f32 f_7C; f32 f_80; f32 f_84; f32 f_88; f32 f_8C; f32 f_90; f32 f_94; f32 f_98; f32 f_9C; f32 f_A0; f32 f_A4; f32 f_A8; f32 f_AC; f32 f_B0; f32 f_B4; f32 f_B8; f32 f_BC; f32 f_C0; f32 f_C4; f32 f_C8; f32 f_CC; f32 f_D0; f32 f_D4; f32 f_D8; f32 f_DC; f32 f_E0; f32 f_E4; f32 f_E8; f32 f_EC; f32 f_F0; f32 f_F4; f32 f_F8; f32 f_FC; };
 struct S_fn_800586E8_temp_r5 { u8 pad_0[0x28]; s32 f_28; u8 pad_2C[0x8]; s32 f_34; };
@@ -143,15 +136,15 @@ struct GameOption {
     s32 unk_1198;
     u8 pad_119C[0x373C];
 };
-extern u8 lbl_8034A460[];
+extern s32 lbl_8034A460[];
 extern u8 lbl_8034C914[];
 extern u8 lbl_8034C9E0[];
 extern MainWork lbl_80390580;
 extern struct SubStruct_80390668 lbl_80390668;
-extern u8 lbl_803906D0[];
+extern CharaTeam *lbl_803906D0[4];
 extern GameOption lbl_80395728;
 extern PadState lbl_803BD100[];
-extern u8 lbl_803C22B0[];
+extern VideoState lbl_803C22B0;
 extern s32 lbl_8049C2E0;
 extern u32 lbl_8049D4E0;
 extern u32 lbl_803A1C88[];
@@ -169,7 +162,7 @@ void fn_80057A50(void);
 void fn_80057A9C(void);
 void fn_80057AB0(void);
 s32 fn_80057BF4(s32 arg0, s32 arg1, s32 arg2);
-s32 fn_80057FFC(S_fn_80057FFC_arg0 *arg0);
+s32 fn_80057FFC(Chara *arg0);
 void fn_80058220(void);
 void fn_8005843C(s32 arg0);
 void fn_800586E8(s32 arg0);
@@ -181,7 +174,7 @@ s32 fn_80059F8C(MatchState *arg0);
 s32 fn_80059FF8(MatchState *arg0);
 s32 fn_8005A050(MatchState *arg0);
 void fn_8005A3AC(s32 arg0);
-s32 fn_8005AD04(s8 *arg0);
+s32 fn_8005AD04(MatchState *arg0);
 s32 fn_8005C748(void);
 void fn_8005C808(s8 *arg0, s32 arg1);
 s32 fn_8005CFCC(void);
@@ -575,7 +568,7 @@ s32 fn_8005A0A8(MatchState *m) {
                 lbl_80395728.unk_C3C[i] = lbl_8049ED50[7];
             }
         }
-        best = fn_8005AD04((s8 *) m);
+        best = fn_8005AD04(m);
         only = 1;
         for (i = 0; i < 4; i++) {
             if (i != best && m->unk_14[i] > 0) {
@@ -723,13 +716,13 @@ s32 fn_8005A050(MatchState *arg0) {
 }
 
 #pragma dont_inline on
-s32 fn_80057FFC(S_fn_80057FFC_arg0 *arg0) {
+s32 fn_80057FFC(Chara *arg0) {
 
-    switch ((arg0->f_18)) {
+    switch ((arg0->unk_18)) {
     case 12:
     case 13:
     case 16:
-        if ((s32) (arg0->f_0 & 0x10) != 0) {
+        if ((s32) (arg0->flags & 0x10) != 0) {
             lbl_80390580.score = (s32) ((lbl_80390580.score + 3));
         } else {
             lbl_80390580.score = (s32) ((lbl_80390580.score + 5));
@@ -737,12 +730,12 @@ s32 fn_80057FFC(S_fn_80057FFC_arg0 *arg0) {
         break;
     case 15:
     case 37:
-        if ((s32) (arg0->f_0 & 0x10) == 0) {
+        if ((s32) (arg0->flags & 0x10) == 0) {
             lbl_80390580.score = (s32) ((lbl_80390580.score + 5));
         }
         break;
     case 34:
-        if ((s32) (arg0->f_0 & 0x10) != 0) {
+        if ((s32) (arg0->flags & 0x10) != 0) {
             lbl_80390580.score = (s32) ((lbl_80390580.score + 1));
         } else {
             lbl_80390580.score = (s32) ((lbl_80390580.score + 5));
@@ -751,8 +744,8 @@ s32 fn_80057FFC(S_fn_80057FFC_arg0 *arg0) {
     case 1:
     case 3:
     case 24:
-        if ((s32) (arg0->f_0 & 0x10) != 0) {
-            if ((s32) M2C_FIELD(arg0, s32 *, 0x3778) != 0) {
+        if ((s32) (arg0->flags & 0x10) != 0) {
+            if (arg0->unk_3778 != 0) {
                 lbl_80390580.score = (s32) ((lbl_80390580.score + 2));
             }
         } else {
@@ -763,7 +756,7 @@ s32 fn_80057FFC(S_fn_80057FFC_arg0 *arg0) {
         lbl_80390580.score = (s32) ((lbl_80390580.score + 4));
         break;
     default:
-        if ((s32) (arg0->f_0 & 0x10) != 0) {
+        if ((s32) (arg0->flags & 0x10) != 0) {
             lbl_80390580.score = (s32) ((lbl_80390580.score + 2));
         } else {
             lbl_80390580.score = (s32) ((lbl_80390580.score + 5));
@@ -792,7 +785,7 @@ s32 fn_800578EC(void) {
 }
 
 #pragma dont_inline on
-s32 fn_8005AD04(s8 *arg0) {
+s32 fn_8005AD04(MatchState *arg0) {
     s32 temp_r0;
     s32 var_r6;
     s32 var_r7;
@@ -801,7 +794,7 @@ s32 fn_8005AD04(s8 *arg0) {
     var_r6 = (s32) (0);
     var_r7 = (s32) (-1);
     for (var_r8 = 0; var_r8 < 4; var_r8++) {
-        temp_r0 = (s32) (M2C_FIELD((arg0 + (var_r8 * 4)), s32 *, 0x14));
+        temp_r0 = arg0->unk_14[var_r8];
         if (var_r6 < temp_r0) {
             var_r6 = (s32) (temp_r0);
             var_r7 = (s32) (var_r8);
@@ -818,9 +811,9 @@ s32 fn_8005AD04(s8 *arg0) {
 void fn_8005A3AC(s32 arg0) {
     s32 temp_r3;
 
-    temp_r3 = (s32) ((fn_8005AD04((s8 *) ((s8 *) (arg0)))));
-    if ((temp_r3 >= 0) && ((s8 **) M2C_FIELD(((s32 *) &lbl_803906D0)[temp_r3], s8 ***, 0xC) != NULL) && (fn_8005E16C((s32) ((temp_r3))) <= 1)) {
-        fn_8009A09C((s32) ((*(s32 *)((s8 *) &lbl_8034A460 + (M2C_FIELD(*M2C_FIELD(((s32 *) &lbl_803906D0)[temp_r3], s8 ***, 0xC), s32 *, 0x18) * 4)))), (s32) ((0xFF)));
+    temp_r3 = fn_8005AD04((MatchState *) arg0);
+    if ((temp_r3 >= 0) && (lbl_803906D0[temp_r3]->head != NULL) && (fn_8005E16C(temp_r3) <= 1)) {
+        fn_8009A09C(lbl_8034A460[lbl_803906D0[temp_r3]->head->chara->unk_18], 0xFF);
     }
 }
 #pragma optimization_level reset
@@ -851,7 +844,7 @@ loop_4:
                 goto loop_4;
             }
         }
-        if ((u8) M2C_FIELD(&lbl_803C22B0, u8 *, 0x40) == 1) {
+        if (lbl_803C22B0.unk_40 == 1) {
             if (var_r28 != 0) {
                 lbl_8049C2E0 = var_r29;
                 var_r27 = (s32) (0);
@@ -880,7 +873,7 @@ void fn_80058220(void) {
 
     fn_8018E2FC();
     fn_8018DB5C((s32) (4));
-    temp_r3 = (s32) (((s32 *)&lbl_8034C9E0)[M2C_FIELD(&lbl_80395728, s32 *, 0xBE4)]);
+    temp_r3 = (s32) (((s32 *)&lbl_8034C9E0)[lbl_80395728.stage]);
     if (temp_r3 >= 0) {
         fn_8018DB5C((s32) (temp_r3));
     }
@@ -951,7 +944,7 @@ s32 fn_80057BF4(s32 arg0, s32 arg1, s32 arg2) {
     s8 *temp_r3;
     s8 *temp_r3_2;
     s8 *temp_r3_3;
-    s8 *temp_r3_5;
+    Chara *temp_r3_5;
     s8 *temp_r3_6;
 
     if (arg0 == 2) {
@@ -963,7 +956,7 @@ s32 fn_80057BF4(s32 arg0, s32 arg1, s32 arg2) {
                 fn_801773E0((s32) (temp_r3));
             }
         } else if (arg1 == 1) {
-            fn_8008B160((char *) &sp8, (s32) (5), (s32) (M2C_FIELD(&lbl_80395728, s32 *, 0xBE4)), (s32) (0xA), (s32) (0));
+            fn_8008B160((char *) &sp8, (s32) (5), (s32) (lbl_80395728.stage), (s32) (0xA), (s32) (0));
             temp_r3_2 = (s8 *) (fn_801648C4((s32) (&sp8), (s32) (0x12), (s32) (0)));
             if (temp_r3_2 != NULL) {
                 fn_801773E0((s32) (temp_r3_2));
@@ -977,9 +970,9 @@ s32 fn_80057BF4(s32 arg0, s32 arg1, s32 arg2) {
         } else {
             temp_r3_4 = (u32) (arg1 - 0xA);
             if (temp_r3_4 <= 0x59U) {
-                temp_r3_5 = (s8 *) (fn_8005E2CC((u32) (temp_r3_4)));
+                temp_r3_5 = (Chara *) (fn_8005E2CC((u32) (temp_r3_4)));
                 if (temp_r3_5 != NULL) {
-                    fn_8008B160((char *) &sp8, (s32) (4), (s32) (M2C_FIELD(temp_r3_5, s32 *, 0x18)), (s32) (0xA), (s32) (0));
+                    fn_8008B160((char *) &sp8, (s32) (4), (s32) (temp_r3_5->unk_18), (s32) (0xA), (s32) (0));
                     lbl_803C1A40.target = (void *) (temp_r3_5);
                     temp_r3_6 = (s8 *) (fn_801648C4((s32) (&sp8), (s32) (0x12), (s32) (0)));
                     if (temp_r3_6 != NULL) {
@@ -1174,7 +1167,7 @@ void fn_80059D70(S_fn_80059D70_arg0 *arg0) {
         }
         if (n >= 2) {
             arg0->f_40++;
-            M2C_FIELD(&lbl_80395728, s32 *, 0xC14)++;
+            lbl_80395728.unk_C14++;
             if (arg0->f_38 >= 1 && arg0->f_3C <= 2) {
                 for (i = 0; i < 4; i++) {
                     for (p = ((MS_Node **) &lbl_803906D0)[i]->next; p != NULL; p = p->next) {

@@ -177,9 +177,15 @@ struct EftScroll {
 
 // Objeto de efecto de 0x90 bytes, creado con tipo 0x12.
 struct EftObj12 {
-    u8 pad_0[0x28];
+    u8 pad_0[0x4];
+    ResLink segments; // 0x04 sentinel, obj == 1; EftObj12Segment elements
+    s32 flags;        // 0x10
+    s32 unk_14;       // 0x14
+    s32 id;           // 0x18
+    f32 unk_1C[3];    // 0x1C
     f32 direction[3]; // 0x28
-    u8 pad_34[0x1C];
+    u8 pad_34[0x18];  // 0x34 / 0x40 read by fn_800212CC
+    s8 *owner;        // 0x4C
     s32 texture;      // 0x50
     s16 ownerId;      // 0x54
     s16 unk_56;

@@ -1,6 +1,9 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
+#include "rvl_mtx.h"
+#include "glib_scene.h"
+#include "unk_8002AF44_types.h"
 
 extern "C" {
 
@@ -49,9 +52,11 @@ void fn_8002AF5C(s32 arg0) {
 #pragma dont_inline reset
 
 s32 fn_8002AF60(s8 *arg0, f32 farg0, f32 farg1, f32 farg2) {
-    M2C_FIELD(arg0, f32 *, 0) = farg0;
-    M2C_FIELD(arg0, f32 *, 4) = farg1;
-    M2C_FIELD(arg0, f32 *, 8) = farg2;
+    Vec *v = (Vec *) arg0;
+
+    v->x = farg0;
+    v->y = farg1;
+    v->z = farg2;
     return (s32) (arg0);
 }
 
@@ -77,9 +82,12 @@ void fn_8002AFF0(s8 **arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
 }
 
 void fn_8002B044(s8 *arg0, s8 *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    Vec *dst = (Vec *) arg0;
+    Vec *src = (Vec *) arg1;
+
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
 
 s32 fn_8002B060(s32 arg0, s32 arg1) {
@@ -88,9 +96,12 @@ s32 fn_8002B060(s32 arg0, s32 arg1) {
 }
 
 void fn_8002B090(s8 *arg0, s8 *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
+    Vec *dst = (Vec *) arg0;
+    Vec *src = (Vec *) arg1;
+
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
 
 void fn_8002B0AC(s32 arg0, s32 arg1, s32 arg2) {
@@ -129,22 +140,29 @@ void fn_8002B98C(f32 farg0, f32 farg1) {
 }
 
 s32 fn_8002B99C(s8 *arg0) {
-    return (s32) ((arg0 + 8));
+    GlibCopyTexture *texture = (GlibCopyTexture *) arg0;
+
+    return (s32) texture->texObj;
 }
 
 s32 fn_8002B9A4(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x28));
+    GlibCopyTexture *texture = (GlibCopyTexture *) arg0;
+
+    return (s32) texture->data;
 }
 
 s32 fn_8002B9AC(s8 *arg0, s32 arg1) {
-    return (s32) ((M2C_FIELD(arg0, s32 *, 0x14) & arg1) != 0);
+    GlibSceneFilter *filter = (GlibSceneFilter *) arg0;
+
+    return (s32) ((filter->param.flags & arg1) != 0);
 }
 
 s32 fn_8002B9C0(s8 *arg0) {
+    GlibSceneFilter *filter = (GlibSceneFilter *) arg0;
     s32 var_r4;
 
     var_r4 = (s32) (0);
-    if (((s32) M2C_FIELD(arg0, s32 *, 8) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0xC) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x10) != 0)) {
+    if ((filter->source != NULL) && (filter->work != NULL) && (filter->result != NULL)) {
         var_r4 = (s32) (1);
     }
     return (s32) (var_r4);
@@ -155,7 +173,9 @@ void fn_8002B9F4(void) {
 }
 
 s32 fn_8002BA18(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x3C) != 0);
+    GlibScene *scene = (GlibScene *) arg0;
+
+    return (s32) (scene->unk_3C != NULL);
 }
 
 void fn_8002AF44(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
@@ -165,9 +185,10 @@ void fn_8002AF44(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
 
 #pragma dont_inline on
 void fn_8002B764(s8 *arg0) {
+    GlibSceneFilter *filter = (GlibSceneFilter *) arg0;
 
     if ((fn_8002B9C0((s8 *) (arg0)) != 0) && (fn_8002B9AC((s8 *) (arg0), (s32) (1)) != 0)) {
-        fn_8002B13C((s8 *) (arg0 + 0x14), (s32) (fn_8002B99C((s8 *) (M2C_FIELD(arg0, s8 **, 8)))), (s32) ((fn_8002B99C((s8 *) (M2C_FIELD(arg0, s8 **, 0xC))))), (s32) ((fn_8002B99C((s8 *) (M2C_FIELD(arg0, s8 **, 0x10))))));
+        fn_8002B13C((s8 *) &filter->param, (s32) (fn_8002B99C((s8 *) filter->source)), (s32) (fn_8002B99C((s8 *) filter->work)), (s32) (fn_8002B99C((s8 *) filter->result)));
     }
 }
 #pragma dont_inline reset
