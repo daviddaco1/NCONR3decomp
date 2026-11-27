@@ -1,4 +1,5 @@
 #include "types.h"
+#include "chara.h"
 #include "camera.h"
 #include "controller.h"
 #include "m2c_macros.h"
@@ -190,7 +191,7 @@ s32 fn_8005E16C(s32 arg0);
 s8 * fn_8005E2CC(u32 arg0);
 s32 fn_8005E7D4(s32 arg0, s32 arg1);
 s32 fn_8005E8F0(u32 arg0);
-void fn_8006A7F8(s8 *arg0, s32 arg1);
+void fn_8006A7F8(Chara *arg0, s32 arg1);
 void fn_80079448(void);
 s32 fn_8008A764(void);
 s32 fn_8008AAA4(s32 arg0);

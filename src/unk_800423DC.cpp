@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rvl_render_mode.h"
 #include "m2c_macros.h"
 #include "rvl_gxfifo.h"
 
@@ -41,7 +42,7 @@ void GXSetVtxAttrFmt(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void GXSetVtxDesc(s32 arg0, s32 arg1);
 void GXSetZCompLoc(s32 arg0);
 void GXSetZMode(s32 arg0, s32 arg1, s32 arg2);
-s32 * GetRenderModeObj__Q34nw4r3g3d8G3DStateFv(void);
+GXRenderModeObj * GetRenderModeObj__Q34nw4r3g3d8G3DStateFv(void);
 void GetViewport__Q34nw4r3g3d6CameraCFPfPfPfPfPfPf(s8 **arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6);
 void Invalidate__Q34nw4r3g3d8G3DStateFUl(s32 arg0);
 void SetScissor__Q34nw4r3g3d6CameraFUlUlUlUl(s8 **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);

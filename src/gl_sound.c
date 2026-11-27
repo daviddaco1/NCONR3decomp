@@ -100,12 +100,41 @@ struct SoundEntry {
     u32 flags;
     s32 id;
     s32 type;
-    u8 pad_C[0x1C];
+    s32 frame;
+    s32 repeatId;
+    s32 delay;
+    s32 interval;
+    s32 repeatCount;
+    s32 stopDelay;
+    s32 fadeFrames;
     struct SoundVec pos;
-    u8 pad_34[0x4];
+    f32 volume;
     f32 pan;
     S_fn_8018DF84_arg0 info;
     s32 handle;
+};
+struct SoundFade {
+    f32 start;
+    f32 target;
+    s32 duration;
+    s32 frame;
+};
+struct SoundWorkStats {
+    u8 pad_0[0x14];
+    s32 unk_14;
+    u8 pad_18[4];
+    s32 unk_1C;
+};
+struct SoundPlayerView {
+    u8 pad_0[0x2C];
+    f32 volume;
+};
+struct SoundInitPool {
+    s32 count;
+    u32 size;
+};
+struct SoundInitConfig {
+    SoundInitPool pools[2];
 };
 struct SoundArchivePlayerView {
     u8 pad_0[0xC];
@@ -410,7 +439,7 @@ s32 fn_8018DA14(void) {
 }
 
 s32 fn_8018DC10(void) {
-    return (s32) (M2C_FIELD(&lbl_803D35B0, s32 *, 0x44));
+    return (s32) (((SoundGroupQueue *) lbl_803D35B0)->count);
 }
 
 void fn_8018DD8C(s32 arg0) {
@@ -539,10 +568,11 @@ void fn_8018E300(void) {
 }
 
 void fn_8018E390(s8 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (4);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (0x4000);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (3);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (0x4000);
+    SoundInitConfig *config = (SoundInitConfig *) arg0;
+    config->pools[0].count = (s32) (4);
+    config->pools[0].size = (s32) (0x4000);
+    config->pools[1].count = (s32) (3);
+    config->pools[1].size = (s32) (0x4000);
 }
 
 f32 fn_8018E3F4(void) {
@@ -584,11 +614,13 @@ s32 fn_8018E4E0(s32 *arg0) {
 }
 
 s32 fn_8018E4E8(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x14));
+    SoundWorkStats *stats = (SoundWorkStats *) arg0;
+    return stats->unk_14;
 }
 
 s32 fn_8018E4F0(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x1C));
+    SoundWorkStats *stats = (SoundWorkStats *) arg0;
+    return stats->unk_1C;
 }
 
 s32 fn_8018E4F8(s32 arg0, s32 arg1) {
@@ -644,7 +676,8 @@ f32 fn_8018E608(s32 arg0) {
 }
 
 f32 fn_8018E6B8(s8 *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x2C);
+    SoundPlayerView *player = (SoundPlayerView *) arg0;
+    return player->volume;
 }
 
 #pragma dont_inline on
@@ -687,7 +720,7 @@ s32 * fn_8018E940(s32 *arg0, s32 arg1) {
 }
 
 s32 * fn_8018E9AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *temp_r3;
+    SoundEntry *temp_r3;
     s32 temp_r4;
     s32 var_r31;
 
@@ -696,15 +729,15 @@ s32 * fn_8018E9AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     var_r31 = (s32) (0);
 loop_3:
-    temp_r3 = (s32 *) (fn_8018E734((s32) (var_r31)));
-    temp_r4 = (s32) (M2C_FIELD(temp_r3, s32 *, 0));
+    temp_r3 = (SoundEntry *) (fn_8018E734((s32) (var_r31)));
+    temp_r4 = (s32) (temp_r3->flags);
     if ((s32) (temp_r4 & 1) == 0) {
-        M2C_FIELD(temp_r3, s32 *, 0) = (s32) (temp_r4 | 3);
-        M2C_FIELD(temp_r3, s32 *, 4) = (s32) (arg0);
-        M2C_FIELD(temp_r3, s32 *, 0x10) = (s32) (arg0);
-        M2C_FIELD(temp_r3, s32 *, 0x14) = (s32) (arg1);
-        M2C_FIELD(temp_r3, s32 *, 0x18) = (s32) (arg2);
-        M2C_FIELD(temp_r3, s32 *, 0x1C) = (s32) (arg3);
+        temp_r3->flags = (s32) (temp_r4 | 3);
+        temp_r3->id = (s32) (arg0);
+        temp_r3->repeatId = (s32) (arg0);
+        temp_r3->delay = (s32) (arg1);
+        temp_r3->interval = (s32) (arg2);
+        temp_r3->repeatCount = (s32) (arg3);
         return (s32 *) (temp_r3);
     }
     var_r31 += 1;
@@ -715,9 +748,10 @@ loop_3:
 }
 
 void fn_8018EB20(s8 *arg0, s32 arg1, s32 arg2) {
-    if ((AICheckInit() != 0) && (arg0 != NULL) && ((s32) (M2C_FIELD(arg0, s32 *, 0) & 1) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) (arg1);
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) (arg2);
+    SoundEntry *entry = (SoundEntry *) arg0;
+    if ((AICheckInit() != 0) && (arg0 != NULL) && ((s32) (entry->flags & 1) != 0)) {
+        entry->stopDelay = (s32) (arg1);
+        entry->fadeFrames = (s32) (arg2);
     }
 }
 
@@ -807,19 +841,19 @@ s32 * fn_8018F5EC(s32 arg0) {
 #pragma dont_inline reset
 
 void fn_8018F600(void) {
-    s32 *temp_r3;
-    s32 *temp_r3_2;
-    s32 *temp_r3_3;
+    SoundFxSlot *temp_r3;
+    SoundFxSlot *temp_r3_2;
+    SoundFxSlot *temp_r3_3;
 
-    temp_r3 = (s32 *) (fn_8018F5EC((s32) (0)));
-    M2C_FIELD(temp_r3, s32 *, 4) = (s32) (0);
-    M2C_FIELD(temp_r3, s32 *, 0) = (s32) (0);
-    temp_r3_2 = (s32 *) (fn_8018F5EC((s32) (1)));
-    M2C_FIELD(temp_r3_2, s32 *, 4) = (s32) (1);
-    M2C_FIELD(temp_r3_2, s32 *, 0) = (s32) (0);
-    temp_r3_3 = (s32 *) (fn_8018F5EC((s32) (2)));
-    M2C_FIELD(temp_r3_3, s32 *, 4) = (s32) (2);
-    M2C_FIELD(temp_r3_3, s32 *, 0) = (s32) (0);
+    temp_r3 = (SoundFxSlot *) (fn_8018F5EC((s32) (0)));
+    temp_r3->bus = (s32) (0);
+    temp_r3->flags = (s32) (0);
+    temp_r3_2 = (SoundFxSlot *) (fn_8018F5EC((s32) (1)));
+    temp_r3_2->bus = (s32) (1);
+    temp_r3_2->flags = (s32) (0);
+    temp_r3_3 = (SoundFxSlot *) (fn_8018F5EC((s32) (2)));
+    temp_r3_3->bus = (s32) (2);
+    temp_r3_3->flags = (s32) (0);
     memset((s32) (&lbl_803D5DC8), (s32) (0), (s32) (0xD8));
 }
 
@@ -913,9 +947,10 @@ void fn_8018EC38(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_8018ED18(s8 *arg0, f32 farg0) {
+    SoundEntry *entry = (SoundEntry *) arg0;
     if ((AICheckInit() != 0) && (arg0 != NULL) && (fn_8018E724((s32 *) (arg0 + 0x4C)) != 0)) {
         fn_8018F324((s32 *) (arg0 + 0x4C), farg0);
-        M2C_FIELD(arg0, f32 *, 0x38) = farg0;
+        entry->pan = farg0;
     }
 }
 #pragma dont_inline reset
@@ -1007,7 +1042,7 @@ s32 * fn_8018F5B4(s32 *arg0) {
 #pragma dont_inline on
 void fn_8018EF24(s32 arg0, s32 arg1, f32 farg0) {
     if ((AICheckInit() != 0) && (arg0 != 0) && (fn_8018E724((s32 *) (arg0 + 0x4C)) != 0)) {
-        fn_8018F3BC((s32 *) (arg0 + 0x4C), (s32) (M2C_FIELD(fn_8018F5EC((s32) (arg1)), s32 *, 4)), farg0);
+        fn_8018F3BC((s32 *) (arg0 + 0x4C), (s32) (((SoundFxSlot *) fn_8018F5EC(arg1))->bus), farg0);
     }
 }
 #pragma dont_inline reset
@@ -1075,11 +1110,12 @@ s32 fn_801902CC(s32 arg0, u32 arg1) {
 
 #pragma dont_inline on
 f32 fn_8018E610(s8 *arg0) {
+    SoundFade *fade = (SoundFade *) arg0;
 
     if (fn_8018E69C((s8 *) (arg0)) != 0) {
-        return M2C_FIELD(arg0, f32 *, 4);
+        return fade->target;
     }
-    return (M2C_FIELD(arg0, f32 *, 0)) + (((f32) M2C_FIELD(arg0, s32 *, 0xC) * (M2C_FIELD(arg0, f32 *, 4) - (M2C_FIELD(arg0, f32 *, 0)))) / (f32) M2C_FIELD(arg0, s32 *, 8));
+    return (fade->start) + (((f32) fade->frame * (fade->target - (fade->start))) / (f32) fade->duration);
 }
 #pragma dont_inline reset
 
@@ -1211,7 +1247,7 @@ s32 fn_8018DF84(S_fn_8018DF84_arg0 *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void fn_8018E114(void) {
-    s32 *temp_r3;
+    SoundEntry *temp_r3;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -1228,52 +1264,52 @@ void fn_8018E114(void) {
         }
         var_r30 = (s32) (0);
         do {
-            temp_r3 = (s32 *) (fn_8018E734((s32) (var_r30)));
-            if ((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 1) != 0) {
-                temp_r0 = (s32) (M2C_FIELD(temp_r3, s32 *, 0x14) - 1);
-                M2C_FIELD(temp_r3, s32 *, 0x14) = (s32) (temp_r0);
+            temp_r3 = (SoundEntry *) (fn_8018E734((s32) (var_r30)));
+            if ((s32) (temp_r3->flags & 1) != 0) {
+                temp_r0 = (s32) (temp_r3->delay - 1);
+                temp_r3->delay = (s32) (temp_r0);
                 if (temp_r0 < 0) {
-                    if (((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 2) != 0) && (fn_8018E758((s32 *) (temp_r3)) == 0)) {
+                    if (((s32) (temp_r3->flags & 2) != 0) && (fn_8018E758((s32 *) (temp_r3)) == 0)) {
                         var_r27 = (s32) (0);
-                        temp_r4 = (s32) (M2C_FIELD(temp_r3, s32 *, 0x18));
+                        temp_r4 = (s32) (temp_r3->interval);
                         if (temp_r4 < 0) {
                             if (fn_8018E724((s32 *) ((s8 *)temp_r3 + 0x4C)) == 0) {
                                 var_r27 = (s32) (1);
                             }
-                        } else if ((temp_r4 == 0) || ((s32) (M2C_FIELD(temp_r3, s32 *, 0xC) % temp_r4) == 0)) {
+                        } else if ((temp_r4 == 0) || ((s32) (temp_r3->frame % temp_r4) == 0)) {
                             var_r27 = (s32) (1);
                         }
                         if (var_r27 != 0) {
-                            fn_8018E864((SoundEntry *) temp_r3, (s32) (M2C_FIELD(temp_r3, s32 *, 0x10)));
-                            temp_r3_2 = (s32) (M2C_FIELD(temp_r3, s32 *, 0x1C));
+                            fn_8018E864((SoundEntry *) temp_r3, (s32) (temp_r3->repeatId));
+                            temp_r3_2 = (s32) (temp_r3->repeatCount);
                             if (temp_r3_2 >= 0) {
                                 temp_r0_2 = (s32) (temp_r3_2 - 1);
-                                M2C_FIELD(temp_r3, s32 *, 0x1C) = (s32) (temp_r0_2);
+                                temp_r3->repeatCount = (s32) (temp_r0_2);
                                 if (temp_r0_2 <= 0) {
-                                    M2C_FIELD(temp_r3, s32 *, 0) &= 0xFFFFFFFD;
+                                    temp_r3->flags &= 0xFFFFFFFD;
                                 }
                             }
                         }
                     }
-                    temp_r3_3 = (s32) (M2C_FIELD(temp_r3, s32 *, 0x20));
+                    temp_r3_3 = (s32) (temp_r3->stopDelay);
                     if (temp_r3_3 >= 0) {
                         temp_r0_3 = (s32) (temp_r3_3 - 1);
-                        M2C_FIELD(temp_r3, s32 *, 0x20) = (s32) (temp_r0_3);
+                        temp_r3->stopDelay = (s32) (temp_r0_3);
                         if (temp_r0_3 <= 0) {
-                            M2C_FIELD(temp_r3, s32 *, 0x20) = (s32) (-1);
-                            fn_8018EAB0((s32 *) (temp_r3), (s32) (M2C_FIELD(temp_r3, s32 *, 0x24)));
+                            temp_r3->stopDelay = (s32) (-1);
+                            fn_8018EAB0((s32 *) (temp_r3), (s32) (temp_r3->fadeFrames));
                         }
                     }
-                    if (((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 2) == 0) && (fn_8018E724((s32 *) ((s8 *)temp_r3 + 0x4C)) == 0)) {
+                    if (((s32) (temp_r3->flags & 2) == 0) && (fn_8018E724((s32 *) ((s8 *)temp_r3 + 0x4C)) == 0)) {
                         fn_8018D304((s8 *) (temp_r3));
                     } else {
-                        if ((s32) (M2C_FIELD(temp_r3, s32 *, 0) & 4) != 0) {
+                        if ((s32) (temp_r3->flags & 4) != 0) {
                             fn_8018ED80((SoundEntry *) temp_r3, (SoundVec *) ((s8 *)temp_r3 + 0x28), 0);
                         }
                         if (fn_8018E758((s32 *) (temp_r3)) == 0) {
-                            M2C_FIELD(temp_r3, s32 *, 0xC) = (s32) ((M2C_FIELD(temp_r3, s32 *, 0xC) + 1));
+                            temp_r3->frame = (s32) ((temp_r3->frame + 1));
                         }
-                        M2C_FIELD(temp_r3, s32 *, 0x14) = (s32) (0);
+                        temp_r3->delay = (s32) (0);
                     }
                 }
             }
@@ -1314,32 +1350,36 @@ s32 fn_8018E69C(s8 *arg0) {
 
 #pragma dont_inline on
 void fn_8018FC90(s32 *arg0, s8 *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_FIELD(arg1, f32 *, 0x10);
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_FIELD(arg1, f32 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg1, s32 *, 0x18));
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 0x1C);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) (M2C_FIELD(arg1, s32 *, 0x20));
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(arg1, f32 *, 0x24);
-    M2C_FIELD(arg0, f32 *, 0x28) = (f32) M2C_FIELD(arg1, f32 *, 0x28);
+    SoundReverbHiParam *dst = (SoundReverbHiParam *) arg0;
+    const SoundReverbHiParam *src = (const SoundReverbHiParam *) arg1;
+    dst->preDelayTime = (f32) src->preDelayTime;
+    dst->fusedTime = (f32) src->fusedTime;
+    dst->coloration = (f32) src->coloration;
+    dst->damping = (f32) src->damping;
+    dst->crossTalk = (f32) src->crossTalk;
+    dst->outGain = (f32) src->outGain;
+    dst->unk_18 = (s32) (src->unk_18);
+    dst->unk_1C = (f32) src->unk_1C;
+    dst->unk_20 = (s32) (src->unk_20);
+    dst->unk_24 = (f32) src->unk_24;
+    dst->unk_28 = (f32) src->unk_28;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_8018FD7C(s32 *arg0, s8 *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_FIELD(arg1, f32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg1, s32 *, 0x14));
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_FIELD(arg1, f32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg1, s32 *, 0x1C));
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 0x20);
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(arg1, f32 *, 0x24);
+    SoundReverbParam *dst = (SoundReverbParam *) arg0;
+    const SoundReverbParam *src = (const SoundReverbParam *) arg1;
+    dst->preDelayTime = (f32) src->preDelayTime;
+    dst->fusedTime = (f32) src->fusedTime;
+    dst->coloration = (f32) src->coloration;
+    dst->damping = (f32) src->damping;
+    dst->outGain = (f32) src->outGain;
+    dst->unk_14 = (s32) (src->unk_14);
+    dst->unk_18 = (f32) src->unk_18;
+    dst->unk_1C = (s32) (src->unk_1C);
+    dst->unk_20 = (f32) src->unk_20;
+    dst->unk_24 = (f32) src->unk_24;
 }
 #pragma dont_inline reset
 
@@ -1415,7 +1455,8 @@ void fn_8018E3B0(f32 farg0, s32 arg0) {
 void fn_8018ECA0(s8 *arg0, f32 farg0, s32 arg1) {
     if ((AICheckInit() != 0) && (arg0 != NULL) && (fn_8018E724((s32 *) (arg0 + 0x4C)) != 0)) {
         ((FP_8018F2C8)fn_8018F2C8)((s32 *)(arg0 + 0x4C), farg0, arg1);
-        M2C_FIELD(arg0, f32 *, 0x34) = farg0;
+        SoundEntry *entry = (SoundEntry *) arg0;
+        entry->volume = farg0;
     }
 }
 #pragma dont_inline reset

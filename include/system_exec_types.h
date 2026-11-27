@@ -3,18 +3,27 @@
 
 #include "types.h"
 #include "rvl_mtx.h"
+#include "gl_model_types.h"
+#include "chara.h"
 
 /* Configuracion de pistas; trackType selecciona registros de 0x18, 0x28 o 0x20 bytes. */
-struct SystemExecTracks {
-    s32 flags;
-    u8 pad_4[0x288];
-    s32 unk_28C;
-    s32 unk_290;
-    s32 unk_294;
-    s32 trackType;
-    void *tracks;
-    Vec *results;
-    s32 trackCount;
-};
+typedef CharaTransform SystemExecTracks;
 
+struct SystemTrackSegment {
+    u32 flags;
+    s32 startNode;
+    s32 endNode;
+    Vec start;
+    Vec end;
+    f32 radius;
+};
+struct SystemDisplayNode {
+    ResLink link;
+    u8 pad_C[4];
+    u32 flags;
+    s32 id;
+    Mtx matrix;
+    void *data;
+    ResLink children;
+};
 #endif

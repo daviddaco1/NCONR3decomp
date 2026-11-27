@@ -129,7 +129,7 @@ s32 fn_800620C8(S_fn_800620C8_arg0 *arg0);
 s32 fn_80062D40(s8 *arg0);
 s32 fn_80066E2C(s32 *arg0);
 void fn_800674E4(s8 *arg0);
-s32 fn_8006B078(s32 *arg0);
+s32 fn_8006B078(Chara *arg0);
 s32 fn_80019E14(s32 model, s32 arg1);
 void fn_80173580(Vec *out, s32 arg1, s32 node);
 void fn_80183D68(CharaMotion *motion);
@@ -151,7 +151,7 @@ f32 fn_8006B40C(s8 *arg0);
 f32 fn_8006B498(s8 *arg0);
 void fn_80071FB4(s8 *arg0);
 void fn_80072A6C(s8 *arg0);
-void fn_80072A84(s8 *arg0);
+void fn_80072A84(Chara *arg0);
 void fn_80072AA0(s8 *arg0);
 void fn_8007600C(s8 *arg0);
 s32 * fn_8009A09C(s32 arg0, s32 arg1);
@@ -167,7 +167,7 @@ void fn_80060AD4(s8 *arg0) {
     if ((s32) (chara->unk_70 & 0x40) != 0) {
         fn_80071FB4((s8 *) (arg0));
         fn_80072A6C((s8 *) (arg0));
-        fn_80072A84((s8 *) (arg0));
+        fn_80072A84((Chara *) (arg0));
         fn_80072AA0((s8 *) (arg0));
         fn_80060848((Chara *) (arg0));
     }
@@ -394,7 +394,7 @@ void fn_80061434(S_fn_80061434_arg0 *arg0) {    s32 temp_r0;
             arg0->f_9EC = 0;
         }
         fn_80072A6C((s8 *) (arg0));
-        fn_80072A84((s8 *) (arg0));
+        fn_80072A84((Chara *) (arg0));
     }
     if (arg0->f_A00 > 0) {
         temp_r0_4 = (s32) (arg0->f_A00 - (s32) (lbl_8049EDA8[5] * arg0->f_12C));
@@ -619,7 +619,7 @@ void fn_80061CEC(s8 *arg0) {
     temp_r31 = &chara->moves[chara->moveIndex];
     if ((s32) (chara->flags & 0x800000) == 0) {
         temp_r29 = (s32) (fn_8005CF00((s32) (0), (s32) (0x12C)) >= 0x96);
-        if (fn_8006B078((s32 *) ((s32 *) arg0)) != 0) {
+        if (fn_8006B078((Chara *) ((s32 *) arg0)) != 0) {
             chara->flags = (s32) ((chara->flags | 0x800000));
             fn_8009A09C((s32) (temp_r31->unk_344[temp_r29]), (s32) (chara->index));
             return;
@@ -1221,7 +1221,7 @@ void fn_80060320(Chara *chara) {
                     }
                     fn_80071FB4((s8 *) chara);
                     fn_80072A6C((s8 *) chara);
-                    fn_80072A84((s8 *) chara);
+                    fn_80072A84((Chara *) chara);
                     fn_80072AA0((s8 *) chara);
                     fn_80060848(chara);
                 }
@@ -1265,7 +1265,7 @@ void fn_80060320(Chara *chara) {
             }
             fn_80071FB4((s8 *) chara);
             fn_80072A6C((s8 *) chara);
-            fn_80072A84((s8 *) chara);
+            fn_80072A84((Chara *) chara);
             fn_80072AA0((s8 *) chara);
             fn_80060848(chara);
             chara->unk_70 &= ~0x80;

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "glib_physics.h"
 
 
 extern "C" {
@@ -7,11 +8,6 @@ extern "C" {
 
 struct S_fn_80047D0C_arg0 { u8 pad_0[0x18]; s8 * f_18; };
 struct S_fn_80047D80_arg0 { u8 pad_0[0x1C]; s8 * f_1C; };
-struct H_fn_80047FAC { u16 f_0; u16 f_2; };
-struct V_fn_80047FAC { s32 f_0; s32 f_4; virtual void v0(); virtual void v1(); virtual s32 v2(u16); };
-struct H_fn_80048194 { u16 f_0; u16 f_2; };
-struct V_fn_80048194 { s32 f_0; s32 f_4; virtual void v0(); virtual void v1(); virtual s32 v2(u16); };
-struct V_fn_80047F24 { s32 f_0; s32 f_4; virtual void v0(); virtual void v1(); virtual s32 v2(u16); };
 extern u8 lbl_803492A0[];
 extern u8 lbl_803492C4[];
 extern u8 lbl_803492D0[];
@@ -75,36 +71,46 @@ s32 * fn_80047C8C(s32 *arg0, s32 arg1) {
 }
 
 s32 fn_80047DF4(s8 *arg0, s32 *arg1, s8 *arg2) {
+    PhysicsEngine *self = (PhysicsEngine *) arg0;
     s32 sp8;
     s8 *temp_r3;
 
+    GlibPhysicsBody *body;
+    MtxP matrix = (MtxP) arg2;
+
     sp8 = (s32) (*arg1);
-    temp_r3 = (s8 *) (fn_80047F24((s8 *) (M2C_FIELD(arg0, s8 **, 0x18)), (s32 *) (&sp8)));
+    temp_r3 = (s8 *) (fn_80047F24((s8 *) (self->objects), (s32 *) (&sp8)));
+    body = (GlibPhysicsBody *) temp_r3;
     if (temp_r3 != NULL) {
-        fn_800484BC((s8 *) (temp_r3 + 0x94), (s8 *) (arg2));
-        M2C_FIELD(temp_r3, f32 *, 0xA4) = (f32) M2C_FIELD(arg2, f32 *, 0xC);
-        M2C_FIELD(temp_r3, f32 *, 0xA8) = (f32) M2C_FIELD(arg2, f32 *, 0x1C);
-        M2C_FIELD(temp_r3, f32 *, 0xAC) = (f32) M2C_FIELD(arg2, f32 *, 0x2C);
+        fn_800484BC((s8 *) &body->rotation, (s8 *) (arg2));
+        body->position.x = (f32) matrix[0][3];
+        body->position.y = (f32) matrix[1][3];
+        body->position.z = (f32) matrix[2][3];
         return (s32) (1);
     }
     return (s32) (0);
 }
 
 s32 fn_80047E74(s8 *arg0, s32 *arg1, s8 *arg2) {
+    PhysicsEngine *self = (PhysicsEngine *) arg0;
     s32 sp8;
     s32 *temp_r3;
 
+    GlibPhysicsBody *body;
+    MtxP matrix = (MtxP) arg2;
+
     sp8 = (s32) (*arg1);
-    temp_r3 = (s32 *) (fn_80047F24((s8 *) (M2C_FIELD(arg0, s8 **, 0x18)), (s32 *) (&sp8)));
+    temp_r3 = (s32 *) (fn_80047F24((s8 *) (self->objects), (s32 *) (&sp8)));
+    body = (GlibPhysicsBody *) temp_r3;
     if (temp_r3 != NULL) {
         if (fn_80047F10((s32 *) (temp_r3), (s32) (2)) != 0) {
-            fn_800484FC((s8 *) (arg2), (s8 *) ((s8 *)temp_r3 + 0x94));
+            fn_800484FC((s8 *) (arg2), (s8 *) &body->rotation);
         } else {
             fn_8002AE08((s32) (arg2));
         }
-        M2C_FIELD(arg2, f32 *, 0xC) = (f32) M2C_FIELD(temp_r3, f32 *, 0xA4);
-        M2C_FIELD(arg2, f32 *, 0x1C) = (f32) M2C_FIELD(temp_r3, f32 *, 0xA8);
-        M2C_FIELD(arg2, f32 *, 0x2C) = (f32) M2C_FIELD(temp_r3, f32 *, 0xAC);
+        matrix[0][3] = (f32) body->position.x;
+        matrix[1][3] = (f32) body->position.y;
+        matrix[2][3] = (f32) body->position.z;
         return (s32) (1);
     }
     return (s32) (0);
@@ -115,11 +121,13 @@ s32 fn_80047F10(s32 *arg0, s32 arg1) {
 }
 
 s32 fn_8004837C(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x18) != 0);
+    PhysicsEngine *self = (PhysicsEngine *) arg0;
+    return (s32) (self->objects != 0);
 }
 
 s32 fn_8004838C(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x1C) != 0);
+    PhysicsEngine *self = (PhysicsEngine *) arg0;
+    return (s32) (self->shapes != 0);
 }
 
 s32 fn_8004839C(s8 *arg0, s32 arg1) {
@@ -166,7 +174,8 @@ s32 fn_8004841C(s32 arg0) {
     if (arg0 == 0) {
         fn_801A9384((s32) &lbl_80349380, 0x233, (s32) &lbl_8034935C);
     }
-    return (s32) (arg0 + 0xE0);
+    GlibPhysicsBody *body = (GlibPhysicsBody *) arg0;
+    return (s32) &body->link;
 }
 
 #pragma dont_inline on
@@ -197,8 +206,10 @@ s32 fn_80047D80(S_fn_80047D80_arg0 *arg0, s8 *arg1) {
 
 #pragma dont_inline on
 s8 * fn_80047F24(s8 *arg0, s32 *arg1) {
-    if (((V_fn_80047F24 *) arg0)->v2(M2C_FIELD(arg1, u16 *, 2)) != 0) {
-        return (s8 *) (*(s32 *)(M2C_FIELD(arg0, s8 **, 0x10) + (M2C_FIELD(arg1, u16 *, 0) * 4)));
+    glib::PhysicsManager *manager = (glib::PhysicsManager *) arg0;
+    GlibHandle *handle = (GlibHandle *) arg1;
+    if (manager->IsKind(handle->s.kind) != 0) {
+        return (s8 *) manager->slots[handle->s.index];
     }
     fn_801A9384((s32) &lbl_80349450, 0x1E1, (s32) &lbl_8034941C, 0);
     return (s8 *) (NULL);
@@ -207,7 +218,8 @@ s8 * fn_80047F24(s8 *arg0, s32 *arg1) {
 
 #pragma dont_inline on
 s32 fn_80047FAC(s8 *arg0, s8 *arg1_) {
-    H_fn_80047FAC *arg1 = (H_fn_80047FAC *) arg1_;
+    glib::PhysicsManager *manager = (glib::PhysicsManager *) arg0;
+    GlibHandle *arg1 = (GlibHandle *) arg1_;
     s32 a;
     s32 b;
     u32 v;
@@ -217,15 +229,15 @@ s32 fn_80047FAC(s8 *arg0, s8 *arg1_) {
     s32 f;
     u32 top;
 
-    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
-        if (((V_fn_80047FAC *) arg0)->v2(arg1->f_2) != 0) {
+    if (manager->count != 0) {
+        if (manager->IsKind(arg1->s.kind) != 0) {
             a = (s32) (1);
             b = (s32) (1);
             c = (s32) (1);
             d = (s32) (1);
             e = (s32) (1);
             f = (s32) (1);
-            v = (u32) (M2C_FIELD(arg0, u32 **, 0x10)[arg1->f_0]);
+            v = (u32) ((s32) manager->slots[arg1->s.index]);
             top = (u32) (v & 0xFF000000);
             if (top != 0x80000000 && (v & 0xFF800000) != 0x81000000) {
                 f = (s32) (0);
@@ -248,12 +260,12 @@ s32 fn_80047FAC(s8 *arg0, s8 *arg1_) {
             if (a == 0) {
                 fn_801A9384((s32) &lbl_80349408, 0x1C3, (s32) &lbl_803493BC);
             }
-            fn_8004839C((s8 *) (arg0 + 0x18), (s32) (M2C_FIELD(arg0, s32 **, 0x10)[arg1->f_0]));
-            ((void (*)(s32)) fn_8003D598)(M2C_FIELD(arg0, s32 **, 0x10)[arg1->f_0]);
-            ((void (*)(s32, s32)) fn_8003D594)(fn_8003D58C((s8 *) (arg0)), M2C_FIELD(arg0, s32 **, 0x10)[arg1->f_0]);
-            *(M2C_FIELD(arg0, u32 **, 0x10) + arg1->f_0) = 0U;
+            fn_8004839C((s8 *) &manager->list, (s32) (manager->slots[arg1->s.index]));
+            ((void (*)(s32)) fn_8003D598)((s32) manager->slots[arg1->s.index]);
+            ((void (*)(s32, s32)) fn_8003D594)(fn_8003D58C((s8 *) (arg0)), (s32) manager->slots[arg1->s.index]);
+            manager->slots[arg1->s.index] = 0;
             *(u32 *) arg1 = 0;
-            M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - 1);
+            manager->count = (s32) (manager->count - 1);
             return (s32) (1);
         }
     }
@@ -264,7 +276,8 @@ s32 fn_80047FAC(s8 *arg0, s8 *arg1_) {
 
 #pragma dont_inline on
 s32 fn_80048194(s8 *arg0, s8 *arg1_) {
-    H_fn_80048194 *arg1 = (H_fn_80048194 *) arg1_;
+    glib::PhysicsManager *manager = (glib::PhysicsManager *) arg0;
+    GlibHandle *arg1 = (GlibHandle *) arg1_;
     s32 a;
     s32 b;
     u32 v;
@@ -274,15 +287,15 @@ s32 fn_80048194(s8 *arg0, s8 *arg1_) {
     s32 f;
     u32 top;
 
-    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
-        if (((V_fn_80048194 *) arg0)->v2(arg1->f_2) != 0) {
+    if (manager->count != 0) {
+        if (manager->IsKind(arg1->s.kind) != 0) {
             a = (s32) (1);
             b = (s32) (1);
             c = (s32) (1);
             d = (s32) (1);
             e = (s32) (1);
             f = (s32) (1);
-            v = (u32) (M2C_FIELD(arg0, u32 **, 0x10)[arg1->f_0]);
+            v = (u32) ((s32) manager->slots[arg1->s.index]);
             top = (u32) (v & 0xFF000000);
             if (top != 0x80000000 && (v & 0xFF800000) != 0x81000000) {
                 f = (s32) (0);
@@ -305,12 +318,12 @@ s32 fn_80048194(s8 *arg0, s8 *arg1_) {
             if (a == 0) {
                 fn_801A9384((s32) &lbl_80349348, 0x1C3, (s32) &lbl_803492FC);
             }
-            fn_8004846C((s8 *) (arg0 + 0x18), (s32) (M2C_FIELD(arg0, s32 **, 0x10)[arg1->f_0]));
-            ((void (*)(s32)) fn_8003D598)(M2C_FIELD(arg0, s32 **, 0x10)[arg1->f_0]);
-            ((void (*)(s32, s32)) fn_8003D594)(fn_8003D58C((s8 *) (arg0)), M2C_FIELD(arg0, s32 **, 0x10)[arg1->f_0]);
-            *(M2C_FIELD(arg0, u32 **, 0x10) + arg1->f_0) = 0U;
+            fn_8004846C((s8 *) &manager->list, (s32) (manager->slots[arg1->s.index]));
+            ((void (*)(s32)) fn_8003D598)((s32) manager->slots[arg1->s.index]);
+            ((void (*)(s32, s32)) fn_8003D594)(fn_8003D58C((s8 *) (arg0)), (s32) manager->slots[arg1->s.index]);
+            manager->slots[arg1->s.index] = 0;
             *(u32 *) arg1 = 0;
-            M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - 1);
+            manager->count = (s32) (manager->count - 1);
             return (s32) (1);
         }
     }

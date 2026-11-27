@@ -1,6 +1,8 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "rvl_mtx.h"
+#include "glib_shadow.h"
+#include "glib_material_resource.h"
 #include "rvl_gxfifo.h"
 
 extern "C" {
@@ -74,16 +76,7 @@ s32 fn_80038068(s8 *arg0, s32 arg1);
 void fn_80038084(s8 *arg0, s32 arg1);
 s32 * fn_800380BC(s8 *arg0, u32 arg1);
 /* Camara de luz de la sombra (proyeccion desde la fuente de luz). */
-struct GlShadowCamera {
-    Vec position;       /* 0x00 */
-    Vec target;         /* 0x0C */
-    Vec up;             /* 0x18 */
-    f32 fovy;           /* 0x24 */
-    f32 aspect;         /* 0x28 */
-    f32 unk_2C;         /* 0x2C */
-    f32 unk_30;         /* 0x30 */
-    f32 unk_34;         /* 0x34 */
-};
+
 void fn_8003A60C(GlShadowCamera *camera);
 s8 * fn_8003A660(s8 *arg0);
 u32 fn_8003A6AC(s32 *arg0);
@@ -147,18 +140,20 @@ s8 * fn_80030EE0(s8 **arg0);
 void fn_801A9384(s32 arg0, s32 arg1, s32 arg2, ...);
 
 s8 * fn_8003A660(s8 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (2);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (0);
-    fn_8003A60C((GlShadowCamera *) (arg0 + 0x10));
+    GlibShadowLight *self = (GlibShadowLight *) arg0;
+    self->flags = (s32) (2);
+    self->textures[0] = 0;
+    self->textures[1] = 0;
+    self->textures[2] = 0;
+    fn_8003A60C(&self->camera);
     return (s8 *) (arg0);
 }
 
 void fn_8003C34C(s8 *arg0, u32 arg1) {
+    GlibShadowManager *self = (GlibShadowManager *) arg0;
     s32 sp8;
 
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((M2C_FIELD(arg0, s32 *, 0x20) | arg1));
+    self->flags = (s32) ((self->flags | arg1));
     if (arg1 == 1) {
         sp8 = (s32) (lbl_8049E8E0);
         GXSetCopyClear((s8 *) (&sp8), (s32) (0xFFFFFF));
@@ -166,9 +161,10 @@ void fn_8003C34C(s8 *arg0, u32 arg1) {
 }
 
 void fn_8003C394(s8 *arg0, u32 arg1) {
+    GlibShadowManager *self = (GlibShadowManager *) arg0;
     s32 sp8;
 
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((M2C_FIELD(arg0, s32 *, 0x20) & ~arg1));
+    self->flags = (s32) ((self->flags & ~arg1));
     if (arg1 == 1) {
         sp8 = (s32) (0);
         GXSetCopyClear((s8 *) (&sp8), (s32) (0xFFFFFF));
@@ -208,7 +204,8 @@ s32 fn_8003CB94(void) {
 }
 
 s32 fn_8003CCB4(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_80030EE0((s8 **) ((s8 **) arg0)), s32 *, 0x2c));
+    GlibMaterialResource *material = (GlibMaterialResource *) fn_80030EE0((s8 **) arg0);
+    return material->textureCount;
 }
 
 s32 fn_8003CCD8(s32 arg0) {
@@ -298,40 +295,46 @@ s32 fn_8003CFD4(s32 *arg0) {
 }
 
 s32 fn_8003CFE4(s8 *arg0, s32 arg1) {
-    return (s32) ((GXGetTexObjFmt((s8 *) (fn_8002B99C((s8 *) (M2C_FIELD(arg0, s8 **, 8))))) - 1) != 0);
+    GlibShadowLight *self = (GlibShadowLight *) arg0;
+    return (s32) ((GXGetTexObjFmt((s8 *) (fn_8002B99C((s8 *) (self->textures[1])))) - 1) != 0);
 }
 
 s32 fn_8003D018(s8 *arg0) {
+    GlibShadowManager *self = (GlibShadowManager *) arg0;
     s32 var_r4;
 
     var_r4 = (s32) (0);
-    if (((s32) M2C_FIELD(arg0, s32 *, 0xA0) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0xA4) != -1)) {
+    if (((s32) self->camera != 0) && ((s32) self->cameraId != -1)) {
         var_r4 = (s32) (1);
     }
     return (s32) (var_r4);
 }
 
 s32 fn_8003D040(s8 *arg0) {
-    return (s32) (fn_8002B99C((s8 *) (M2C_FIELD(arg0, s8 **, 8))));
+    GlibShadowManager *self = (GlibShadowManager *) arg0;
+    return (s32) (fn_8002B99C((s8 *) (self->texture)));
 }
 
 s32 fn_8003D048(s8 *arg0, s32 arg1) {
-    if ((s32) M2C_FIELD(fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)), s32 *, 0xC) != 0) {
-        return (s32) (fn_8002B99C((s8 *) (M2C_FIELD(fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)), s8 **, 0xC))));
+    GlibShadowLight *light;
+    if ((s32) (light = (GlibShadowLight *) fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)))->textures[2] != 0) {
+        return (s32) (fn_8002B99C((s8 *) ((light = (GlibShadowLight *) fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)))->textures[2])));
     }
     return (s32) (0);
 }
 
 s32 fn_8003D0A8(s8 *arg0, s32 arg1) {
-    if ((s32) M2C_FIELD(fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)), s32 *, 8) != 0) {
-        return (s32) (fn_8002B99C((s8 *) (M2C_FIELD(fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)), s8 **, 8))));
+    GlibShadowLight *light;
+    if ((s32) (light = (GlibShadowLight *) fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)))->textures[1] != 0) {
+        return (s32) (fn_8002B99C((s8 *) ((light = (GlibShadowLight *) fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)))->textures[1])));
     }
     return (s32) (0);
 }
 
 s32 fn_8003D108(s8 *arg0, s32 arg1) {
-    if ((s32) M2C_FIELD(fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)), s32 *, 4) != 0) {
-        return (s32) (fn_8002B99C((s8 *) (M2C_FIELD(fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)), s8 **, 4))));
+    GlibShadowLight *light;
+    if ((s32) (light = (GlibShadowLight *) fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)))->textures[0] != 0) {
+        return (s32) (fn_8002B99C((s8 *) ((light = (GlibShadowLight *) fn_800380BC((s8 *) (arg0), (u32) ((u32) arg1)))->textures[0])));
     }
     return (s32) (0);
 }
@@ -687,17 +690,18 @@ void fn_8003C244(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma dont_inline on
 s8 * fn_8003CA30(s8 *arg0, s16 arg1) {
+    GlibShadowManager *self = (GlibShadowManager *) arg0;
     s32 temp_r3;
     u32 var_r31;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 **, 4) = (s8 *) (&lbl_80348838);
-        temp_r3 = (s32) (M2C_FIELD(arg0, s32 *, 8));
+        self->vtable = &lbl_80348838;
+        temp_r3 = (s32) (self->texture);
         if (temp_r3 != 0) {
             fn_80027CAC((s32) (temp_r3));
-            M2C_FIELD(arg0, s32 *, 8) = (s32) (0);
+            self->texture = 0;
         }
-        for (var_r31 = 0; var_r31 < (u32) M2C_FIELD(arg0, u32 *, 0x10); var_r31++) {
+        for (var_r31 = 0; var_r31 < (u32) self->count; var_r31++) {
             fn_8003BCFC((S_fn_8003BCFC_arg0 *) (arg0), (u32) (var_r31));
         }
         dtor_80027B08((s8 *) (arg0), (s16) (0));
@@ -732,7 +736,8 @@ s32 fn_8003CBA0(s32 *arg0, u32 arg1) {
     if (arg1 >= temp_ret) {
         fn_801A9384((s32) &lbl_803488D0, 0x2D6, (s32) &lbl_80348898);
     }
-    temp_ret_2 = (s32) (fn_8003CEA4((s8 **) (arg0), (s32) (M2C_FIELD(fn_80030F4C((s32 *) (arg0)), s32 *, 0x30))));
+    GlibMaterialResource *material = (GlibMaterialResource *) fn_80030F4C(arg0);
+    temp_ret_2 = (s32) fn_8003CEA4((s8 **) arg0, material->textureInfoOffset);
     temp_r3 = (s32) (temp_ret_2);
     if (temp_r3 == 0) {
         fn_801A9384((s32) &lbl_80348888, 0x2D8, (s32) &lbl_80348864);

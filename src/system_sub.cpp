@@ -108,8 +108,8 @@ void fn_80067580(s8 *arg0);
 void fn_8006760C(s8 *arg0);
 void fn_80067960(s8 *arg0);
 void fn_80067C94(s8 *arg0);
-s32 fn_8006B078(s32 *arg0);
-void fn_80070280(s8 *arg0);
+s32 fn_8006B078(Chara *arg0);
+void fn_80070280(Chara *arg0);
 s32 fn_80071FD8(s32 arg0_pad);
 s32 fn_80072AC8(s32 arg0_pad);
 void fn_80074040(s8 *arg0);
@@ -229,7 +229,7 @@ void fn_8005F208(Chara *arg0) {
         fn_80074040((s8 *) (arg0));
         if ((s32) arg0->unk_1640 == 0) {
             fn_80061434((s8 *) (arg0));
-            fn_80070280((s8 *) (arg0));
+            fn_80070280((Chara *) (arg0));
             fn_80067960((s8 *) (arg0));
             fn_80067C94((s8 *) (arg0));
         }
@@ -538,7 +538,7 @@ s32 fn_8005E0BC(void) {
         found = (s32) (0);
         for (p = lbl_803906D0[i]->head; p != NULL; p = p->next) {
             f = (s32) (p->chara->flags);
-            if ((f & 2) && !(f & 0x10) && (fn_8006B078((s32 *) (p->chara)) == 0)) {
+            if ((f & 2) && !(f & 0x10) && (fn_8006B078((Chara *) (p->chara)) == 0)) {
                 found = (s32) (1);
                 break;
             }
@@ -912,7 +912,7 @@ s32 fn_8005E964(s32 team) {
                 ok = 0;
             }
             if (ok) {
-                if (fn_8006B078((s32 *) chara) == 0 || (chara->state & 0x100000) != 0) {
+                if (fn_8006B078((Chara *) chara) == 0 || (chara->state & 0x100000) != 0) {
                     count++;
                     if ((chara->state2 & 0x10000000) != 0 || (chara->state & 0x20) != 0 || (chara->unk_70 & 0x200000) != 0 ||
                         ((chara->flags & 0x8000000) != 0 && (chara->unk_58 & 2) != 0)) {

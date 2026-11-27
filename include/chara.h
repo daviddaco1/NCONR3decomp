@@ -21,6 +21,7 @@ struct CharaLink {
     Chara *chara;
     CharaLink *prev;
     CharaLink *next;
+    struct CharaTeamNode *members;
 };
 /* Character slot table entry (lbl_803906E0, 25 entries). */
 struct CharaSlot {
@@ -29,12 +30,17 @@ struct CharaSlot {
 };
 struct CharaTeamNode {
     Chara *chara;
-    u8 pad_4[0x8];
+    s32 unk_4;
+    s32 unk_8;
     CharaTeamNode *next;
+    CharaTeamNode *prev;
+    s32 heap;
 };
 struct CharaTeam {
     u8 pad_0[0xC];
     CharaTeamNode *head;
+    CharaTeamNode *tail;
+    s32 heap;
 };
 struct CharaMotion {
     u32 flags;
@@ -48,8 +54,8 @@ struct CharaMotion {
 struct CamCtrl;
 struct CamTcgList;
 
-struct CharaTrack { u32 flags; u8 pad_4[0x14]; }; // 0x18
-struct CharaAimChannel { u32 flags; u8 pad_4[0x1C]; }; // 0x20
+struct CharaTrack { u32 flags; s32 node; Vec pos; f32 radius; }; // 0x18
+struct CharaAimChannel { u32 flags; s32 node; Vec start; Vec end; }; // 0x20
 
 /* Estado de transformación usado también por los controladores de cámara. */
 struct CharaTransform { // 0x2A8
@@ -80,7 +86,7 @@ struct CharaTransform { // 0x2A8
     s32 table_78[32];
     s32 table_F8[32];
     s32 table_178[32];
-    s32 table_1F8[32];
+    f32 table_1F8[32];
     s32 unk_278;
     s32 unk_27C;
     s32 unk_280;
@@ -91,7 +97,7 @@ struct CharaTransform { // 0x2A8
     s32 *channelCount;
     s32 trackMode;
     void *tracks;
-    void *trackState;
+    Vec *trackState;
     s32 trackCount;
 };
 
@@ -126,14 +132,33 @@ struct CharaGrab { // Campos recuperados hasta 0x948.
     u8 pad_6E8[0xE0];
     CharaTrack hit[16];
 };
+struct CharaCommandEntry {
+    s32 flags;
+    s32 command;
+    s32 state;
+    u8 pad_C[8];
+};
+struct CharaActionEntry {
+    s32 flags;
+    s32 command;
+    s32 state;
+    s32 parameter;
+};
 struct CharaTaskPair {
     s32 unk_0;
     s32 unk_4;
 };
 struct CharaMoveSet {
-    u8 pad_0[0x320];
+    u8 pad_0[4];
+    ModelObject *model;
+    u8 pad_8[4];
+    void *work;
+    CharaTrack tracks[16];
+    CharaTrack hurt[16];
+    u8 pad_310[0x10];
     f32 unk_320;
-    u8 pad_324[0x8];
+    u8 pad_324[4];
+    f32 damageScale;
     s32 unk_32C[2];
     s32 unk_334[2];
     s32 unk_33C[2];
@@ -148,9 +173,17 @@ struct Chara {
     s32 type;           // 0x10: team
     s32 unk_14;
     u32 unk_18;         // 0x18: character id
-    u8 pad_1C[0x20];
+    u8 pad_1C[8];
+    s32 hpMax;
+    s32 unk_28;
+    s32 hpBonus;
+    s32 damageAccum;
+    u8 pad_34[8];
     s32 unk_3C;
-    u8 pad_40[0x10];
+    s32 gaugeMax;
+    s32 unk_44;
+    s32 staminaMax;
+    s32 stamina;
     u32 state;
     u32 state2;
     u32 unk_58;
@@ -177,7 +210,12 @@ struct Chara {
     f32 unk_F0;
     f32 unk_F4;
     f32 unk_F8;
-    u8 pad_FC[0x30];
+    u8 pad_FC[4];
+    f32 unk_100;
+    u8 pad_104[8];
+    f32 unk_10C;
+    f32 unk_110;
+    u8 pad_114[0x18];
     f32 unk_12C;
     f32 unk_130;
     s32 unk_134;
@@ -192,13 +230,28 @@ struct Chara {
     s32 unk_15C;
     u8 unk_160[0x1C];
     u32 unk_17C;
-    u8 pad_180[0x824];
+    u8 pad_180[0x4C8];
+    CharaTrack tracks[16];
+    CharaTrack hurt[16];
+    CharaTrack *activeTrack;
+    u8 pad_94C[8];
+    Vec trackStart;
+    f32 radiusStart;
+    u8 pad_964[8];
+    Vec trackEnd;
+    f32 radiusEnd;
+    f32 trackTime;
+    f32 radiusTime;
+    f32 trackDuration;
+    f32 radiusDuration;
+    u8 pad_98C[0x18];
     f32 unk_9A4;
     u8 pad_9A8[0x4];
     s32 unk_9AC;
     s32 unk_9B0;
     s32 unk_9B4;
-    u8 pad_9B8[0x8];
+    s32 unk_9B8;
+    u8 pad_9BC[4];
     s32 unk_9C0;
     u8 pad_9C4[0x4];
     s32 linkStart;
@@ -225,14 +278,36 @@ struct Chara {
     u8 pad_A24[0x170];
     u32 unk_B94;
     u32 unk_B98;
-    u8 pad_B9C[0x848];
+    u8 pad_B9C[0x10];
+    CharaActionEntry actions[48];
+    s32 actionMode;
+    s32 actionState;
+    s32 actionId;
+    s32 actionTimer;
+    u8 pad_EBC[4];
+    CharaCommandEntry commands[64];
+    s32 commandMode;
+    u8 pad_13C4[0x20];
     s32 unk_13E4;
     s32 unk_13E8;
     s32 unk_13EC;
     u8 pad_13F0[0x8];
     CharaTaskPair taskPairs[64];
     s32 taskPairCount;
-    u8 pad_15FC[0x40];
+    s32 unk_15FC;
+    s32 unk_1600;
+    s32 unk_1604;
+    s32 unk_1608;
+    s32 unk_160C;
+    s32 unk_1610;
+    s32 unk_1614;
+    s32 unk_1618;
+    f32 unk_161C;
+    u8 pad_1620[0xC];
+    s32 unk_162C;
+    s32 unk_1630;
+    s32 unk_1634;
+    f32 unk_1638;
     s32 unk_163C;
     s32 unk_1640;
     s32 unk_1644;
@@ -246,7 +321,8 @@ struct Chara {
     f32 rangeMin;
     f32 rangeMax;
     f32 rangeScale;
-    u8 pad_3790[0x34];
+    ModelResource *resources[3];
+    u8 pad_379C[0x28];
     CharaHitEntry *hitList;
     u8 pad_37C8[0x8C];
     Chara *link;        // 0x3854: target
@@ -264,7 +340,11 @@ struct Chara {
     Vec unk_3884;
     f32 unk_3890;
     Vec unk_3894;
-    u8 pad_38A0[0x20];
+    u8 pad_38A0[0x10];
+    s32 unk_38B0;
+    s32 unk_38B4;
+    s32 unk_38B8;
+    s32 unk_38BC;
     s32 unk_38C0;
     s32 unk_38C4;
     u32 unk_38C8;
@@ -274,6 +354,7 @@ struct Chara {
     u8 pad_38D8[0x30];
     CharaLink *group;   // 0x3908
     CharaTeam *team;    // 0x390C
+    s32 heap;          // 0x3910
 };
 
 #endif

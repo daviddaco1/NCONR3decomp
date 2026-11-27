@@ -2,14 +2,11 @@
 #include "m2c_macros.h"
 #include "rvl_mtx.h"
 #include "glib_model.h"
+#include "glib_scene.h"
 
 extern "C" {
 
 struct SK_fn_80033F50_8 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; };
-struct S_fn_80033F50_arg0 {
-    u8 pad_0[0xD0];
-    s32 f_D0;
-};
 struct SK_fn_80034784_8 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; };
 struct SK_fn_800347E4_8 { s32 f_0; };
 struct SK_fn_80034834_8 { s32 f_0; };
@@ -23,7 +20,6 @@ struct SK_fn_8003426C_8 { s32 f_0; };
 struct SK_fn_8003456C_20 { f32 f_0; f32 f_4; f32 f_8; f32 f_C; };
 struct SK_fn_800346FC_8 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; };
 struct S_fn_800346FC_temp_r3 { u8 pad_0[0xC]; u8 f_C; u8 f_D; u8 f_E; u8 f_F; };
-struct VQ3a { s32 pad; virtual void v0(); virtual s32 f(s32); };
 extern u8 lbl_8033AD70[];
 extern u8 lbl_80347C50[];
 extern u8 lbl_80347C88[];
@@ -70,7 +66,7 @@ void fn_80033DE4(s32 arg0);
 s32 fn_80033E58(s32 *arg0);
 void fn_80033EA0(s32 *arg0, s32 *arg1);
 s32 fn_80033F08(s32 *arg0);
-s32 fn_80033F50(S_fn_80033F50_arg0 *arg0, s32 arg1, s32 arg2, f32 *arg3);
+s32 fn_80033F50(GlibModelBody *arg0, s32 arg1, s32 arg2, f32 *arg3);
 void fn_80034064(s32 *arg0);
 s32 fn_800340BC(s32 *arg0);
 void fn_800340D8(s32 *arg0, s32 arg1);
@@ -227,12 +223,14 @@ s32 fn_8003452C(s32 *arg0) {
     return (s32) (fn_8002AD70((s8 *) (fn_8002AB84((s32 *) ((s32 *) temp_r3), (s8 *) (&sp8)))));
 }
 
+#pragma dont_inline on
 s32 * fn_80034638(s32 *arg0, s32 arg1) {
     s32 sp8;
 
     sp8 = (s32) (*arg0);
-    return (s32 *) ((s8 *) M2C_FIELD(fn_800341DC((s32 *) (&sp8)), s32 *, 0xD8) + (arg1 * 0xD0));
+    return (s32 *) &fn_800341DC(&sp8)->materials[arg1];
 }
+#pragma dont_inline reset
 
 void fn_8003467C(s32 *arg0, s32 arg1, s32 arg2) {
     s32 sp8;
@@ -293,19 +291,23 @@ s32 fn_80034A84(s32 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_80034AC8(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x30));
+    GlibScene *scene = (GlibScene *) arg0;
+    return (s32) (scene->unk_30);
 }
 
 void fn_80034AD0(s8 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((M2C_FIELD(arg0, s32 *, 0x20) & ~arg1));
+    GlibModel *model = (GlibModel *) arg0;
+    model->body.attr = (s32) (((s32) model->body.attr & ~arg1));
 }
 
 void fn_80034AE0(s8 *arg0, s32 *arg1) {
-    M2C_FIELD(arg0, s8 **, 0x2C) = (s8 *) (arg1);
+    GlibModelManager *manager = (GlibModelManager *) arg0;
+    manager->nodeNames = (const char **) arg1;
 }
 
 void fn_80034AE8(s8 *arg0, s32 *arg1) {
-    M2C_FIELD(arg0, s8 **, 0x30) = (s8 *) (arg1);
+    GlibModelManager *manager = (GlibModelManager *) arg0;
+    manager->userDataNames = (const char **) arg1;
 }
 
 void fn_80034AF0(s32 arg0, s32 arg1) {
@@ -316,15 +318,17 @@ void fn_80034AF0(s32 arg0, s32 arg1) {
 }
 
 void fn_80034B38(s32 arg0, s32 arg1) {
+    GlibGxState *state = (GlibGxState *) arg0;
     GXGetVtxDescv((s32) (arg0));
-    GXGetVtxAttrFmtv((s32) (arg1), (s32) (arg0 + 0xD8));
-    fn_802E1D14((s8 *) (arg0 + 0x288), (s32 *) (arg0 + 0x28C));
+    GXGetVtxAttrFmtv((s32) (arg1), (s32) (state->formats));
+    fn_802E1D14((s8 *) (&state->lineWidth), (s32 *) (&state->lineOffset));
 }
 
 void fn_80034B88(s8 *arg0, s32 arg1) {
+    GlibGxState *state = (GlibGxState *) arg0;
     GXSetVtxDescv((s32) (arg0));
-    GXSetVtxAttrFmtv((s32) (arg1), (s32) ((arg0 + 0xD8)));
-    GXSetLineWidth((s32) (M2C_FIELD(arg0, u8 *, 0x288)), (s32) (M2C_FIELD(arg0, s32 *, 0x28C)));
+    GXSetVtxAttrFmtv((s32) (arg1), (s32) ((state->formats)));
+    GXSetLineWidth((s32) (state->lineWidth), (s32) (state->lineOffset));
 }
 
 #pragma dont_inline on
@@ -346,16 +350,16 @@ s32 fn_800340BC(s32 *arg0) {
 }
 
 #pragma dont_inline on
-s32 fn_80033F50(S_fn_80033F50_arg0 *arg0, s32 arg1, s32 arg2, f32 *arg3) {
+s32 fn_80033F50(GlibModelBody *arg0, s32 arg1, s32 arg2, f32 *arg3) {
     Mtx sp48;
     Mtx sp18;
     SK_fn_80033F50_8 sp8;
-    s32 temp_r31;
+    GlibModelNode *temp_r31;
 
-    temp_r31 = (s32) (arg0->f_D0 + (arg1 * 0x280));
-    fn_80190874((s8 *) (temp_r31 + 0x40), (s32) (temp_r31));
-    if ((s32) (M2C_FIELD(temp_r31, s32 *, 0x40) & 0x1000) == 0) {
-        fn_8017375C((s32) (arg3), (s32) (arg3), (s32) (temp_r31 + 0x120));
+    temp_r31 = &arg0->nodes[arg1];
+    fn_80190874((s8 *) (&temp_r31->local), (s32) (temp_r31));
+    if ((s32) (temp_r31->local.flags & 0x1000) == 0) {
+        fn_8017375C((s32) (arg3), (s32) (arg3), (s32) (temp_r31->local.baseTransform));
     } else {
         fn_801734E4((s32) (sp48), (s32) (arg3));
         fn_80173760((s8 *) (sp48), (s32) (sp48));
@@ -366,7 +370,7 @@ s32 fn_80033F50(S_fn_80033F50_arg0 *arg0, s32 arg1, s32 arg2, f32 *arg3) {
         fn_80018B0C((s32 *) (&sp8), sp48[0][0], sp48[1][1], sp48[2][2]);
         fn_80173740((s32) (sp18), (s32) (&lbl_8033AD70), (s32) (&sp8));
         fn_801736E0((s8 *) (sp18), (s32) (3), (s32) (arg3), (s32) (3));
-        fn_8017375C((s32) (arg3), (s32) (sp18), (s32) (temp_r31 + 0x120));
+        fn_8017375C((s32) (arg3), (s32) (sp18), (s32) (temp_r31->local.baseTransform));
     }
     return (s32) (1);
 }
@@ -375,14 +379,14 @@ s32 fn_80033F50(S_fn_80033F50_arg0 *arg0, s32 arg1, s32 arg2, f32 *arg3) {
 #pragma dont_inline on
 s32 fn_80034784(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
     SK_fn_80034784_8 sp8;
-    s32 *temp_r3_2;
+    GlibMaterial *temp_r3_2;
     s8 *temp_r3;
 
     sp8.f_0 = *arg0;
-    temp_r3_2 = (s32 *) (fn_80034638((s32 *) (&sp8), (s32) (arg1)));
+    temp_r3_2 = (GlibMaterial *) (fn_80034638((s32 *) (&sp8), (s32) (arg1)));
     temp_r3 = (s8 *) ((s8 *)temp_r3_2 + (arg2 * 4));
-    M2C_FIELD(temp_r3, f32 *, 0x30) = farg0;
-    M2C_FIELD(&temp_r3_2[arg2], f32 *, 0x50) = farg1;
+    temp_r3_2->transS[arg2] = farg0;
+    temp_r3_2->transT[arg2] = farg1;
     return (s32) (temp_r3);
 }
 #pragma dont_inline reset
@@ -391,10 +395,12 @@ s32 fn_80034784(s32 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
 s32 fn_800347E4(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
     SK_fn_800347E4_8 sp8;
     s8 *temp_r3;
+    GlibMaterial *material;
 
     sp8.f_0 = *arg0;
-    temp_r3 = (s8 *) ((s8 *)fn_80034638((s32 *) (&sp8), (s32) (arg1)) + (arg2 * 4));
-    M2C_FIELD(temp_r3, f32 *, 0x30) = farg0;
+    material = (GlibMaterial *) fn_80034638(&sp8.f_0, arg1);
+    temp_r3 = (s8 *) material + arg2 * 4;
+    material->transS[arg2] = farg0;
     return (s32) (temp_r3);
 }
 #pragma dont_inline reset
@@ -403,10 +409,12 @@ s32 fn_800347E4(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
 s32 fn_80034834(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
     SK_fn_80034834_8 sp8;
     s8 *temp_r3;
+    GlibMaterial *material;
 
     sp8.f_0 = *arg0;
-    temp_r3 = (s8 *) ((s8 *)fn_80034638((s32 *) (&sp8), (s32) (arg1)) + (arg2 * 4));
-    M2C_FIELD(temp_r3, f32 *, 0x50) = farg0;
+    material = (GlibMaterial *) fn_80034638(&sp8.f_0, arg1);
+    temp_r3 = (s8 *) material + arg2 * 4;
+    material->transT[arg2] = farg0;
     return (s32) (temp_r3);
 }
 #pragma dont_inline reset
@@ -415,10 +423,12 @@ s32 fn_80034834(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
 s32 fn_80034884(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
     SK_fn_80034884_8 sp8;
     s8 *temp_r3;
+    GlibMaterial *material;
 
     sp8.f_0 = *arg0;
-    temp_r3 = (s8 *) ((s8 *)fn_80034638((s32 *) (&sp8), (s32) (arg1)) + (arg2 * 4));
-    M2C_FIELD(temp_r3, f32 *, 0x70) = farg0;
+    material = (GlibMaterial *) fn_80034638(&sp8.f_0, arg1);
+    temp_r3 = (s8 *) material + arg2 * 4;
+    material->scaleS[arg2] = farg0;
     return (s32) (temp_r3);
 }
 #pragma dont_inline reset
@@ -427,10 +437,12 @@ s32 fn_80034884(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
 s32 fn_800348D4(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
     SK_fn_800348D4_8 sp8;
     s8 *temp_r3;
+    GlibMaterial *material;
 
     sp8.f_0 = *arg0;
-    temp_r3 = (s8 *) ((s8 *)fn_80034638((s32 *) (&sp8), (s32) (arg1)) + (arg2 * 4));
-    M2C_FIELD(temp_r3, f32 *, 0x90) = farg0;
+    material = (GlibMaterial *) fn_80034638(&sp8.f_0, arg1);
+    temp_r3 = (s8 *) material + arg2 * 4;
+    material->scaleT[arg2] = farg0;
     return (s32) (temp_r3);
 }
 #pragma dont_inline reset
@@ -439,10 +451,12 @@ s32 fn_800348D4(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
 s32 fn_80034924(s32 *arg0, s32 arg1, s32 arg2, f32 farg0) {
     SK_fn_80034924_8 sp8;
     s8 *temp_r3;
+    GlibMaterial *material;
 
     sp8.f_0 = *arg0;
-    temp_r3 = (s8 *) ((s8 *)fn_80034638((s32 *) (&sp8), (s32) (arg1)) + (arg2 * 4));
-    M2C_FIELD(temp_r3, f32 *, 0xB0) = farg0;
+    material = (GlibMaterial *) fn_80034638(&sp8.f_0, arg1);
+    temp_r3 = (s8 *) material + arg2 * 4;
+    material->rotation[arg2] = farg0;
     return (s32) (temp_r3);
 }
 #pragma dont_inline reset
@@ -497,7 +511,8 @@ void fn_80034178(s32 *arg0, s32 arg1) {
 
 #pragma dont_inline on
 s32 fn_80033CE4(s32 arg0) {
-    return (s32) (((VQ3a *)fn_80033A0C())->f(arg0) != 0);
+    glib::ManagerEx<GlibModel> *manager = (glib::ManagerEx<GlibModel> *) fn_80033A0C();
+    return manager->Release((GlibHandle *) arg0) != 0;
 }
 #pragma dont_inline reset
 
@@ -536,7 +551,7 @@ void fn_8003426C(s32 arg0, s32 *arg1) {
     temp_r3_2 = (s32) (fn_80034AC8((s8 *) (fn_800389F4())));
     if (temp_r3_2 != 0) {
         fn_8003C110((s8 *) ((s8 *) temp_r3_2), (s32) (arg0), (s32) (fn_8002AD70((s8 *) ((s8 *) temp_r30))), lbl_8049E880[0]);
-        M2C_FIELD(fn_800314AC((s32) (temp_r30)), u16 *, 0xE6) = (u16) ((u16) arg0);
+        ((GlibModelBody *) fn_800314AC(temp_r30))->unk_E6 = (u16) ((u16) arg0);
         fn_80031208((s8 *) ((s8 *) temp_r30), (s32) (0x01000000));
     }
 }
@@ -552,21 +567,21 @@ void fn_8003456C(s32 *arg0) {
     s32 spC;
     s8 *sp8;
     s32 var_r31;
-    s32 temp_r30;
+    GlibModelBody *temp_r30;
     u32 var_r29;
     s8 *temp_ret;
 
     fn_8002AEE0((s32 *) (&sp20), (s32) (0));
     sp18 = (s32) (*arg0);
-    temp_r30 = (s32) (fn_800341DC((s32 *) (&sp18)));
+    temp_r30 = (GlibModelBody *) (fn_800341DC((s32 *) (&sp18)));
     sp14 = (s32) (*arg0);
     sp10 = (s32) (fn_8002AE00((s8 *) (fn_8003452C((s32 *) (&sp14)))));
     fn_80029A90((s32 *) (&sp20), (s32) (&sp10));
-    for (var_r29 = 0U; var_r29 < (u32) M2C_FIELD(temp_r30, u32 *, 0xDC); var_r29++) {
+    for (var_r29 = 0U; var_r29 < (u32) temp_r30->matCount; var_r29++) {
         sp8 = (s8 *) (GetResMat__Q34nw4r3g3d6ResMdlCFi((s8 **) ((s8 **) &sp20), (s32) (var_r29)));
         spC = (s32) (((s32 (*)(s8 **)) fn_80030FB0)(&sp8));
         fn_80030E44((s32 *) (&sp1C), (s32) (&spC));
-        fn_80186078((s8 *) ((s8 *) M2C_FIELD(temp_r30, s32 *, 0xD8) + var_r29 * 0xD0), (s32) (&sp1C));
+        fn_80186078((s8 *) (&temp_r30->materials[var_r29]), (s32) (&sp1C));
     }
 }
 #pragma dont_inline reset

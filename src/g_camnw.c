@@ -111,7 +111,7 @@ s32 fn_8005E8F0(u32 arg0);
 s32 fn_8007093C(s32 *arg0);
 void fn_80071FB4(s8 *arg0);
 void fn_80072A6C(s8 *arg0);
-void fn_80072A84(s8 *arg0);
+void fn_80072A84(Chara *arg0);
 void fn_80072AA0(s8 *arg0);
 void fn_80075FA0(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void fn_80075FE8(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
@@ -947,7 +947,7 @@ void fn_8008BBE0(CamInput *arg0) {
     fn_8008BC70(&arg0->log);
     fn_80071FB4((s8 *) ((s8 *) arg0));
     fn_80072A6C((s8 *) ((s8 *) arg0));
-    fn_80072A84((s8 *) ((s8 *) arg0));
+    fn_80072A84((Chara *) ((s8 *) arg0));
     fn_80072AA0((s8 *) ((s8 *) arg0));
 }
 

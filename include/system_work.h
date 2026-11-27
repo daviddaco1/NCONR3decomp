@@ -13,6 +13,20 @@
  * fn_80170560 y se usan con fn_80170E2C (alloc), fn_80170E84 (free) y fn_80186C78 (carga de
  * archivo). Los indices conocidos se listan en SystemHeap.
  */
+struct SystemRuleConfig {
+    u8 pad_0[4];
+    s32 teamMode;
+    u8 pad_8[0x4C];
+    s32 rule;
+};
+
+struct TeamPosition {
+    f32 x;
+    f32 y;
+    s32 unk_8;
+    s32 unk_C;
+};
+
 enum SystemHeap {
     SYS_HEAP_EFFECT = 0,    /* 0x80C: gl_effect, 0x3F0040 bytes */
     SYS_HEAP_SYSTEM = 1,    /* 0x810: sys_task, 0x196040 bytes */

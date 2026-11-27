@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rvl_render_mode.h"
 #include "m2c_macros.h"
 #include "system_work.h"
 #include "rvl_mtx.h"
@@ -144,16 +145,7 @@ extern u8 lbl_803BE030[];
 /* Estado global del sistema (lbl_803C1A40, 0x870 bytes) */
 
 /* GXRenderModeObj del SDK (campos usados) */
-typedef struct GXRenderModeObj {
-    u32 tvInfo;
-    u16 fbWidth;
-    u16 efbHeight;
-    u16 xfbHeight;
-    u16 viXOrigin;
-    u16 viYOrigin;
-    u16 viWidth;
-    u16 viHeight;
-} GXRenderModeObj;
+
 
 /* Estado de video (lbl_803C22B0, 0x80 bytes) */
 typedef struct VideoWork {

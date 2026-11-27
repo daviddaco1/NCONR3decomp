@@ -1,5 +1,6 @@
 #include "types.h"
 #include "m2c_macros.h"
+#include "glib_render_target.h"
 
 extern "C" {
 
@@ -20,7 +21,8 @@ s32 fn_80035DD8(s32 arg0, s32 arg1, u16 arg2, u16 arg3, s32 arg4, s32 arg5, s32 
 }
 
 s32 fn_80035E70(s8 *arg0) {
-    return (s32)(M2C_FIELD(arg0, s32 *, 0x24) != 0);
+    GlibRenderTarget *target = (GlibRenderTarget *) arg0;
+    return target->active != 0;
 }
 
 } // extern "C"

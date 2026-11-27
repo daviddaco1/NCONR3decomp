@@ -1,35 +1,13 @@
 #include "types.h"
-#include "m2c_macros.h"
+#include "glib_manager.h"
 #include "nw4r_g3d_obj.h"
 #include "rvl_mtx.h"
+#include "glib_process.h"
 
 // Identificador de un elemento de glib::Manager: indice en la tabla y tipo del gestor
-union GlibHandle {
-    u32 raw;
-    struct {
-        u16 index;
-        u16 kind;
-    } s;
-};
-
-// nw4r::ut::LinkListNode / detail::LinkListImpl
-struct GlibLinkNode {
-    GlibLinkNode *next;
-    GlibLinkNode *prev;
-};
-struct GlibLinkList {
-    u32 size;
-    GlibLinkNode end;
-};
-struct GlibLinkIter {
-    GlibLinkNode *node;
-};
 
 namespace glib {
 // Base no polimorfica en 0x0 (dtor_80027B08)
-struct ManagerBase {
-    u32 unk_0;
-};
 
 // Gestor de procesos: tabla de punteros con contador de ocupados y lista de ejecucion
 class ProcManager : public ManagerBase {
@@ -55,19 +33,6 @@ struct GlibProcManagerData {
     u32 capacity;
     GlibLinkList list;          // 0x14 procesos en orden de ejecucion
 };
-
-typedef void (*GlibProcFunc)(void *user, s32 arg);
-
-// glib::Process: nw4r::g3d::ScnObj con una funcion de usuario
-struct GlibProcess {
-    const void *vtable;         // 0x00 vptr de nw4r::g3d::ScnObj
-    u8 scnObj[0xD8];            // 0x04 resto de nw4r::g3d::ScnObj
-    Vec scale;                  // 0xDC
-    u32 flags;                  // 0xE8
-    GlibProcFunc func;          // 0xEC
-    void *user;                 // 0xF0
-};
-
 
 extern "C" {
 
@@ -148,16 +113,18 @@ s8 * dtor_80027B08(s8 *arg0, s16 arg1);
 
 s32 * fn_800432D0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_8004378C((GlibProcess *) (arg0), (void *) (arg1), (GlibProcFunc) (fn_80043BE0), (void *) (arg3), (s32) (arg4), (s32) (arg5));
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (&lbl_80348E8C);
-    M2C_FIELD(arg0, s32 *, 0xF4) = (s32) (1);
-    M2C_FIELD(arg0, s32 *, 0xF8) = (s32) (arg2);
-    fn_80028D8C((s8 *) ((s8 *)arg0 + 0xFC));
+    GlibDrawProcess *self = (GlibDrawProcess *) arg0;
+    self->vtable = &lbl_80348E8C;
+    self->drawFlags = (s32) (1);
+    self->resource = (void *) arg2;
+    fn_80028D8C((s8 *) &self->drawLink);
     return (s32 *) (arg0);
 }
 
 s8 * fn_800436F4(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80044064((GlibProcManagerData *) (arg0), (s32) (arg1), (nw4r::g3d::G3dObj **) (arg2), (u32) (arg3));
-    M2C_FIELD(arg0, s8 **, 4) = (s8 *) (&lbl_80348E00);
+    GlibProcManagerData *self = (GlibProcManagerData *) arg0;
+    self->vtable = &lbl_80348E00;
     return (s8 *) (arg0);
 }
 
@@ -172,7 +139,8 @@ s32 fn_80043730(s32 arg0, s16 arg1) {
 }
 
 s32 fn_80043814(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0xF0));
+    GlibProcess *self = (GlibProcess *) arg0;
+    return (s32) self->user;
 }
 
 #pragma dont_inline on
@@ -244,13 +212,15 @@ s32 fn_80043B90(s8 *arg0, s32 arg1) {
 }
 
 s32 fn_80043C3C(s32 *arg0) {
-    return (s32) M2C_FIELD(arg0, s32 *, 0xf8);
+    GlibDrawProcess *self = (GlibDrawProcess *) arg0;
+    return (s32) self->resource;
 }
 
 #pragma dont_inline on
 s32 ** fn_80043C44(s32 **arg0, s16 arg1) {
-    if (arg0 != NULL) {
-        dtor_80026A40((s8 *) ((s8 *)arg0 + 0xfc), (s16) (-1));
+    if (arg0 != 0) {
+        GlibDrawProcess *self = (GlibDrawProcess *) arg0;
+        dtor_80026A40((s8 *) &self->drawLink, (s16) (-1));
         fn_80043730((s32) (arg0), (s16) (0));
         if (arg1 > 0) {
             fn_800310D8((s32) (arg0));
@@ -269,7 +239,7 @@ s32 fn_80043CB8(s32 arg0, u16 arg1) {
 }
 
 s8 * fn_80043CCC(s8 *arg0, s16 arg1) {
-    if (arg0 != NULL) {
+    if (arg0 != 0) {
         fn_80043F9C((GlibProcManagerData *) (arg0), (s16) (0));
         if (arg1 > 0) {
             fn_80027B74((s32) (arg0));
@@ -279,7 +249,7 @@ s8 * fn_80043CCC(s8 *arg0, s16 arg1) {
 }
 
 s8 * dtor_80043D28(s8 *arg0, s16 arg1) {
-    if (arg0 != NULL) {
+    if (arg0 != 0) {
         __dt__Q44nw4r2ut6detail12LinkListImplFv((s8 *) (arg0), (s32) (0));
         if (arg1 > 0) {
             __dl__FPv((s32) (arg0));
@@ -372,7 +342,7 @@ u32 fn_80043EEC(glib::ProcManager *self) {
     capacity = self->mCapacity;
     if (self->mCount < capacity) {
         for (i = 0; i < capacity; i++) {
-            if (self->mSlots[i] == NULL) {
+            if (self->mSlots[i] == 0) {
                 handle.s.kind = self->GetKind();
                 handle.s.index = i;
                 self->mCount++;
@@ -387,13 +357,13 @@ u32 fn_80043EEC(glib::ProcManager *self) {
 GlibProcManagerData *fn_80043F9C(GlibProcManagerData *self, s16 del) {
     u32 i;
 
-    if (self != NULL) {
+    if (self != 0) {
         self->vtable = lbl_80348E48;
         Clear__Q44nw4r2ut6detail12LinkListImplFv(&self->list);
         for (i = 0; i < self->capacity; i++) {
-            if (self->slots[i] != NULL) {
+            if (self->slots[i] != 0) {
                 Destroy__Q34nw4r3g3d6G3dObjFv(self->slots[i]);
-                self->slots[i] = NULL;
+                self->slots[i] = 0;
             }
         }
         self->count = 0;
@@ -455,7 +425,7 @@ GlibProcManagerData *fn_80044064(GlibProcManagerData *self, s32 arg1, nw4r::g3d:
         fn_801A9384((s32) lbl_80349018, 0x148, (s32) lbl_80348FDC, table);
     }
     for (i = 0; i < self->capacity; i++) {
-        self->slots[i] = NULL;
+        self->slots[i] = 0;
     }
     Clear__Q44nw4r2ut6detail12LinkListImplFv(&self->list);
     return self;
@@ -550,7 +520,7 @@ s32 fn_800441E8(glib::ProcManager *self, GlibHandle *handle) {
         }
         fn_80043B90((s8 *) &self->mList, (s32) self->mSlots[handle->s.index]);
         Destroy__Q34nw4r3g3d6G3dObjFv(self->mSlots[handle->s.index]);
-        self->mSlots[handle->s.index] = NULL;
+        self->mSlots[handle->s.index] = 0;
         handle->raw = 0;
         self->mCount--;
         return 1;
@@ -560,3 +530,4 @@ s32 fn_800441E8(glib::ProcManager *self, GlibHandle *handle) {
 }
 
 } // extern "C"
+

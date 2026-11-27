@@ -8269,3 +8269,126 @@ y 0 pérdidas por unidad y dirección contra el reporte previo. C real sin cambi
 **50,63%** (1.670.376 B; 9.161 funciones). Enlace: **12,66%** (208 unidades).
 Siguiente: continuar las estructuras y firmas de sistema, gráficos y cámaras;
 quedan 3.330 macros antes de reanudar la descompilación de funciones.
+
+
+## Refactor de Etapa 2 — Recursos, colisiones y movimiento de personajes (2026-11-26)
+
+- `system_render.cpp` y `system.cpp` quedan sin macros controladas. Los accesos al
+  personaje, su modelo, el objetivo y el estado de agarre usan `Chara`, `ModelObject`
+  y `CharaGrab`; se retiran las vistas parciales sustituidas por esos tipos.
+- `include/chara.h`: enlaces anterior y siguiente y heap de los nodos de equipo;
+  modelo, memoria de trabajo y dos tablas de 16 pistas por conjunto de movimientos;
+  recursos del personaje y heap de liberación. Se recuperan las tablas de colisión
+  de 0x648 y 0x7C8, la pista activa en 0x948 y sus parámetros de interpolación.
+  `CharaTrack` describe el nodo, la posición y el radio del registro de 0x18 bytes.
+- `system_ctrl.cpp`: las funciones de actualización e interpolación y el registro
+  de pistas usan los tipos compartidos. Se retiran las copias locales de conjuntos
+  de movimientos y pistas. La tabla de constantes conserva su sección de datos pequeños.
+- `include/system_work.h`: configuración de reglas y registro de posición de equipo.
+  La creación y destrucción de nodos y recursos en `system.cpp` usa listas y tablas
+  tipadas. La inicialización conserva explícitamente las recargas de la tabla de equipos
+  entre escrituras de enlaces para mantener las instrucciones originales.
+- `system_sub`, `system_task`, `system_event` y `g_camnw` adoptan las firmas con
+  `Chara *` de `fn_80070280` y `fn_80072A84`, sin añadir conflictos de prototipos.
+- Trinquetes: `M2C_MAX` 3.330 → 3.185 (-145), `CAST_MAX` 981 → 963 (-18);
+  `PROTO_MAX` permanece en 527.
+
+Verificación: recompilación de todos los objetos locales, enlace forzado y SHA-1
+correcto. Las siete unidades tocadas conservan instrucciones, destinos y contenido
+completo de secciones frente a la base; solo varían etiquetas internas de constantes
+locales en `system` y `system_event`, con igual sección, dirección y contenido.
+Reporte global con 0 cambios por unidad y dirección, auditoría global de destinos
+con 0 funciones y workspace con 0 problemas. C real sin cambios: **50,63%**
+(1.670.376 B; 9.161 funciones). Enlace: **12,66%** (208 unidades).
+Siguiente: completar las estructuras de órdenes y consultas de colisión de
+`system_ctrl`, y continuar `system_exec`, `system_proc` y cámaras. Quedan 3.185 macros.
+
+
+## Refactor de Etapa 2 — Vídeo, destinos de renderizado y sonido (2026-11-26)
+
+- `include/rvl_render_mode.h` unifica `GXRenderModeObj` en `file_task`, `sys_task`,
+  `eft_main` y los usuarios de destinos de renderizado. Se distingue el byte de
+  renderizado por campos (0x18) del antialiasing (0x19); el acceso de `file_task`
+  conserva su desplazamiento y recibe el nombre correcto.
+- `include/glib_render_target.h` describe las tablas de texturas de color y profundidad,
+  la máscara de habilitación y el rango activo. `glib_rendertarget` y su módulo de
+  acceso quedan sin macros controladas.
+- `gl_sound.c` queda sin macros controladas: entradas de reproducción con temporizadores
+  y repetición, interpolación de volumen, ranuras de efectos y copia tipada de parámetros
+  de reverberación. Las consultas de memoria conservan los campos aún sin nombre semántico.
+- Trinquetes: `M2C_MAX` 3.185 → 3.078 (-107), `CAST_MAX` 963 → 953 (-10).
+  `PROTO_MAX` permanece en 527.
+
+Verificación: ocho unidades conservan instrucciones, destinos y contenido de secciones;
+solo cambia una etiqueta interna de constante en sonido. Build completo, enlace forzado,
+SHA-1 correcto, workspace 0 y reporte global sin cambios por unidad y dirección.
+C real: **50,63%** (1.670.376 B; 9.161 funciones). La fase de tipos del juego continúa.
+
+
+## Refactor de Etapa 2 — Recursos del personaje y registros de acciones (2026-11-26)
+
+- `system_proc`, `system_ctrl` y `system_act` quedan sin macros controladas.
+- `Chara`: capacidades y valores de vida, medidores y resistencia; multiplicador
+  por conjunto de movimientos, parámetros de desplazamiento y tablas de órdenes
+  y acciones. Los recorridos de miembros de equipo conservan sus enlaces tipados.
+- `include/system_action.h`: recurso y posición de script, estado de ejecución
+  y transformación de la acción, parámetros de creación y registro de configuración.
+  La copia del registro conserva el orden de lectura y escritura de sus campos
+  y de sus tablas de cuatro identificadores y tres pares de parámetros.
+- Las consultas de colisión usan registros de esfera y cápsula con sus posiciones
+  y radios; se retiran las vistas sintéticas sustituidas por tipos compartidos.
+- Las firmas de acceso a personajes en `main_sub`, `system_task`, `system_sub` y
+  `system_event` permanecen coherentes, sin aumentar conflictos de prototipos.
+- Trinquetes: `M2C_MAX` 3.078 → 2.900 (-178), `CAST_MAX` 953 → 947 (-6).
+  `PROTO_MAX` permanece en 527.
+
+Verificación: los 120 objetos locales del juego conservan instrucciones, destinos
+y datos frente a la base del lote, normalizando únicamente los nombres internos de
+constantes por su sección y dirección. Build completo, enlace forzado y SHA-1
+correcto, workspace con 0 problemas y auditoría global de destinos con 0 funciones;
+reporte global con 0 cambios por unidad y dirección. C real sin cambios:
+**50,63%** (1.670.376 B; 9.161 funciones). La fase de tipos del juego continúa con
+`system_exec`, eventos, cámaras y los restantes módulos gráficos y de red.
+
+
+## Refactor de Etapa 2 — Ejecución, animación y materiales (2026-11-26)
+
+- `system_exec.cpp` queda sin macros controladas. `CharaTransform` sustituye once
+  vistas parciales del contexto de transformación y consulta de contactos; se tipan
+  la tabla de tiempos, los segmentos, las cápsulas y las referencias a recursos de
+  los nodos de visualización. Las tablas de dirección usan componentes de `Vec`.
+- `include/glib_anim.h`: estado de animación, control de cuadros, gestor y cabeceras
+  binarias de recursos. `glib_anim` y `glib_anim_access` quedan sin macros controladas;
+  las dos vistas con métodos virtuales ficticios usan ahora `GlManager::IsType`.
+  Las identidades de Scn, Shp, Clr, TexSrt, TexPat, Vis y Chr se comprueban con las
+  cadenas de los métodos de validación y los layouts de los recursos de referencia.
+- `include/glib_manager.h` unifica el handle, la base y la interfaz de gestor usadas
+  por modelos, procesos y escenas. `glib_model_access` llama a `ManagerEx::Release`
+  en lugar de una clase virtual sintética. La extensión común de los objetos de
+  escena queda en `include/glib_scene_object.h`.
+- El nodo de 0x280 contiene tres parámetros inicializados en 0x10 y una transformación
+  local en 0x40. Su matriz base ocupa 0x120 y la matriz del mundo 0x224. Se comparten
+  esos tipos mediante `model_transform.h` y `glib_model.h`, retirando las vistas
+  parciales usadas para recorrer nodos. El bucle de inicialización de parámetros
+  conserva su vista previa para mantener la asignación de registros.
+- `GlibMaterial` describe colores, registros y ocho juegos de traslación, escala y
+  giro de textura. `gl_model` y `glib_model_access` quedan sin macros controladas.
+  Las consultas, las actualizaciones y la inicialización usan la misma tabla de
+  materiales. La captura de estado GX tiene descriptores, formatos y ancho de línea.
+- Trinquetes: `M2C_MAX` 2.900 → 2.603 (-297), `CAST_MAX` 947 → 925 (-22).
+  `PROTO_MAX` permanece en 527. No se incorporan funciones nuevas descompiladas.
+
+Los 120 objetos locales del juego conservan instrucciones, destinos y contenido de
+secciones frente a la base, normalizando los nombres internos de constantes por
+sección y dirección. El reporte global conserva todas las funciones por unidad y
+dirección. Recompilación completa de los objetos locales, enlace forzado y SHA-1
+correcto; workspace con 0 problemas y auditoría global de destinos con 0 funciones.
+C real: **50,63%** (1.670.376 B; 9.161 funciones). La fase continúa con
+sistema de eventos, cámaras, sombras, efectos, red y los demás módulos pendientes.
+
+
+## Refactor de Etapa 2 — Procesos y escenas (2026-11-26)
+
+Recuperada la estructura compartida de procesos de dibujo, con recurso y enlace de lista; `glib_process.cpp` queda sin macros controladas. Tipados los campos del gestor de escenas, los registros de cámaras y los planos del volumen de visión. Cinco clases virtuales sintéticas sustituidas por las interfaces de `ScnManager` y `ScnGroup`, conservando los destinos de llamada.
+
+Eliminados 60 usos: `M2C_MAX` baja de 2603 a 2543 y `CAST_MAX` de 925 a 922. Comparación de instrucciones, relocaciones y datos de los 120 objetos del juego sin diferencias; reporte global sin cambios por unidad y dirección. Enlace forzado con SHA-1 correcto, comprobación global de relocaciones en cero y workspace sin problemas. C real estable: 1.670.376 bytes, 9.161 funciones (50,63%). Continúan pendientes los módulos de sombras y otros subsistemas del juego.

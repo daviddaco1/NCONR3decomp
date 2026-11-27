@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rvl_render_mode.h"
 #include "eft_main_types.h"
 #include "m2c_macros.h"
 #include "system_work.h"
@@ -64,16 +65,7 @@ struct EftArray {
 };
 typedef void (*EftArrayFunc)(void *item, s32 arg);
 
-struct GXRenderModeObj {
-    u32 viTVmode;
-    u16 fbWidth;
-    u16 efbHeight;
-    u16 xfbHeight;
-    u16 viXOrigin;
-    u16 viYOrigin;
-    u16 viWidth;
-    u16 viHeight;
-};
+
 struct EftScreen {
     u8 pad_0[0x54];
     GXRenderModeObj *rmode;

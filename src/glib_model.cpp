@@ -1,4 +1,5 @@
 #include "types.h"
+#include "glib_manager.h"
 #include "m2c_macros.h"
 #include "nw4r_g3d_obj.h"
 #include "rvl_mtx.h"
@@ -16,13 +17,6 @@ struct GlibModelListener_80031594 {
 };
 
 // Identificador de un elemento de glib::ManagerEx: indice en la tabla y tipo del gestor
-union GlibHandle {
-    u32 raw;
-    struct {
-        u16 index;
-        u16 kind;
-    } s;
-};
 
 namespace nw4r {
 namespace g3d {
@@ -39,43 +33,14 @@ namespace glib {
 class Model;
 
 // Base no polimorfica en 0x0 (dtor_80027B08)
-struct ManagerBase {
-    u32 unk_0;
-};
 
 // glib::ManagerEx<T>: tabla de punteros a T con contador de ocupados y lista enlazada
-template <typename T>
-class ManagerEx : public ManagerBase {
-public:
-    virtual ~ManagerEx();                         // at 0x8
-    virtual s32 Release(GlibHandle *handle);     // at 0xC
-    virtual u16 GetKind() const = 0;              // at 0x10
-    virtual s32 IsKind(u16 kind) const = 0;      // at 0x14
-
-    u32 mCount;    // 0x08
-    T **mSlots;    // 0x0C
-    u32 mCapacity; // 0x10
-    u8 mList[0xC]; // 0x14 nw4r::ut::LinkList
-};
 } // namespace glib
 
 // glib::ManagerEx con el puntero a la tabla virtual a la vista (ctor/dtor escritos a mano)
-struct GlibManagerExData {
-    u32 unk_0;
-    const void *vtable;
-    u32 count;
-    void **slots;
-    u32 capacity;
-    u8 list[0xC];
-};
 
 // glib::ModelManager: ManagerEx<Model> y lista de modelos activos
-struct GlibModelManager {
-    GlibManagerExData base;
-    u8 models[0xC];             // 0x20 nw4r::ut::LinkList
-    const char **nodeNames;     // 0x2C nodos a resolver al crear un modelo
-    const char **userDataNames; // 0x30 datos de usuario a resolver por nodo
-};
+
 
 extern "C" {
 
@@ -114,17 +79,7 @@ struct GlibModelCallbackState {
 };
 
 // glib::Model
-struct GlibModel {
-    u32 unk_0;                          // 0x00 base no polimorfica
-    const void *vtable;                 // 0x04
-    nw4r::g3d::ScnMdlSimple *mdl;       // 0x08
-    nw4r::g3d::AnmObjChr *anmChr;       // 0x0C
-    nw4r::g3d::ScnMdlSimple *mdlCalc;   // 0x10 copia para calcular matrices sin tocar mdl
-    GlibScnGroup *group;                // 0x14 hijos que siguen la matriz de mdl
-    u8 pad_18[0x4];
-    GlibModelCallbackState *cbState;    // 0x1C
-    GlibModelBody body;                 // 0x20
-};
+
 struct S_fn_8002ED44_arg0 {
     u8 pad_0[0x8];
     s32 f_8;
@@ -2478,7 +2433,7 @@ GlibModel * fn_80030470(GlibModel *self, s16 del) {
         }
         self->body.nodes = NULL;
         self->body.nodeCount = 0;
-        self->body.unk_D8 = 0;
+        self->body.materials = 0;
         self->body.matCount = 0;
         if (self->mdlCalc != NULL) {
             Destroy__Q34nw4r3g3d6G3dObjFv(self->mdlCalc);

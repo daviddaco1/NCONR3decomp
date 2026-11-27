@@ -1,6 +1,8 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "nw4r_g3d_obj.h"
+#include "glib_anim.h"
+#include "glib_scene_object.h"
 
 
 extern "C" {
@@ -15,8 +17,6 @@ struct S_fn_800299F4_arg0 {
 };
 
 struct SK_fn_8002A57C_8 { s32 f_0; };
-struct VA_8002AB84 { s32 f_0; virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 f(u16); s32 *f_8; s32 *f_C; };
-struct VA_8002AC0C { s32 f_0; virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 f(u16); s32 *f_8; s8 **f_C; };
 extern u8 lbl_80346C10[];
 extern u8 lbl_80346C44[];
 extern u8 lbl_80346C58[];
@@ -240,43 +240,53 @@ s32 fn_8002AD5C(s8 *arg0, void *arg1) {
 }
 
 s32 fn_8002AD70(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 8));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) (animation->anmObj);
 }
 
 s32 fn_8002AD78(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0xC));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) (animation->anmScn);
 }
 
 s32 fn_8002AD80(s8 *arg0) {
-    return (s32) (fn_800282FC((s8 **) (M2C_FIELD(arg0, s8 ***, 8))));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) (fn_800282FC((s8 **) (animation->anmObj)));
 }
 
 s32 fn_8002AD88(s8 *arg0) {
-    return (s32) (fn_80028380((s8 **) (M2C_FIELD(arg0, s8 ***, 8))));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) (fn_80028380((s8 **) (animation->anmObj)));
 }
 
 s32 fn_8002AD90(s8 *arg0) {
-    return (s32) (fn_80028404((s8 **) (M2C_FIELD(arg0, s8 ***, 8))));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) (fn_80028404((s8 **) (animation->anmObj)));
 }
 
 s32 fn_8002AD98(s8 *arg0) {
-    return (s32) (fn_80028480((s8 **) (M2C_FIELD(arg0, s8 ***, 8))));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) (fn_80028480((s8 **) (animation->anmObj)));
 }
 
 s32 fn_8002ADA0(s8 *arg0) {
-    return (s32) (fn_800284FC((s8 **) (M2C_FIELD(arg0, s8 ***, 8))));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) (fn_800284FC((s8 **) (animation->anmObj)));
 }
 
 s32 fn_8002ADA8(s8 *arg0) {
-    return (s32) (fn_80028578((s8 **) (M2C_FIELD(arg0, s8 ***, 8))));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) (fn_80028578((s8 **) (animation->anmObj)));
 }
 
 u32 fn_8002ADB0(s8 *arg0) {
-    return (u32) (M2C_FIELD(arg0, u32 *, 0x14));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (u32) (animation->state.type);
 }
 
 void fn_8002ADB8(s8 *arg0) {
-    fn_800281AC((s8 **) (M2C_FIELD(arg0, s8 ***, 0xC)));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    fn_800281AC((s8 **) (animation->anmScn));
 }
 
 s8 * fn_8002ADC0(s8 *arg0) {
@@ -308,11 +318,13 @@ void fn_8002ADF0(s32 arg0, s32 arg1) {
 }
 
 s32 fn_8002ADF8(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x18));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) (animation->state.frameBits);
 }
 
 s32 fn_8002AE00(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0xE8));
+    GlibSceneObject *object = (GlibSceneObject *) arg0;
+    return object->flags;
 }
 
 s32 fn_8002AE08(s32 arg0) {
@@ -399,24 +411,25 @@ void fn_8002A57C(s32 *arg0, f32 farg0) {
     SK_fn_8002A57C_8 sp8;
     s32 temp_r3;
     s8 *temp_r3_2;
-    s8 *p;
+    GlAnimState *p;
 
     temp_r3 = (s32) (fn_80029934());
     sp8.f_0 = *arg0;
     temp_r3_2 = (s8 *) (fn_8002AC0C((s32 *) ((s32 *) temp_r3), (s8 *) (&sp8)));
     fn_80027E60((s8 *) (temp_r3_2), (s32) (0x10));
     fn_80027E3C((s8 *) (temp_r3_2), (s32) (2));
-    p = (s8 *) (fn_8002ADC0((s8 *) (temp_r3_2)));
-    farg0 -= M2C_FIELD(p, f32 *, 0x10);
-    M2C_FIELD(p, f32 *, 8) = fn_8002AE44(farg0, -M2C_FIELD(p, f32 *, 0x10), M2C_FIELD(p, f32 *, 0xC));
+    p = (GlAnimState *) (fn_8002ADC0((s8 *) (temp_r3_2)));
+    farg0 -= p->updateRate;
+    p->frame = fn_8002AE44(farg0, -p->updateRate, p->endFrame);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 s32 fn_8002AB84(s32 *arg0, s8 *arg1) {
-    VA_8002AB84 *a = (VA_8002AB84 *) arg0;
-    if (a->f(M2C_FIELD(arg1, u16 *, 2)) != 0) {
-        return (s32) (a->f_C[M2C_FIELD(arg1, u16 *, 0)]);
+    GlHandle *handle = (GlHandle *) arg1;
+    GlManager *a = (GlManager *) arg0;
+    if (a->IsType(handle->s.type) != 0) {
+        return (s32) (a->items[handle->s.index]);
     }
     fn_801A9384((s32) &lbl_80346C8C, 0x127, (s32) &lbl_80346C58, 0);
     return (s32) (0);
@@ -425,9 +438,10 @@ s32 fn_8002AB84(s32 *arg0, s8 *arg1) {
 
 #pragma dont_inline on
 s8 * fn_8002AC0C(s32 *arg0, s8 *arg1) {
-    VA_8002AC0C *a = (VA_8002AC0C *) arg0;
-    if (a->f(M2C_FIELD(arg1, u16 *, 2)) != 0) {
-        return (s8 *) (a->f_C[M2C_FIELD(arg1, u16 *, 0)]);
+    GlHandle *handle = (GlHandle *) arg1;
+    GlManager *a = (GlManager *) arg0;
+    if (a->IsType(handle->s.type) != 0) {
+        return (s8 *) (a->items[handle->s.index]);
     }
     fn_801A9384((s32) &lbl_80346C44, 0x127, (s32) &lbl_80346C10, 0);
     return (s8 *) (NULL);

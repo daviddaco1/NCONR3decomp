@@ -1,6 +1,9 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "rvl_mtx.h"
+#include "glib_shadow.h"
+#include "glib_camera.h"
+#include "glib_physics.h"
 
 extern "C" {
 
@@ -51,21 +54,24 @@ void fn_801A9384(s32 arg0, s32 arg1, s32 arg2, ...);
 void fn_8030CA68(s8 *arg0, s32 *arg1);
 
 s32 fn_8003D25C(s32 arg0, s8 *arg1, s8 *arg2, s8 *arg3, s32 arg4) {
+    const Vec *position = (const Vec *) arg1;
+    const Vec *target = (const Vec *) arg2;
+    const Vec *up = (const Vec *) arg3;
     s32 *temp_r3;
-    s32 *temp_r3_2;
+    GlibShadowLight *temp_r3_2;
 
     temp_r3 = (s32 *) (fn_800389F4());
     if (fn_80038160((s32 *) (temp_r3)) != 0) {
-        temp_r3_2 = (s32 *) (fn_800380BC((s8 *) (fn_80034AC8((s8 *) (temp_r3))), (u32) ((u32) arg0)));
-        M2C_FIELD(temp_r3_2, f32 *, 0x10) = (f32) M2C_FIELD(arg1, f32 *, 0);
-        M2C_FIELD(temp_r3_2, f32 *, 0x14) = (f32) M2C_FIELD(arg1, f32 *, 4);
-        M2C_FIELD(temp_r3_2, f32 *, 0x18) = (f32) M2C_FIELD(arg1, f32 *, 8);
-        M2C_FIELD(temp_r3_2, f32 *, 0x1C) = (f32) M2C_FIELD(arg2, f32 *, 0);
-        M2C_FIELD(temp_r3_2, f32 *, 0x20) = (f32) M2C_FIELD(arg2, f32 *, 4);
-        M2C_FIELD(temp_r3_2, f32 *, 0x24) = (f32) M2C_FIELD(arg2, f32 *, 8);
-        M2C_FIELD(temp_r3_2, f32 *, 0x28) = (f32) M2C_FIELD(arg3, f32 *, 0);
-        M2C_FIELD(temp_r3_2, f32 *, 0x2C) = (f32) M2C_FIELD(arg3, f32 *, 4);
-        M2C_FIELD(temp_r3_2, f32 *, 0x30) = (f32) M2C_FIELD(arg3, f32 *, 8);
+        temp_r3_2 = (GlibShadowLight *) (fn_800380BC((s8 *) (fn_80034AC8((s8 *) (temp_r3))), (u32) ((u32) arg0)));
+        temp_r3_2->camera.position.x = (f32) position->x;
+        temp_r3_2->camera.position.y = (f32) position->y;
+        temp_r3_2->camera.position.z = (f32) position->z;
+        temp_r3_2->camera.target.x = (f32) target->x;
+        temp_r3_2->camera.target.y = (f32) target->y;
+        temp_r3_2->camera.target.z = (f32) target->z;
+        temp_r3_2->camera.up.x = (f32) up->x;
+        temp_r3_2->camera.up.y = (f32) up->y;
+        temp_r3_2->camera.up.z = (f32) up->z;
         return (s32) (1);
     }
     return (s32) (0);
@@ -73,15 +79,15 @@ s32 fn_8003D25C(s32 arg0, s8 *arg1, s8 *arg2, s8 *arg3, s32 arg4) {
 
 s32 fn_8003D310(s32 arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     s32 *temp_r3;
-    s32 *temp_r3_2;
+    GlibShadowLight *temp_r3_2;
 
     temp_r3 = (s32 *) (fn_800389F4());
     if (fn_80038160((s32 *) (temp_r3)) != 0) {
-        temp_r3_2 = (s32 *) (fn_800380BC((s8 *) (fn_80034AC8((s8 *) (temp_r3))), (u32) ((u32) arg0)));
-        M2C_FIELD(temp_r3_2, f32 *, 0x38) = farg2;
-        M2C_FIELD(temp_r3_2, f32 *, 0x3C) = farg3;
-        M2C_FIELD(temp_r3_2, f32 *, 0x40) = farg0;
-        M2C_FIELD(temp_r3_2, f32 *, 0x44) = farg1;
+        temp_r3_2 = (GlibShadowLight *) (fn_800380BC((s8 *) (fn_80034AC8((s8 *) (temp_r3))), (u32) ((u32) arg0)));
+        temp_r3_2->camera.aspect = farg2;
+        temp_r3_2->camera.unk_2C = farg3;
+        temp_r3_2->camera.unk_30 = farg0;
+        temp_r3_2->camera.unk_34 = farg1;
         return (s32) (1);
     }
     return (s32) (0);
@@ -146,7 +152,8 @@ void fn_8003D588(void) {
 }
 
 s32 fn_8003D58C(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 4));
+    GlibPhysicsPool *self = (GlibPhysicsPool *) arg0;
+    return (s32) self->pool;
 }
 
 void fn_8003D594(s32 arg0, s32 arg1) {
@@ -164,7 +171,8 @@ s32 fn_8003D59C(s32 arg0, s32 arg1) {
 }
 
 s32 fn_8003DB44(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_8003DAF0((s8 **) ((s8 **) arg0)), s32 *, 0xA8));
+    GlibCameraData *camera = (GlibCameraData *) fn_8003DAF0((s8 **) arg0);
+    return camera->projectionType;
 }
 
 s8 * fn_8003DAF0(s8 **arg0) {

@@ -6,6 +6,8 @@
 
 extern "C" {
 
+struct S_fn_8018622C_temp_r6 { u8 pad_0[0x10]; s32 f_10; s32 f_14; s32 f_18; };
+
 struct SK_fn_801863E0_18 { s32 f_0; f32 f_4; f32 f_8; f32 f_C; f32 f_10; f32 f_14; f32 f_18; f32 f_1C; f32 f_20; f32 f_24; f32 f_28; f32 f_2C; };
 struct SK_fn_801863E0_10 { s32 f_0; f32 f_4; };
 struct SK_fn_801863E0_C { s32 f_0; };
@@ -20,16 +22,7 @@ struct S_fn_801863E0_arg0 {
     u8 pad_5C[0x210];
     s32 f_26C;
 };
-struct S_fn_80183CA0_arg0 {
-    s32 f_0;
-    u8 pad_4[0x10];
-    f32 f_14;
-    u8 pad_18[0x4];
-    s8 * f_1C;
-    s32 f_20;
-};
 struct GXColor_80186078 { u8 r; u8 g; u8 b; u8 a; };
-struct S_fn_80186078_temp_r4 { u8 pad_0[0x30]; f32 f_30; u8 pad_34[0x1C]; f32 f_50; u8 pad_54[0x1C]; f32 f_70; u8 pad_74[0x1C]; f32 f_90; u8 pad_94[0x1C]; f32 f_B0; };
 
 struct S_fn_80183170_arg0 { u8 pad_0[0x30]; s32 * f_30; s32 f_34; };
 struct S_fn_801831EC_arg0 { s32 f_0; u8 pad_4[0x4]; f32 f_8; f32 f_C; u8 pad_10[0x8]; f32 f_18; u8 pad_1C[0x14]; s8 * f_30; s32 f_34; };
@@ -37,10 +30,6 @@ struct S_fn_80183348_arg1 { u8 pad_0[0x30]; s32 * f_30; s32 f_34; };
 struct S_fn_801833C8_arg0 { s32 f_0; u8 pad_4[0x4]; f32 f_8; f32 f_C; u8 pad_10[0x8]; f32 f_18; };
 struct S_fn_801833C8_arg1 { u8 pad_0[0x30]; s8 * f_30; s32 f_34; };
 struct S_fn_80183950_arg0 { u8 pad_0[0x30]; s32 * f_30; s32 f_34; };
-struct S_fn_8018622C_temp_r6 { u8 pad_0[0x10]; s32 f_10; s32 f_14; s32 f_18; };
-struct S_fn_80186734_var_r31 { s8 * f_0; u8 pad_4[0x4]; S_fn_80186734_var_r31 * f_8; };
-struct S_fn_8018677C_var_r31 { s8 * f_0; u8 pad_4[0x4]; S_fn_8018677C_var_r31 * f_8; };
-struct S_fn_80186A40_var_r31 { s8 * f_0; u8 pad_4[0x4]; S_fn_80186A40_var_r31 * f_8; };
 /* Cuaternion de animacion (PSQ, alineado a 16 en pila). */
 struct Quat { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(16)));
 /* Cuaternion comprimido: 16 bits altos de cada componente. */
@@ -58,41 +47,24 @@ struct AnimTrack {
 };
 
 /* Pose del modelo: el bloque en 0x1C apunta al juego de pistas. */
-struct ModelAnimRef {
-    u8 pad_0[0x4];
-    AnimTrack *track;
-    f32 endFrame;
-    f32 startFrame;
-};
 
 /* Nodo del modelo (0x280 bytes). */
-struct ModelNodeState {
-    u32 flags;
-};
-struct ModelNode {
-    u32 flags;
-    u8 pad_4[0x3C];
-    ModelNodeState state;
-};
-struct ModelNodeSet {
-    u8 pad_0[0xD4];
-    u32 count;
-    u8 pad_D8[0x20];
-    u32 flags;
-};
 
 /* Nodo de animacion: pistas (offsets relativos al nodo en el archivo). */
 struct AnimNode {
     u16 unk_0;
     s16 trackCount;
     AnimTrack *tracks;
+    f32 endFrame;
+    f32 startFrame;
 };
+typedef AnimNode ModelAnimRef;
 
 /* Archivo de animacion: tabla de nodos (offsets relativos al archivo). */
 struct AnimRes {
     u16 unk_0;
     u16 relocated;
-    s16 unk_4;
+    s16 firstNode;
     s16 nodeCount;
     AnimNode **nodes;
 };
@@ -199,7 +171,7 @@ void fn_801838E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 fn_80183950(S_fn_80183950_arg0 *arg0, s32 arg1);
 s32 fn_80183C00(s8 *arg0, s32 arg1);
 s32 fn_80183C48(s32 arg0, s32 arg1, s32 arg2);
-s32 fn_80183CA0(S_fn_80183CA0_arg0 *arg0, s8 *arg1, s32 arg2, f32 farg0);
+s32 fn_80183CA0(ModelAnim *arg0, s8 *arg1, s32 arg2, f32 farg0);
 s32 fn_80183D68(s8 *arg0);
 void fn_8018462C(s8 *arg0, s32 arg1);
 void fn_80185194(CompQuat *out, Quat *in);
@@ -275,24 +247,26 @@ void fn_801852C8(s8 *arg0, f32 farg0, f32 farg1, f32 farg2) {
 #pragma dont_inline reset
 
 s32 fn_80186374(s8 *arg0, s32 arg1) {
+    GlibModelNode *node = (GlibModelNode *) arg0;
     s32 spC;
     s32 sp8;
 
-    spC = (s32) (M2C_FIELD(arg0, s32 *, 0x26C));
+    spC = (s32) (node->eventHandle);
     if (fn_80048680((s32 *) (&spC), (s32) (4)) != 1) {
-        sp8 = (s32) (M2C_FIELD(arg0, s32 *, 0x26C));
+        sp8 = (s32) (node->eventHandle);
         return (s32) (fn_80048634((s32 *) (&sp8), (s32) (arg1)));
     }
     return (s32) (0);
 }
 
 s8 * fn_801864A4(s8 *arg0, u32 arg1) {
+    GlibModelBody *body = (GlibModelBody *) arg0;
     u32 temp_r4;
 
     if (arg1 < 0x1CU) {
-        temp_r4 = (u32) (M2C_FIELD((arg0 + (arg1 * 4)), u32 *, 0x60));
-        if (temp_r4 < (u32) M2C_FIELD(arg0, u32 *, 0xD4)) {
-            return (s8 *) (M2C_FIELD(arg0, s32 *, 0xD0) + (temp_r4 * 0x280));
+        temp_r4 = (u32) (body->nodeIndex[arg1]);
+        if (temp_r4 < (u32) body->nodeCount) {
+            return (s8 *) (&body->nodes[temp_r4]);
         }
     }
     return (s8 *) (NULL);
@@ -434,32 +408,35 @@ s32 fn_801863E0(S_fn_801863E0_arg0 *arg0) {
 
 #pragma dont_inline on
 s32 fn_80183C00(s8 *arg0, s32 arg1) {
+    AnimRes *resource = (AnimRes *) arg0;
     s16 temp_r5;
 
     if (arg0 == NULL) {
         return (s32) (0);
     }
-    temp_r5 = (s16) (M2C_FIELD(arg0, s16 *, 4));
-    if ((arg1 < temp_r5) || (arg1 >= (s32) (temp_r5 + M2C_FIELD(arg0, s16 *, 6)))) {
+    temp_r5 = (s16) (resource->firstNode);
+    if ((arg1 < temp_r5) || (arg1 >= (s32) (temp_r5 + resource->nodeCount))) {
         return (s32) (0);
     }
-    return (s32) (*(s32 *)(M2C_FIELD(arg0, s8 **, 8) + ((arg1 - temp_r5) * 4)));
+    return (s32) ((s32) resource->nodes[arg1 - temp_r5]);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 s32 fn_80183C48(s32 arg0, s32 arg1, s32 arg2) {
+    AnimRes *resource = (AnimRes *) arg1;
     s16 temp_r6;
 
     if ((s32) arg1 == 0) {
         return (s32) (0);
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (0);
-    temp_r6 = (s16) (M2C_FIELD(arg1, s16 *, 4));
-    if (((s32) arg2 < temp_r6) || ((s32) arg2 >= (s32) (temp_r6 + M2C_FIELD(arg1, s16 *, 6)))) {
+    ModelAnim *animation = (ModelAnim *) arg0;
+    animation->ref = NULL;
+    temp_r6 = (s16) (resource->firstNode);
+    if (((s32) arg2 < temp_r6) || ((s32) arg2 >= (s32) (temp_r6 + resource->nodeCount))) {
         return (s32) (0);
     }
-    return (s32) (*(s32 *)(M2C_FIELD(arg1, s8 **, 8) + ((arg2 - temp_r6) * 4)) != 0);
+    return (s32) ((s32) resource->nodes[arg2 - temp_r6] != 0);
 }
 #pragma dont_inline reset
 
@@ -482,44 +459,46 @@ f32 fn_80185BA4(s8 *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-s32 fn_80183CA0(S_fn_80183CA0_arg0 *arg0, s8 *arg1, s32 arg2, f32 farg0) {
+s32 fn_80183CA0(ModelAnim *arg0, s8 *arg1, s32 arg2, f32 farg0) {
+    AnimRes *resource = (AnimRes *) arg1;
     s16 temp_r6;
-    s8 *temp_r4;
+    AnimNode *temp_r4;
 
     if (arg1 == NULL) {
         return (s32) (0);
     }
-    arg0->f_1C = NULL;
-    temp_r6 = (s16) (M2C_FIELD(arg1, s16 *, 4));
-    if ((arg2 < temp_r6) || (arg2 >= (s32) (temp_r6 + M2C_FIELD(arg1, s16 *, 6)))) {
+    arg0->ref = NULL;
+    temp_r6 = (s16) (resource->firstNode);
+    if ((arg2 < temp_r6) || (arg2 >= (s32) (temp_r6 + resource->nodeCount))) {
         return (s32) (0);
     }
-    temp_r4 = (s8 *) (*(s32 *)(M2C_FIELD(arg1, s8 **, 8) + ((arg2 - temp_r6) * 4)));
+    temp_r4 = (AnimNode *) ((s32) resource->nodes[arg2 - temp_r6]);
     if (temp_r4 == NULL) {
         return (s32) (0);
     }
-    arg0->f_1C = temp_r4;
-    arg0->f_20 = arg2;
+    arg0->ref = temp_r4;
+    arg0->index = arg2;
     if (lbl_804A0FE0[0] == farg0) {
-        arg0->f_14 = (f32) M2C_FIELD(temp_r4, f32 *, 8);
+        arg0->unk_14 = (f32) temp_r4->endFrame;
     } else {
-        arg0->f_14 = farg0;
+        arg0->unk_14 = farg0;
     }
     fn_8018462C((s8 *) (arg0), (s32) (0));
-    arg0->f_0 = (s32) (arg0->f_0 & 0xFFFFFFFD);
+    arg0->flags = (s32) (arg0->flags & 0xFFFFFFFD);
     return (s32) (fn_80183D68((s8 *) (arg0)));
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_80185A94(s8 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+    JointChannel *channel = (JointChannel *) arg0;
     if ((lbl_804A0FE0[0] == farg1) || (farg0 >= farg1)) {
-        fn_80018AD0((s8 *) ((s8 *) M2C_FIELD(arg0, s32 *, 0x28)), (s8 *) ((s8 *) &lbl_8035E7C0 + (arg1 * 0x10)));
-        fn_80018AD0((s8 *) (arg0 + 0x10), (s8 *) ((s8 *) &lbl_8035E7C0 + (arg1 * 0x10)));
-        M2C_FIELD(arg0, s32 *, 0) = (s32) ((M2C_FIELD(arg0, s32 *, 0) & 0xFFFFFFFD));
+        fn_80018AD0((s8 *) ((s8 *) channel->target), (s8 *) ((s8 *) &lbl_8035E7C0 + (arg1 * 0x10)));
+        fn_80018AD0((s8 *) (&channel->rot), (s8 *) ((s8 *) &lbl_8035E7C0 + (arg1 * 0x10)));
+        channel->unk_0 = (s32) ((channel->unk_0 & 0xFFFFFFFD));
         return;
     }
-    fn_80020D1C(M2C_FIELD(arg0, s8 **, 0x28), arg0 + 0x10, (s8 *) &lbl_8035E7C0 + (arg1 * 0x10), (farg0 - farg2) / (farg1 - farg2));
+    fn_80020D1C((s8 *) channel->target, &channel->rot, (s8 *) &lbl_8035E7C0 + (arg1 * 0x10), (farg0 - farg2) / (farg1 - farg2));
 }
 #pragma dont_inline reset
 
@@ -558,75 +537,75 @@ void fn_80186BA0(ResEntry *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma dont_inline on
 s8 * fn_80186078(s8 *arg0, s32 arg1) {
+    GlibMaterial *material = (GlibMaterial *) arg0;
     s32 i_ctr;
     GXColor_80186078 sp8;
-    S_fn_80186078_temp_r4 *temp_r4;
+
 
     if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (0);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (0);
-        M2C_FIELD(arg0, s32 *, 8) = (s32) (4);
+        material->flags = (s32) (0);
+        material->unk_4 = (s32) (0);
+        material->colorMode = (s32) (4);
         GXGetChanMatColor__Q34nw4r3g3d10ResMatChanCF12_GXChannelIDP8_GXColor((s32 *) ((s32 *) arg1), (s32) (0), (s8 *) ((u8 *) &sp8));
-        M2C_FIELD(arg0, u8 *, 0xC) = (u8) (sp8.r);
-        M2C_FIELD(arg0, u8 *, 0xD) = (u8) (sp8.g);
-        M2C_FIELD(arg0, u8 *, 0xE) = (u8) (sp8.b);
+        material->materialColor.r = (u8) (sp8.r);
+        material->materialColor.g = (u8) (sp8.g);
+        material->materialColor.b = (u8) (sp8.b);
         GXGetChanMatColor__Q34nw4r3g3d10ResMatChanCF12_GXChannelIDP8_GXColor((s32 *) ((s32 *) arg1), (s32) (2), (s8 *) ((u8 *) &sp8));
-        M2C_FIELD(arg0, u8 *, 0xF) = (u8) (sp8.a);
-        M2C_FIELD(arg0, s32 *, 0x10) = (s32) (0);
+        material->materialColor.a = (u8) (sp8.a);
+        material->channelFlags = (s32) (0);
         GXGetChanAmbColor__Q34nw4r3g3d10ResMatChanCF12_GXChannelIDP8_GXColor((s32 *) ((s32 *) arg1), (s32) (0), (s8 *) ((u8 *) &sp8));
-        M2C_FIELD(arg0, u8 *, 0x14) = (u8) (sp8.r);
-        M2C_FIELD(arg0, u8 *, 0x15) = (u8) (sp8.g);
-        M2C_FIELD(arg0, u8 *, 0x16) = (u8) (sp8.b);
-        M2C_FIELD(arg0, u8 *, 0x17) = (u8) (sp8.a);
-        M2C_FIELD(arg0, u8 *, 0x1B) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1A) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x19) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x18) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1F) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1E) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1D) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1C) = (u8) (0xFF);
-        M2C_FIELD(arg0, s16 *, 0x26) = (s16) (0);
-        M2C_FIELD(arg0, s16 *, 0x24) = (s16) (0);
-        M2C_FIELD(arg0, s16 *, 0x22) = (s16) (0);
-        M2C_FIELD(arg0, s16 *, 0x20) = (s16) (0);
-        M2C_FIELD(arg0, s32 *, 0x28) = (s32) (0);
-        M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (0);
+        material->ambientColor.r = (u8) (sp8.r);
+        material->ambientColor.g = (u8) (sp8.g);
+        material->ambientColor.b = (u8) (sp8.b);
+        material->ambientColor.a = (u8) (sp8.a);
+        material->registerColor[0].a = (u8) (0xFF);
+        material->registerColor[0].b = (u8) (0xFF);
+        material->registerColor[0].g = (u8) (0xFF);
+        material->registerColor[0].r = (u8) (0xFF);
+        material->registerColor[1].a = (u8) (0xFF);
+        material->registerColor[1].b = (u8) (0xFF);
+        material->registerColor[1].g = (u8) (0xFF);
+        material->registerColor[1].r = (u8) (0xFF);
+        material->tevColor[3] = (s16) (0);
+        material->tevColor[2] = (s16) (0);
+        material->tevColor[1] = (s16) (0);
+        material->tevColor[0] = (s16) (0);
+        material->unk_28 = (s32) (0);
+        material->unk_2C = (s32) (0);
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (0);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (0);
-        M2C_FIELD(arg0, s32 *, 8) = (s32) (4);
-        M2C_FIELD(arg0, u8 *, 0xF) = (u8) (0xFFU);
-        M2C_FIELD(arg0, u8 *, 0xE) = (u8) (0xFFU);
-        M2C_FIELD(arg0, u8 *, 0xD) = (u8) (0xFFU);
-        M2C_FIELD(arg0, u8 *, 0xC) = (u8) (0xFFU);
-        M2C_FIELD(arg0, s32 *, 0x10) = (s32) (0);
-        M2C_FIELD(arg0, u8 *, 0x17) = (u8) (0xFFU);
-        M2C_FIELD(arg0, u8 *, 0x16) = (u8) (0xFFU);
-        M2C_FIELD(arg0, u8 *, 0x15) = (u8) (0xFFU);
-        M2C_FIELD(arg0, u8 *, 0x14) = (u8) (0xFFU);
-        M2C_FIELD(arg0, u8 *, 0x1B) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1A) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x19) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x18) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1F) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1E) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1D) = (u8) (0xFF);
-        M2C_FIELD(arg0, u8 *, 0x1C) = (u8) (0xFF);
-        M2C_FIELD(arg0, s16 *, 0x26) = (s16) (0);
-        M2C_FIELD(arg0, s16 *, 0x24) = (s16) (0);
-        M2C_FIELD(arg0, s16 *, 0x22) = (s16) (0);
-        M2C_FIELD(arg0, s16 *, 0x20) = (s16) (0);
-        M2C_FIELD(arg0, s32 *, 0x28) = (s32) (0);
-        M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (0);
+        material->flags = (s32) (0);
+        material->unk_4 = (s32) (0);
+        material->colorMode = (s32) (4);
+        material->materialColor.a = (u8) (0xFFU);
+        material->materialColor.b = (u8) (0xFFU);
+        material->materialColor.g = (u8) (0xFFU);
+        material->materialColor.r = (u8) (0xFFU);
+        material->channelFlags = (s32) (0);
+        material->ambientColor.a = (u8) (0xFFU);
+        material->ambientColor.b = (u8) (0xFFU);
+        material->ambientColor.g = (u8) (0xFFU);
+        material->ambientColor.r = (u8) (0xFFU);
+        material->registerColor[0].a = (u8) (0xFF);
+        material->registerColor[0].b = (u8) (0xFF);
+        material->registerColor[0].g = (u8) (0xFF);
+        material->registerColor[0].r = (u8) (0xFF);
+        material->registerColor[1].a = (u8) (0xFF);
+        material->registerColor[1].b = (u8) (0xFF);
+        material->registerColor[1].g = (u8) (0xFF);
+        material->registerColor[1].r = (u8) (0xFF);
+        material->tevColor[3] = (s16) (0);
+        material->tevColor[2] = (s16) (0);
+        material->tevColor[1] = (s16) (0);
+        material->tevColor[0] = (s16) (0);
+        material->unk_28 = (s32) (0);
+        material->unk_2C = (s32) (0);
     }
     for (i_ctr = 0; i_ctr < 8; i_ctr++) {
-        temp_r4 = (S_fn_80186078_temp_r4 *) (arg0 + (i_ctr * 4));
-        temp_r4->f_30 = (f32) lbl_804A1018[0];
-        temp_r4->f_50 = (f32) lbl_804A1018[0];
-        temp_r4->f_70 = (f32) lbl_804A1018[1];
-        temp_r4->f_90 = (f32) lbl_804A1018[1];
-        temp_r4->f_B0 = (f32) lbl_804A1018[0];
+        material->transS[i_ctr] = (f32) lbl_804A1018[0];
+        material->transT[i_ctr] = (f32) lbl_804A1018[0];
+        material->scaleS[i_ctr] = (f32) lbl_804A1018[1];
+        material->scaleT[i_ctr] = (f32) lbl_804A1018[1];
+        material->rotation[i_ctr] = (f32) lbl_804A1018[0];
     }
     return (s8 *) (arg0);
 }
@@ -666,7 +645,7 @@ s32 fn_801831EC(S_fn_801831EC_arg0 *arg0, s32 arg1, f32 farg0) {
         arg0->f_0 = (s32) ((temp_r4 & 0xFFFFFDFF) ^ 4);
     }
     for (var_r30 = 0; var_r30 < arg0->f_34; var_r30++) {
-        if (fn_80183CA0((S_fn_80183CA0_arg0 *) (arg0), (s8 *) (((s32 *) arg0->f_30)[var_r30]), (s32) (arg1), farg0) != 0) {
+        if (fn_80183CA0((ModelAnim *) (arg0), (s8 *) (((s32 *) arg0->f_30)[var_r30]), (s32) (arg1), farg0) != 0) {
             return (s32) (var_r30);
         }
     }
@@ -708,7 +687,7 @@ s32 fn_801833C8(S_fn_801833C8_arg0 *arg0, S_fn_801833C8_arg1 *arg1, s32 arg2, f3
         arg0->f_0 = (s32) ((temp_r4 & 0xFFFFFDFF) ^ 4);
     }
     for (var_r30 = 0; var_r30 < arg1->f_34; var_r30++) {
-        if (fn_80183CA0((S_fn_80183CA0_arg0 *) (arg0), (s8 *) (((s32 *) arg1->f_30)[var_r30]), (s32) (arg2), farg0) != 0) {
+        if (fn_80183CA0((ModelAnim *) (arg0), (s8 *) (((s32 *) arg1->f_30)[var_r30]), (s32) (arg2), farg0) != 0) {
             return (s32) (var_r30);
         }
     }
@@ -763,31 +742,33 @@ void fn_80185D30(u32 *arg0) {
 
 #pragma dont_inline on
 s8 * fn_8018622C(s8 *arg0) {
+    GlibModelNode *node = (GlibModelNode *) arg0;
+
     S_fn_8018622C_temp_r6 *temp_r6;
     s32 var_r3;
     s32 i_ctr;
     s32 var_ctr_2;
 
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (0);
+    node->flags = (s32) (0);
+    node->unk_4 = (s32) (0);
+    node->visible = (s32) (0);
+    node->unk_C = (s32) (0);
     for (i_ctr = 0; i_ctr < 3; i_ctr++) {
         temp_r6 = (S_fn_8018622C_temp_r6 *) (arg0 + (i_ctr * 0xC));
         temp_r6->f_10 = 0;
         temp_r6->f_14 = 0;
         temp_r6->f_18 = 0;
     }
-    fn_80190804((s8 *) (arg0 + 0x40), (f32 *) (arg0 + 0x224), (f32 *) (arg0 + 0x1F4));
-    M2C_FIELD(arg0, s32 *, 0x160) = (s32) (0xFFFF);
-    PSMTXIdentity((s32) ((arg0 + 0x164)));
-    PSMTXIdentity((s32) ((arg0 + 0x194)));
-    PSMTXIdentity((s32) ((arg0 + 0x1C4)));
-    M2C_FIELD(arg0, s32 *, 0x264) = (s32) (0xFFFF);
-    M2C_FIELD(arg0, s32 *, 0x268) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 0x26C) = (s32) (0);
+    fn_80190804((s8 *) (&node->local), (f32 *) (&node->worldMtx), (f32 *) (&node->unk_1F4));
+    node->nodeId = (s32) (0xFFFF);
+    PSMTXIdentity((s32) ((&node->mtxA)));
+    PSMTXIdentity((s32) ((&node->unk_194)));
+    PSMTXIdentity((s32) ((&node->mtxB)));
+    node->index264 = (s32) (0xFFFF);
+    node->state268 = (s32) (0);
+    node->eventHandle = (s32) (0);
     for (var_r3 = 0; var_r3 < 4; var_r3++) {
-        ((s32 *) (arg0 + 0x270))[var_r3] = 0;
+        node->extra[var_r3] = 0;
     }
     return (s8 *) (arg0);
 }
@@ -795,17 +776,18 @@ s8 * fn_8018622C(s8 *arg0) {
 
 #pragma dont_inline on
 s8 * fn_801862FC(s8 *arg0) {
+    GlibModelNode *node = (GlibModelNode *) arg0;
     s32 var_r31;
     u32 var_r30;
     s8 *temp_r3;
 
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x26C) != 0) {
-        fn_80048600((s32) ((arg0 + 0x26C)));
+    if ((s32) node->eventHandle != 0) {
+        fn_80048600((s32) ((&node->eventHandle)));
     }
     var_r30 = (u32) (0U);
     var_r31 = (s32) (0);
     do {
-        temp_r3 = (s8 *) (arg0 + var_r31 + 0x270);
+        temp_r3 = (s8 *) (&node->extra[var_r30]);
         if (*(s32 *) temp_r3 != 0) {
             fn_80048720((s32) (temp_r3));
         }
@@ -819,11 +801,11 @@ s8 * fn_801862FC(s8 *arg0) {
 #pragma dont_inline on
 s32 fn_80186734(void) {
     s8 *temp_r3;
-    S_fn_80186734_var_r31 *var_r31;
+    ResLink *var_r31;
 
-    var_r31 = (S_fn_80186734_var_r31 *) (M2C_FIELD(&lbl_803D1CB0, S_fn_80186734_var_r31 **, 0x14));
-    while ((temp_r3 = var_r31->f_0) != (s8 *)1U) {
-        var_r31 = (S_fn_80186734_var_r31 *) (var_r31->f_8);
+    var_r31 = (ResLink *) (lbl_803D1CB0.list.head);
+    while ((temp_r3 = (s8 *) var_r31->obj) != (s8 *)1U) {
+        var_r31 = (ResLink *) (var_r31->next);
         fn_80186808((ResEntry *) (temp_r3));
     }
     return (s32) (temp_r3);
@@ -832,14 +814,14 @@ s32 fn_80186734(void) {
 
 #pragma dont_inline on
 s32 fn_8018677C(s32 arg0, s32 arg1) {
-    S_fn_8018677C_var_r31 *var_r31;
+    ResLink *var_r31;
     s32 var_r30;
     s32 *temp_r3;
 
     var_r30 = (s32) (0);
-    var_r31 = (S_fn_8018677C_var_r31 *) (M2C_FIELD(&lbl_803D1CB0, S_fn_8018677C_var_r31 **, 0x14));
-    while ((temp_r3 = (s32 *) var_r31->f_0) != (s32 *)1U) {
-        var_r31 = (S_fn_8018677C_var_r31 *) (var_r31->f_8);
+    var_r31 = (ResLink *) (lbl_803D1CB0.list.head);
+    while ((temp_r3 = (s32 *) (s8 *) var_r31->obj) != (s32 *)1U) {
+        var_r31 = (ResLink *) (var_r31->next);
         if (((arg0 == 0) || ((s32) (arg0 & *temp_r3) != 0)) && ((s32) (*temp_r3 & arg1) == 0)) {
             fn_80186808((ResEntry *) (temp_r3));
             var_r30 += 1;
@@ -851,15 +833,15 @@ s32 fn_8018677C(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 s32 fn_80186A40(u32 arg0) {
-    S_fn_80186A40_var_r31 *var_r31;
+    ResLink *var_r31;
     s32 var_r30;
     s8 *temp_r3;
 
     var_r30 = (s32) (0);
-    var_r31 = (S_fn_80186A40_var_r31 *) (M2C_FIELD(&lbl_803D1CB0, S_fn_80186A40_var_r31 **, 0x14));
-    while ((temp_r3 = var_r31->f_0) != (s8 *)1U) {
-        var_r31 = (S_fn_80186A40_var_r31 *) (var_r31->f_8);
-        if ((u32) M2C_FIELD(temp_r3, u32 *, 8) == arg0) {
+    var_r31 = (ResLink *) (lbl_803D1CB0.list.head);
+    while ((temp_r3 = (s8 *) var_r31->obj) != (s8 *)1U) {
+        var_r31 = (ResLink *) (var_r31->next);
+        if ((u32) ((ResEntry *) temp_r3)->heap == arg0) {
             fn_80186808((ResEntry *) (temp_r3));
             var_r30 += 1;
         }
@@ -929,7 +911,7 @@ void fn_8018454C(Mtx m) {
 }
 
 s32 fn_80185B40(ModelAnim *anim, f32 t) {
-    AnimTrack *set = anim->ref->track;
+    AnimTrack *set = anim->ref->tracks;
     s32 i;
     f32 *fr = set->frames;
     if (set->flags < 0) {
@@ -969,15 +951,15 @@ void fn_801864DC(Mtx m, u32 flags) {
 }
 #pragma opt_common_subs reset
 
-s32 fn_80186638(ModelNodeSet *set) {
+s32 fn_80186638(GlibModelBody *set) {
     u32 i;
-    if (!(set->flags & 1)) {
+    if (!(set->nodeFlags & 1)) {
         return 0;
     }
-    for (i = 0; i < set->count; i++) {
-        ModelNode *node = (ModelNode *)fn_801864A4((s8 *)set, i);
+    for (i = 0; i < set->nodeCount; i++) {
+        GlibModelNode *node = (GlibModelNode *)fn_801864A4((s8 *)set, i);
         if (node != NULL) {
-            ModelNodeState *st = &node->state;
+            ModelNodeXform *st = &node->local;
             if (st != NULL && (st->flags & 0x3F0000)) {
                 fn_801865AC((s8 *)node);
             }
@@ -1072,7 +1054,7 @@ void fn_80185BDC(ModelAnim *anim) {
         start = fn_80061FB8(ref->startFrame);
         end = fn_80061FB8(ref->endFrame);
         fn_80165C74(lbl_8035EA30 + 0x25, fn_80061FB8(anim->frame), end, ref->endFrame, start, ref->startFrame);
-        trk = anim->ref->track;
+        trk = anim->ref->tracks;
         fr = trk->frames;
         if (trk->flags < 0) {
             line[0] = 0;

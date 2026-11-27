@@ -1,6 +1,7 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "nw4r_g3d_obj.h"
+#include "glib_anim.h"
 
 
 extern "C" {
@@ -21,65 +22,6 @@ struct SK_fn_8002905C_C { f32 f_0; };
 struct It_26D3C { s32 p; };
 struct It_26DC8 { s32 p; };
 struct V_80027CAC { s32 a; virtual ~V_80027CAC(); };
-
-typedef f32 (*GlPlayPolicy)(f32 start, f32 end, f32 frame);
-
-// nw4r::g3d::FrameCtrl
-struct GlFrameCtrl {
-    f32 frame;
-    f32 updateRate;
-    f32 startFrame;
-    f32 endFrame;
-    GlPlayPolicy policy;
-};
-
-// AnmObj*Res / AnmScnRes: FrameCtrl en 0xC
-struct GlAnmRes {
-    u8 pad_0[0xC];
-    GlFrameCtrl frameCtrl;
-};
-
-// glib::Animation (vptr en 0x4, detras del heap de HeapAllocator)
-struct GlAnimState {
-    u32 flags;
-    u32 type;
-    f32 frame;
-    f32 endFrame;
-    f32 updateRate;
-    s32 user;
-};
-
-struct GlAnimation {
-    u32 heap;
-    const void *vtbl;
-    nw4r::g3d::AnmObj *anmObj;
-    nw4r::g3d::AnmScn *anmScn;
-    GlAnimState state;
-    u8 node[8];
-};
-
-// handle de ManagerEx: indice de slot + tipo del manager
-union GlHandle {
-    u32 raw;
-    struct {
-        u16 index;
-        u16 type;
-    } s;
-};
-
-// glib::ManagerEx<glib::Animation>
-class GlManager {
-public:
-    u32 heap;
-    virtual ~GlManager();
-    virtual s32 Remove(GlHandle *handle);
-    virtual u16 GetType();
-    virtual s32 IsType(u16 type);
-    s32 count;
-    GlAnimation **items;
-    u32 capacity;
-    s32 list[3];
-};
 
 struct GlListIter { s32 node; };
 
@@ -295,6 +237,7 @@ s32 fn_8030CAF0(void);
 s32 fn_8030CB00(void);
 
 s32 * fn_800266A4(s32 *arg0, s32 arg1, s8 **arg2, s8 **arg3, u32 arg4) {
+    GlAnimation *animation = (GlAnimation *) arg0;
     s32 sp3C;
     s32 sp38;
     s32 sp34;
@@ -309,7 +252,7 @@ s32 * fn_800266A4(s32 *arg0, s32 arg1, s8 **arg2, s8 **arg3, u32 arg4) {
     s32 sp10;
     s32 spC;
     s32 sp8;
-    s32 *temp_r31;
+    GlAnimState *temp_r31;
     s32 temp_r3;
     s32 temp_r3_2;
     s32 temp_r3_3;
@@ -319,82 +262,82 @@ s32 * fn_800266A4(s32 *arg0, s32 arg1, s8 **arg2, s8 **arg3, u32 arg4) {
     s32 temp_r3_7;
 
     fn_80027B84((s8 *) (arg0), (s32) (arg1));
-    M2C_FIELD(arg0, s8 **, 4) = (s8 *) (&lbl_803466C0);
-    M2C_FIELD(arg0, s8 ***, 8) = (s8 **) (arg2);
-    M2C_FIELD(arg0, s8 ***, 0xC) = (s8 **) (arg3);
+    animation->vtbl = (s8 *) (&lbl_803466C0);
+    animation->anmObj = (nw4r::g3d::AnmObj *) arg2;
+    animation->anmScn = (nw4r::g3d::AnmScn *) arg3;
     fn_80028D8C((s8 *) ((s8 *)arg0 + 0x28));
-    temp_r31 = (s32 *) ((s8 *)arg0 + 0x10);
+    temp_r31 = &animation->state;
     fn_80027E70((s32) (temp_r31));
-    M2C_FIELD(temp_r31, u32 *, 4) = (u32) (arg4);
+    temp_r31->type = (u32) (arg4);
     if (arg2 != NULL) {
-        M2C_FIELD(temp_r31, f32 *, 0x10) = ((nw4r::g3d::AnmObj *)(arg2))->GetUpdateRate();
-        M2C_FIELD(temp_r31, f32 *, 8) = (f32) (((nw4r::g3d::AnmObj *)(arg2))->GetFrame() - M2C_FIELD(temp_r31, f32 *, 0x10));
+        temp_r31->updateRate = ((nw4r::g3d::AnmObj *)(arg2))->GetUpdateRate();
+        temp_r31->frame = (f32) (((nw4r::g3d::AnmObj *)(arg2))->GetFrame() - temp_r31->updateRate);
     } else {
-        M2C_FIELD(temp_r31, f32 *, 0x10) = ((nw4r::g3d::AnmScn *)(arg3))->GetUpdateRate();
-        M2C_FIELD(temp_r31, f32 *, 8) = (f32) (((nw4r::g3d::AnmScn *)(arg3))->GetFrame() - M2C_FIELD(temp_r31, f32 *, 0x10));
+        temp_r31->updateRate = ((nw4r::g3d::AnmScn *)(arg3))->GetUpdateRate();
+        temp_r31->frame = (f32) (((nw4r::g3d::AnmScn *)(arg3))->GetFrame() - temp_r31->updateRate);
     }
     switch (arg4) {                                 /* irregular */
     case 1:
         sp20 = (s32) (fn_80028D54((s8 *) (fn_80028578((nw4r::g3d::G3dObj *) (arg2)))));
         fn_80028D18((s32 *) (&sp3C), (s32) (&sp20));
-        M2C_FIELD(temp_r31, f32 *, 0xC) = (f32) fn_80028CF4((s32) (&sp3C));
+        temp_r31->endFrame = (f32) fn_80028CF4((s32) (&sp3C));
         temp_r3 = (s32) (fn_80028C48((s32 *) (&sp3C)));
         if (temp_r3 != 0) {
-            M2C_FIELD(temp_r31, s32 *, 0x14) = (s32) (atoi((s32) (temp_r3)));
+            temp_r31->user = (s32) (atoi((s32) (temp_r3)));
         }
         break;
     case 2:
         sp1C = (s32) (fn_80028C10((s8 *) (fn_800284FC((nw4r::g3d::G3dObj *) (arg2)))));
         fn_80028BD4((s32 *) (&sp38), (s32) (&sp1C));
-        M2C_FIELD(temp_r31, f32 *, 0xC) = (f32) fn_80028BB0((s32) (&sp38));
+        temp_r31->endFrame = (f32) fn_80028BB0((s32) (&sp38));
         temp_r3_2 = (s32) (fn_80028B04((s32 *) (&sp38)));
         if (temp_r3_2 != 0) {
-            M2C_FIELD(temp_r31, s32 *, 0x14) = (s32) (atoi((s32) (temp_r3_2)));
+            temp_r31->user = (s32) (atoi((s32) (temp_r3_2)));
         }
         break;
     case 3:
         sp18 = (s32) (fn_80028ACC((s8 *) (fn_80028480((nw4r::g3d::G3dObj *) (arg2)))));
         fn_80028A90((s32 *) (&sp34), (s32) (&sp18));
-        M2C_FIELD(temp_r31, f32 *, 0xC) = (f32) fn_80028A6C((s32) (&sp34));
+        temp_r31->endFrame = (f32) fn_80028A6C((s32) (&sp34));
         temp_r3_3 = (s32) (fn_800289C0((s32 *) (&sp34)));
         if (temp_r3_3 != 0) {
-            M2C_FIELD(temp_r31, s32 *, 0x14) = (s32) (atoi((s32) (temp_r3_3)));
+            temp_r31->user = (s32) (atoi((s32) (temp_r3_3)));
         }
         break;
     case 4:
         sp14 = (s32) (fn_80028988((s8 *) (fn_80028404((nw4r::g3d::G3dObj *) (arg2)))));
         fn_8002894C((s32 *) (&sp30), (s32) (&sp14));
-        M2C_FIELD(temp_r31, f32 *, 0xC) = (f32) fn_80028928((s32) (&sp30));
+        temp_r31->endFrame = (f32) fn_80028928((s32) (&sp30));
         temp_r3_4 = (s32) (fn_8002887C((s32 *) (&sp30)));
         if (temp_r3_4 != 0) {
-            M2C_FIELD(temp_r31, s32 *, 0x14) = (s32) (atoi((s32) (temp_r3_4)));
+            temp_r31->user = (s32) (atoi((s32) (temp_r3_4)));
         }
         break;
     case 5:
         sp10 = (s32) (fn_80028844((s8 *) (fn_80028380((nw4r::g3d::G3dObj *) (arg2)))));
         fn_80028808((s32 *) (&sp2C), (s32) (&sp10));
-        M2C_FIELD(temp_r31, f32 *, 0xC) = (f32) fn_800287E4((s32) (&sp2C));
+        temp_r31->endFrame = (f32) fn_800287E4((s32) (&sp2C));
         temp_r3_5 = (s32) (fn_80028738((s32 *) (&sp2C)));
         if (temp_r3_5 != 0) {
-            M2C_FIELD(temp_r31, s32 *, 0x14) = (s32) (atoi((s32) (temp_r3_5)));
+            temp_r31->user = (s32) (atoi((s32) (temp_r3_5)));
         }
         break;
     case 6:
         spC = (s32) (fn_80028700((s8 *) (fn_800282FC((nw4r::g3d::G3dObj *) (arg2)))));
         fn_800286C4((s32 *) (&sp28), (s32) (&spC));
-        M2C_FIELD(temp_r31, f32 *, 0xC) = (f32) fn_800286A0((s32) (&sp28));
+        temp_r31->endFrame = (f32) fn_800286A0((s32) (&sp28));
         temp_r3_6 = (s32) (fn_800285F4((s32 *) (&sp28)));
         if (temp_r3_6 != 0) {
-            M2C_FIELD(temp_r31, s32 *, 0x14) = (s32) (atoi((s32) (temp_r3_6)));
+            temp_r31->user = (s32) (atoi((s32) (temp_r3_6)));
         }
         break;
     case 7:
         sp8 = (s32) (fn_80027CE0((s8 *) (fn_800281AC((nw4r::g3d::G3dObj *) (arg3)))));
         fn_80028004((s32 *) (&sp24), (s32) (&sp8));
-        M2C_FIELD(temp_r31, f32 *, 0xC) = (f32) fn_80027FE0((s32) (&sp24));
+        temp_r31->endFrame = (f32) fn_80027FE0((s32) (&sp24));
         temp_r3_7 = (s32) (fn_80027F34((s32 *) (&sp24)));
         if (temp_r3_7 != 0) {
-            M2C_FIELD(temp_r31, s32 *, 0x14) = (s32) (atoi((s32) (temp_r3_7)));
+            temp_r31->user = (s32) (atoi((s32) (temp_r3_7)));
         }
         break;
     }
@@ -412,20 +355,21 @@ s8 * dtor_80026A40(s8 *arg0, s16 arg1) {
 }
 
 s8 * fn_80026A9C(s8 *arg0, s16 arg1) {
+    GlAnimation *animation = (GlAnimation *) arg0;
     s8 *temp_r3;
     s8 *temp_r3_2;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 **, 4) = (s8 *) (&lbl_803466C0);
-        temp_r3 = (s8 *) (M2C_FIELD(arg0, s8 **, 8));
+        animation->vtbl = (s8 *) (&lbl_803466C0);
+        temp_r3 = (s8 *) (animation->anmObj);
         if (temp_r3 != NULL) {
             Destroy__Q34nw4r3g3d6G3dObjFv((s8 *) (temp_r3));
-            M2C_FIELD(arg0, s8 **, 8) = (s8 *) (NULL);
+            animation->anmObj = NULL;
         }
-        temp_r3_2 = (s8 *) (M2C_FIELD(arg0, s8 **, 0xC));
+        temp_r3_2 = (s8 *) (animation->anmScn);
         if (temp_r3_2 != NULL) {
             Destroy__Q34nw4r3g3d6G3dObjFv((s8 *) (temp_r3_2));
-            M2C_FIELD(arg0, s8 **, 0xC) = (s8 *) (NULL);
+            animation->anmScn = NULL;
         }
         dtor_80026A40((s8 *) (arg0 + 0x28), (s16) (-1));
         dtor_80027B08((s8 *) (arg0), (s16) (0));
@@ -437,8 +381,9 @@ s8 * fn_80026A9C(s8 *arg0, s16 arg1) {
 }
 
 s32 * fn_80027ABC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    GlAllocator *allocator = (GlAllocator *) arg0;
     fn_800295E0((s8 *) (arg0), (s32) (arg1), (s32) (arg2), (u32) (arg3));
-    M2C_FIELD(arg0, s8 **, 4) = (s8 *) (&lbl_80346630);
+    allocator->vtbl = (s8 *) (&lbl_80346630);
     return (s32 *) (arg0);
 }
 
@@ -455,8 +400,9 @@ s32 fn_80027B04(s32 arg0, s32 arg1) {
 
 #pragma dont_inline on
 s8 *dtor_80027B08(s8 *arg0, s16 arg1) {
+    GlAllocator *allocator = (GlAllocator *) arg0;
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s8 **, 4) = (s8 *)&lbl_803466EC;
+        allocator->vtbl = (s8 *)&lbl_803466EC;
         fn_80027B78(fn_80027B7C((s32 *)arg0), arg0);
         if (arg1 > 0) {
             fn_80027B74((s32)arg0);
@@ -486,19 +432,23 @@ void fn_80027CD8(s32 arg0, s32 arg1) {
 }
 
 s32 fn_80027CE0(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x20));
+    GlAnmSceneRes *animation = (GlAnmSceneRes *) arg0;
+    return (s32) animation->resource;
 }
 
 void fn_80027E3C(s8 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) ((M2C_FIELD(arg0, s32 *, 0x10) & ~arg1));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    animation->state.flags = (s32) ((animation->state.flags & ~arg1));
 }
 
 s32 fn_80027E4C(s8 *arg0, s32 arg1) {
-    return (s32) ((M2C_FIELD(arg0, s32 *, 0x10) & arg1) != 0);
+    GlAnimation *animation = (GlAnimation *) arg0;
+    return (s32) ((animation->state.flags & arg1) != 0);
 }
 
 void fn_80027E60(s8 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) ((M2C_FIELD(arg0, s32 *, 0x10) | arg1));
+    GlAnimation *animation = (GlAnimation *) arg0;
+    animation->state.flags = (s32) ((animation->state.flags | arg1));
 }
 
 void fn_80027E70(s32 arg0) {
@@ -769,7 +719,8 @@ void fn_800286F4(s32 *arg0, s32 *arg1) {
 }
 
 s32 fn_80028700(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x2C));
+    GlAnmRes *animation = (GlAnmRes *) arg0;
+    return (s32) animation->resource;
 }
 
 s32 fn_800287D8(void) {
@@ -786,7 +737,8 @@ void fn_80028838(s32 *arg0, s32 *arg1) {
 }
 
 s32 fn_80028844(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x2C));
+    GlAnmRes *animation = (GlAnmRes *) arg0;
+    return (s32) animation->resource;
 }
 
 s32 fn_8002891C(void) {
@@ -803,7 +755,8 @@ void fn_8002897C(s32 *arg0, s32 *arg1) {
 }
 
 s32 fn_80028988(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x2C));
+    GlAnmRes *animation = (GlAnmRes *) arg0;
+    return (s32) animation->resource;
 }
 
 s32 fn_80028A60(void) {
@@ -820,7 +773,8 @@ void fn_80028AC0(s32 *arg0, s32 *arg1) {
 }
 
 s32 fn_80028ACC(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x2C));
+    GlAnmRes *animation = (GlAnmRes *) arg0;
+    return (s32) animation->resource;
 }
 
 s32 fn_80028BA4(void) {
@@ -837,7 +791,8 @@ void fn_80028C04(s32 *arg0, s32 *arg1) {
 }
 
 s32 fn_80028C10(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x2C));
+    GlAnmRes *animation = (GlAnmRes *) arg0;
+    return (s32) animation->resource;
 }
 
 s32 fn_80028CE8(void) {
@@ -854,7 +809,8 @@ void fn_80028D48(s32 *arg0, s32 *arg1) {
 }
 
 s32 fn_80028D54(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x2C));
+    GlAnmRes *animation = (GlAnmRes *) arg0;
+    return (s32) animation->resource;
 }
 
 s32 fn_80028DC8(s32 *arg0, s32 *arg1) {
@@ -948,12 +904,13 @@ s8 * fn_800291BC(s8 *arg0) {
 }
 
 void fn_8002922C(s8 *arg0) {
-    s8 *temp_r0;
+    GlListData *list = (GlListData *) arg0;
+    GlListNode *temp_r0;
 
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (0);
-    temp_r0 = (s8 *) (arg0 + 4);
-    M2C_FIELD(arg0, s8 **, 4) = (s8 *) (temp_r0);
-    M2C_FIELD(arg0, s8 **, 8) = (s8 *) (temp_r0);
+    list->size = (s32) (0);
+    temp_r0 = &list->end;
+    list->end.next = temp_r0;
+    list->end.prev = temp_r0;
 }
 
 #pragma dont_inline on
@@ -1030,59 +987,73 @@ void fn_800290C4(s32 arg0, s32 arg1) {
 #pragma dont_inline reset
 
 s32 fn_80027F34(s32 *arg0) {
-    return (s32) (fn_80028040((s8 **) (arg0), (s32) (M2C_FIELD(fn_80027F70((s32 *) (arg0)), s32 *, 0x2C))));
+    GlResAnmScnHeader *resource = (GlResAnmScnHeader *) fn_80027F70((s32 *) (arg0));
+    return (s32) (fn_80028040((s8 **) (arg0), (s32) (resource->name)));
 }
 
 s32 fn_80027FE0(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_80027F70((s32 *) ((s32 *) arg0)), u16 *, 0x34));
+    GlResAnmScnHeader *resource = (GlResAnmScnHeader *) fn_80027F70((s32 *) ((s32 *) arg0));
+    return (s32) (resource->numFrame);
 }
 
 s32 fn_800285F4(s32 *arg0) {
-    return (s32) (fn_80028074((s8 **) (arg0), (s32) (M2C_FIELD(fn_80028630((s32 *) (arg0)), s32 *, 0x1C))));
+    GlResAnmShpHeader *resource = (GlResAnmShpHeader *) fn_80028630((s32 *) (arg0));
+    return (s32) (fn_80028074((s8 **) (arg0), (s32) (resource->name)));
 }
 
 s32 fn_800286A0(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_80028630((s32 *) ((s32 *) arg0)), u16 *, 0x24));
+    GlResAnmShpHeader *resource = (GlResAnmShpHeader *) fn_80028630((s32 *) ((s32 *) arg0));
+    return (s32) (resource->numFrame);
 }
 
 s32 fn_80028738(s32 *arg0) {
-    return (s32) (fn_800280A8((s8 **) (arg0), (s32) (M2C_FIELD(fn_80028774((s32 *) (arg0)), s32 *, 0x18))));
+    GlResAnmHeader *resource = (GlResAnmHeader *) fn_80028774((s32 *) (arg0));
+    return (s32) (fn_800280A8((s8 **) (arg0), (s32) (resource->name)));
 }
 
 s32 fn_800287E4(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_80028774((s32 *) ((s32 *) arg0)), u16 *, 0x20));
+    GlResAnmHeader *resource = (GlResAnmHeader *) fn_80028774((s32 *) ((s32 *) arg0));
+    return (s32) (resource->numFrame);
 }
 
 s32 fn_8002887C(s32 *arg0) {
-    return (s32) (fn_800280DC((s8 **) (arg0), (s32) (M2C_FIELD(fn_800288B8((s32 *) (arg0)), s32 *, 0x18))));
+    GlResAnmHeader *resource = (GlResAnmHeader *) fn_800288B8((s32 *) (arg0));
+    return (s32) (fn_800280DC((s8 **) (arg0), (s32) (resource->name)));
 }
 
 s32 fn_80028928(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_800288B8((s32 *) ((s32 *) arg0)), u16 *, 0x20));
+    GlResAnmHeader *resource = (GlResAnmHeader *) fn_800288B8((s32 *) ((s32 *) arg0));
+    return (s32) (resource->numFrame);
 }
 
 s32 fn_800289C0(s32 *arg0) {
-    return (s32) (fn_80028110((s8 **) (arg0), (s32) (M2C_FIELD(fn_800289FC((s32 *) (arg0)), s32 *, 0x28))));
+    GlResAnmTexPatHeader *resource = (GlResAnmTexPatHeader *) fn_800289FC((s32 *) (arg0));
+    return (s32) (fn_80028110((s8 **) (arg0), (s32) (resource->name)));
 }
 
 s32 fn_80028A6C(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_800289FC((s32 *) ((s32 *) arg0)), u16 *, 0x30));
+    GlResAnmTexPatHeader *resource = (GlResAnmTexPatHeader *) fn_800289FC((s32 *) ((s32 *) arg0));
+    return (s32) (resource->numFrame);
 }
 
 s32 fn_80028B04(s32 *arg0) {
-    return (s32) (fn_80028144((s8 **) (arg0), (s32) (M2C_FIELD(fn_80028B40((s32 *) (arg0)), s32 *, 0x18))));
+    GlResAnmHeader *resource = (GlResAnmHeader *) fn_80028B40((s32 *) (arg0));
+    return (s32) (fn_80028144((s8 **) (arg0), (s32) (resource->name)));
 }
 
 s32 fn_80028BB0(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_80028B40((s32 *) ((s32 *) arg0)), u16 *, 0x20));
+    GlResAnmHeader *resource = (GlResAnmHeader *) fn_80028B40((s32 *) ((s32 *) arg0));
+    return (s32) (resource->numFrame);
 }
 
 s32 fn_80028C48(s32 *arg0) {
-    return (s32) (fn_80028178((s8 **) (arg0), (s32) (M2C_FIELD(fn_80028C84((s32 *) (arg0)), s32 *, 0x18))));
+    GlResAnmHeader *resource = (GlResAnmHeader *) fn_80028C84((s32 *) (arg0));
+    return (s32) (fn_80028178((s8 **) (arg0), (s32) (resource->name)));
 }
 
 s32 fn_80028CF4(s32 arg0) {
-    return (s32) (M2C_FIELD(fn_80028C84((s32 *) ((s32 *) arg0)), u16 *, 0x20));
+    GlResAnmHeader *resource = (GlResAnmHeader *) fn_80028C84((s32 *) ((s32 *) arg0));
+    return (s32) (resource->numFrame);
 }
 
 s32 fn_80028FD4(s32 arg0) {
@@ -1128,9 +1099,10 @@ s32 fn_80028264(s32 *arg0, s32 *arg1) {
 
 #pragma dont_inline on
 s8 * fn_80028D8C(s8 *arg0) {
+    GlListNode *node = (GlListNode *) arg0;
     fn_80027F30();
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (0);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (0);
+    node->next = NULL;
+    node->prev = NULL;
     return (s8 *) (arg0);
 }
 #pragma dont_inline reset
@@ -1210,10 +1182,11 @@ s32 fn_80029090(s32 arg0) {
 
 #pragma dont_inline on
 void fn_80026D3C(s8 *arg0) {
+    GlManager *manager = (GlManager *) arg0;
     It_26D3C it;
     It_26D3C b;
 
-    if (M2C_FIELD(arg0, s32 *, 8) > 0) {
+    if (manager->count > 0) {
         b.p = (s32) fn_8002929C((s32) (arg0));
         for (fn_8002902C((s32) (&it.p), (s32) (&b)); ((s32 (*)(It_26D3C, It_26D3C)) fn_80028DC8)(it, ((It_26D3C (*)(s8 *)) fn_80029294)(arg0)); fn_80028F00((s32 *) (&it.p), (s32) (0))) {
             fn_800264D0((s8 *) (((void *(*)(s32 *)) fn_80028FB0)(&it.p)));
@@ -1224,10 +1197,11 @@ void fn_80026D3C(s8 *arg0) {
 
 #pragma dont_inline on
 void fn_80026DC8(s8 *arg0) {
+    GlManager *manager = (GlManager *) arg0;
     It_26DC8 it;
     It_26DC8 b;
 
-    if (M2C_FIELD(arg0, s32 *, 8) > 0) {
+    if (manager->count > 0) {
         b.p = (s32) fn_8002929C((s32) (arg0));
         for (fn_8002902C((s32) (&it.p), (s32) (&b)); ((s32 (*)(It_26DC8, It_26DC8)) fn_80028DC8)(it, ((It_26DC8 (*)(s8 *)) fn_80029294)(arg0)); fn_80028F00((s32 *) (&it.p), (s32) (0))) {
             fn_800265E0((S_fn_800265E0_arg0 *) (((void *(*)(s32 *)) fn_80028FB0)(&it.p)));
@@ -1322,6 +1296,7 @@ s32 fn_80028C84(s32 *arg0) {
 
 #pragma dont_inline on
 s8 * fn_80027B84(s8 *arg0, s32 arg1) {
+    GlAllocator *allocator = (GlAllocator *) arg0;
     s32 e;
     s32 d;
     s32 c;
@@ -1330,8 +1305,8 @@ s8 * fn_80027B84(s8 *arg0, s32 arg1) {
     s32 a;
     u32 hi;
 
-    M2C_FIELD(arg0, s8 **, 4) = (s8 *) (&lbl_803466EC);
-    M2C_FIELD(arg0, u32 *, 0) = (u32) (arg1);
+    allocator->vtbl = (s8 *) (&lbl_803466EC);
+    allocator->heap = (u32) (arg1);
     f = (s32) (1);
     e = (s32) (1);
     d = (s32) (1);

@@ -1,29 +1,21 @@
 #include "types.h"
 #include "m2c_macros.h"
 #include "system_work.h"
+#include "chara.h"
+#include "g_cam_ctrl_types.h"
 
 extern "C" {
 
-struct S_fn_8005D764_temp_r30 {
-    u8 pad_0[0x1658];
-    s8 * f_1658;
-    u8 pad_165C[0x4];
-    s8 * f_1660;
-};
-struct S_fn_8005D084_arg1 {
-    f32 f_0;
-    f32 f_4;
-    s32 f_8;
-    s32 f_C;
-};
 
 struct S_fn_8005C748_ent { u8 pad_0[0x28]; s32 f_28; u8 pad_2C[0x8]; s32 f_34; u8 pad_38[0x40]; };
-struct S_fn_8005C808_arg0 { u8 pad_0[0x54]; s32 f_54; };
-struct S_fn_8005D3E8_arg0 { s8 * f_0; u8 pad_4[0x8]; S_fn_8005D3E8_arg0 * f_C; S_fn_8005D3E8_arg0 * f_10; s32 f_14; };
-extern u8 lbl_803906D0[];
+extern CharaTeam *lbl_803906D0[];
 extern u8 lbl_803906E0[];
-extern u8 lbl_80395728[];
-extern s8 *lbl_8049C300;
+extern GameProgress lbl_80395728;
+struct SystemMenuState {
+    u8 pad_0[4];
+    s32 mode;
+};
+extern SystemMenuState *lbl_8049C300;
 extern s32 lbl_8049D4E8;
 extern u32 lbl_8049D4EC;
 extern u32 lbl_8049D4F0;
@@ -33,9 +25,9 @@ __declspec(section ".sdata2") extern const f32 lbl_8049ED50[];
 
 void fn_8005C470(s32 arg0);
 void fn_8005C748(void);
-void fn_8005C7A4(s8 *arg0, s32 arg1);
-void fn_8005C808(S_fn_8005C808_arg0 *arg0, s32 arg1);
-s32 fn_8005C88C(s8 *arg0);
+void fn_8005C7A4(SystemRuleConfig *arg0, s32 arg1);
+void fn_8005C808(SystemRuleConfig *arg0, s32 arg1);
+s32 fn_8005C88C(SystemRuleConfig *arg0);
 void fn_8005CE8C(s32 arg0, s32 arg1);
 s32 fn_8005CEB0(void);
 u32 fn_8005CEB8(void);
@@ -46,17 +38,17 @@ f32 fn_8005CF48(f32 farg0, f32 farg1);
 s32 fn_8005CFCC(void);
 s32 fn_8005D018(void);
 s32 fn_8005D064(void);
-s32 fn_8005D084(s32 arg0, S_fn_8005D084_arg1 *arg1);
+s32 fn_8005D084(s32 arg0, TeamPosition *arg1);
 void fn_8005D0C8(void);
 s32 fn_8005D0DC(void);
 void fn_8005D118(void);
 void fn_8005D274(void);
 void fn_8005D320(void);
 s8 * fn_8005D364(s32 arg0, s32 arg1);
-S_fn_8005D3E8_arg0 * fn_8005D3E8(S_fn_8005D3E8_arg0 *arg0);
+CharaTeamNode * fn_8005D3E8(CharaTeamNode *arg0);
 void fn_8005D450(s32 arg0);
 s32 fn_8005D5A0(void);
-s32 fn_8005D764(s8 *arg0);
+s32 fn_8005D764(Chara *arg0);
 s32 fn_8005E098(s8 *arg0);
 void fn_800F55B8(s8 *arg0);
 s32 fn_80170410(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -64,7 +56,7 @@ s32 fn_80170560(s32 arg0);
 s32 fn_80170E2C(s32 arg0, s32 arg1, s32 arg2);
 void fn_80170E84(s32 arg0, s8 *arg1);
 s32 fn_8005BF60(s32 arg0, s32 arg1, s32 arg2);
-void fn_80181D3C(s8 *arg0);
+
 void fn_80182BB4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 fn_80186AAC(s8 *arg0);
 s32 memset(s32 arg0, s32 arg1, s32 arg2);
@@ -73,29 +65,29 @@ void fn_8005C470(s32 arg0) {
     fn_8005BF60(arg0, -1, 0);
 }
 
-void fn_8005C7A4(s8 *arg0, s32 arg1) {
+void fn_8005C7A4(SystemRuleConfig *arg0, s32 arg1) {
     s32 var_r5;
 
     if (arg1 < 0) {
         var_r5 = (s32) (0);
-        if ((s32) M2C_FIELD(&lbl_80395728, s32 *, 0x118) != 0) {
+        if ((s32) lbl_80395728.slots[2].unk_10 != 0) {
             var_r5 = (s32) (1);
         }
-        if ((s32) M2C_FIELD(&lbl_80395728, s32 *, 0x190) != 0) {
+        if ((s32) lbl_80395728.slots[3].unk_10 != 0) {
             var_r5 = (s32) (1);
         }
         if (var_r5 != 0) {
-            M2C_FIELD(arg0, s32 *, 4) = (s32) (1);
+            arg0->teamMode = (s32) (1);
             return;
         }
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (0);
+        arg0->teamMode = (s32) (0);
         return;
     }
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (arg1);
+    arg0->teamMode = (s32) (arg1);
 }
 
-s32 fn_8005C88C(s8 *arg0) {
-    return (s32) (M2C_FIELD(arg0, s32 *, 0x54));
+s32 fn_8005C88C(SystemRuleConfig *arg0) {
+    return (s32) (arg0->rule);
 }
 
 void fn_8005CE8C(s32 arg0, s32 arg1) {
@@ -122,7 +114,7 @@ s32 fn_8005CFCC(void) {
     if ((s32) lbl_803C1A40.scene != 2) {
         return (s32) (0);
     }
-    temp_r3 = (s32) (M2C_FIELD(lbl_8049C300, s32 *, 4));
+    temp_r3 = (s32) (lbl_8049C300->mode);
     if (((u32) (temp_r3 - 0x23) <= 3U) || ((u32) (temp_r3 - 0x2C) <= 2U)) {
         return (s32) (1);
     }
@@ -135,7 +127,7 @@ s32 fn_8005D018(void) {
     if ((s32) lbl_803C1A40.scene != 2) {
         return (s32) (0);
     }
-    temp_r3 = (s32) (M2C_FIELD(lbl_8049C300, s32 *, 4));
+    temp_r3 = (s32) (lbl_8049C300->mode);
     if (((u32) (temp_r3 - 0x23) <= 3U) || ((u32) (temp_r3 - 0x2C) <= 2U)) {
         return (s32) (1);
     }
@@ -143,7 +135,7 @@ s32 fn_8005D018(void) {
 }
 
 s32 fn_8005D064(void) {
-    return (s32) ((u32) (M2C_FIELD(lbl_8049C300, s32 *, 4) - 0x26) <= 1U);
+    return (s32) ((u32) (lbl_8049C300->mode - 0x26) <= 1U);
 }
 
 void fn_8005D0C8(void) {
@@ -162,9 +154,8 @@ s32 fn_8005D5A0(void) {
 }
 
 #pragma dont_inline on
-s32 fn_8005D764(s8 *arg0) {
-    s32 var_r31;
-    S_fn_8005D764_temp_r30 *temp_r30;
+s32 fn_8005D764(Chara *arg0) {
+    CharaMoveSet *temp_r30;
     s32 var_r29;
     s8 *temp_r3_2;
     s8 *temp_r3_3;
@@ -175,32 +166,30 @@ s32 fn_8005D764(s8 *arg0) {
     }
     fn_8005E098((s8 *) (arg0));
     var_r29 = (s32) (0);
-    var_r31 = (s32) (0);
     do {
-        temp_r30 = (S_fn_8005D764_temp_r30 *) (var_r31 + arg0);
-        fn_800F55B8((s8 *) (temp_r30->f_1658));
-        if (temp_r30->f_1658 != NULL) {
-            fn_80181D3C((s8 *) (temp_r30->f_1658));
+        temp_r30 = &arg0->moves[var_r29];
+        fn_800F55B8((s8 *) (temp_r30->model));
+        if (temp_r30->model != NULL) {
+            fn_80181D3C(temp_r30->model);
         }
-        if (temp_r30->f_1660 != NULL) {
-            fn_80170E84((s32) (M2C_FIELD(arg0, s32 *, 0x3910)), (s8 *) (temp_r30->f_1660));
+        if (temp_r30->work != NULL) {
+            fn_80170E84((s32) (arg0->heap), (s8 *) (temp_r30->work));
         }
         var_r29 = (s32) (1 + var_r29);
-        var_r31 = (s32) (0x350 + var_r31);
     } while (var_r29 < 0xA);
-    temp_r3_2 = (s8 *) (M2C_FIELD(arg0, s8 **, 0x3790));
+    temp_r3_2 = (s8 *) (arg0->resources[0]);
     if (temp_r3_2 != NULL) {
         fn_80186AAC((s8 *) (temp_r3_2));
     }
-    temp_r3_3 = (s8 *) (M2C_FIELD(arg0, s8 **, 0x3794));
+    temp_r3_3 = (s8 *) (arg0->resources[1]);
     if (temp_r3_3 != NULL) {
         fn_80186AAC((s8 *) (temp_r3_3));
     }
-    temp_r3_4 = (s8 *) (M2C_FIELD(arg0, s8 **, 0x3798));
+    temp_r3_4 = (s8 *) (arg0->resources[2]);
     if (temp_r3_4 != NULL) {
         fn_80186AAC((s8 *) (temp_r3_4));
     }
-    fn_80170E84((s32) (M2C_FIELD(arg0, s32 *, 0x3910)), (s8 *) (arg0));
+    fn_80170E84((s32) (arg0->heap), (s8 *) (arg0));
     return (s32) (1);
 }
 #pragma dont_inline reset
@@ -212,17 +201,17 @@ u32 fn_8005CEB8(void) {
 }
 
 #pragma dont_inline on
-s32 fn_8005D084(s32 arg0, S_fn_8005D084_arg1 *arg1) {
-    s8 **temp_r3;
-    s8 *temp_r3_2;
+s32 fn_8005D084(s32 arg0, TeamPosition *arg1) {
+    CharaTeamNode *temp_r3;
+    Chara *temp_r3_2;
 
-    temp_r3 = (s8 **) (M2C_FIELD(*(s32 *)((s8 *) &lbl_803906D0 + (arg0 * 4)), s8 ***, 0xC));
+    temp_r3 = lbl_803906D0[arg0]->head;
     if (temp_r3 != NULL) {
-        temp_r3_2 = (s8 *) (*temp_r3);
-        arg1->f_0 = (f32) M2C_FIELD(temp_r3_2, f32 *, 0x84);
-        arg1->f_4 = (f32) M2C_FIELD(temp_r3_2, f32 *, 0x88);
-        arg1->f_8 = (s32) M2C_FIELD(temp_r3_2, s32 *, 0x28);
-        arg1->f_C = (s32) M2C_FIELD(temp_r3_2, s32 *, 0x44);
+        temp_r3_2 = temp_r3->chara;
+        arg1->x = (f32) temp_r3_2->pos.x;
+        arg1->y = (f32) temp_r3_2->pos.y;
+        arg1->unk_8 = (s32) temp_r3_2->unk_28;
+        arg1->unk_C = (s32) temp_r3_2->unk_44;
         return (s32) (temp_r3_2);
     }
     return (s32) (temp_r3);
@@ -234,7 +223,7 @@ s32 fn_8005D0DC(void) {
     s32 i_ctr;
 
     for (i_ctr = 0; i_ctr < 4; i_ctr++) {
-        *(s32 *)((s8 *) &lbl_803906D0 + (i_ctr * 4)) = 0;
+        lbl_803906D0[i_ctr] = NULL;
     }
     lbl_803C1A40.heaps[19] = (s32) (-1);
     lbl_803C1A40.heaps[18] = (s32) (-1);
@@ -264,16 +253,16 @@ void fn_8005C748(void) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_8005C808(S_fn_8005C808_arg0 *arg0, s32 arg1) {
+void fn_8005C808(SystemRuleConfig *arg0, s32 arg1) {
 //{
-    s8 *p;
+    CharaTeamNode *p;
     s32 i;
 //}
 
-    arg0->f_54 = arg1;
+    arg0->rule = arg1;
     for (i = 0; i < 4; i++) {
-        for (p = M2C_FIELD(*(s32 *)((s8 *) &lbl_803906D0 + (i * 4)), s8 **, 0xC); p != NULL; p = M2C_FIELD(p, s8 **, 0xC)) {
-            fn_80182BB4((s32) (M2C_FIELD(M2C_FIELD(p, s8 **, 0), s32 *, 0x377C)), (s32) (-1), (s32) (0), (s32) (arg1));
+        for (p = lbl_803906D0[i]->head; p != NULL; p = p->next) {
+            fn_80182BB4((s32) (p->chara->model), (s32) (-1), (s32) (0), (s32) (arg1));
         }
     }
 }
@@ -302,12 +291,14 @@ void fn_8005D118(void) {
         h = (s32) (fn_80170410((s32) (1), (s32) (0x120), (s32) (0), (s32) (4)));
         lbl_803C1A40.heaps[19] = (s32) (h);
         for (i = 0; i < 4; i++) {
-            ((s32 *) &lbl_803906D0)[i] = fn_80170E2C((s32) (lbl_803C1A40.heaps[19]), (s32) (0x18), (s32) (4));
-            memset((s32) (((s32 *) &lbl_803906D0)[i]), (s32) (0), (s32) (0x18));
-            M2C_FIELD(((s32 *) &lbl_803906D0)[i], s32 *, 0xC) = (s32) (0);
-            M2C_FIELD(((s32 *) &lbl_803906D0)[i], s32 *, 0x10) = (s32) (0);
+            /* Conservar las recargas de la tabla entre escrituras de enlaces. */
+            CharaTeam *volatile *teams = lbl_803906D0;
+            teams[i] = (CharaTeam *) fn_80170E2C((s32) (lbl_803C1A40.heaps[19]), (s32) (0x18), (s32) (4));
+            memset((s32) (teams[i]), (s32) (0), (s32) (0x18));
+            teams[i]->head = NULL;
+            teams[i]->tail = NULL;
         }
-        if (lbl_803C1A40.scene == 7 || (lbl_803C1A40.scene == 1 && M2C_FIELD(&lbl_80395728, u32 *, 4) == 0x12U)) {
+        if (lbl_803C1A40.scene == 7 || (lbl_803C1A40.scene == 1 && lbl_80395728.mode == 0x12U)) {
             lbl_803C1A40.heaps[18] = (s32) (fn_80170410((s32) (1), (s32) (0x200040), (s32) (0), (s32) (4)));
         } else {
             lbl_803C1A40.heaps[18] = (s32) (fn_80170410((s32) (1), (s32) (0x250040), (s32) (0), (s32) (4)));
@@ -326,8 +317,8 @@ void fn_8005D274(void) {
 
     for (i = 0; i < 4; i++) {
         fn_8005D450((s32) (i));
-        fn_80170E84((s32) (lbl_803C1A40.heaps[19]), (s8 *) (((s32 *) &lbl_803906D0)[i]));
-        ((s32 *) &lbl_803906D0)[i] = 0;
+        fn_80170E84((s32) (lbl_803C1A40.heaps[19]), (s8 *) (lbl_803906D0[i]));
+        lbl_803906D0[i] = 0;
     }
     if (lbl_803C1A40.heaps[22] != 0) {
         fn_80170560((s32) (lbl_803C1A40.heaps[22]));
@@ -341,38 +332,38 @@ void fn_8005D274(void) {
 
 #pragma dont_inline on
 s8 * fn_8005D364(s32 arg0, s32 arg1) {
-    s8 *p;
-    s8 *n;
+    CharaTeamNode *p;
+    CharaTeamNode *n;
 
-    p = (s8 *) (*(s8 **) ((s8 *) &lbl_803906D0 + (arg0 * 4)));
-    while ((n = M2C_FIELD(p, s8 **, 0xC)) != NULL) {
-        p = (s8 *) (n);
+    p = (CharaTeamNode *) lbl_803906D0[arg0];
+    while ((n = p->next) != NULL) {
+        p = n;
     }
-    n = (s8 *) ((s8 *) fn_80170E2C((s32) (arg1), (s32) (0x18), (s32) (4)));
-    M2C_FIELD(n, s32 *, 0) = (s32) (0);
-    M2C_FIELD(n, s32 *, 0xC) = (s32) (0);
-    M2C_FIELD(n, s8 **, 0x10) = (s8 *) (p);
-    M2C_FIELD(n, s32 *, 4) = (s32) (0);
-    M2C_FIELD(n, s32 *, 8) = (s32) (0);
-    M2C_FIELD(n, s32 *, 0x14) = (s32) (arg1);
-    M2C_FIELD(p, s8 **, 0xC) = (s8 *) (n);
+    n = (CharaTeamNode *) (fn_80170E2C((s32) (arg1), (s32) (0x18), (s32) (4)));
+    n->chara = NULL;
+    n->next = NULL;
+    n->prev = p;
+    n->unk_4 = (s32) (0);
+    n->unk_8 = (s32) (0);
+    n->heap = (s32) (arg1);
+    p->next = n;
     return (s8 *) (n);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-S_fn_8005D3E8_arg0 * fn_8005D3E8(S_fn_8005D3E8_arg0 *arg0) {
-    S_fn_8005D3E8_arg0 *prev;
+CharaTeamNode * fn_8005D3E8(CharaTeamNode *arg0) {
+    CharaTeamNode *prev;
     s32 heap;
-    heap = (s32) (arg0->f_14);
-    prev = (S_fn_8005D3E8_arg0 *) (arg0->f_10);
-    prev->f_C = arg0->f_C;
-    if (arg0->f_C != NULL) {
-        arg0->f_C->f_10 = prev;
+    heap = (s32) (arg0->heap);
+    prev = (CharaTeamNode *) (arg0->prev);
+    prev->next = arg0->next;
+    if (arg0->next != NULL) {
+        arg0->next->prev = prev;
     }
-    fn_8005D764((s8 *) (arg0->f_0));
+    fn_8005D764(arg0->chara);
     fn_80170E84((s32) (heap), (s8 *) ((s8 *) arg0));
-    return (S_fn_8005D3E8_arg0 *) (prev->f_C);
+    return (CharaTeamNode *) (prev->next);
 }
 #pragma dont_inline reset
 

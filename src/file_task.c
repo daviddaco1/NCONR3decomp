@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rvl_render_mode.h"
 #include "m2c_macros.h"
 #include "system_work.h"
 #include "rvl_mtx.h"
@@ -566,20 +567,7 @@ struct ObjSlot {
 };
 extern ObjSlot lbl_803C19E8[4];
 /* Modo de video del SDK (_GXRenderModeObj, campos usados). */
-typedef struct GXRenderModeObj {
-    u32 viTVmode;
-    u16 fbWidth;
-    u16 efbHeight;
-    u16 xfbHeight;
-    u16 viXOrigin;
-    u16 viYOrigin;
-    u16 viWidth;
-    u16 viHeight;
-    s32 x_fb;
-    u8 aa;
-    u8 sample_pattern[12][2];
-    u8 vfilter[7];
-} GXRenderModeObj;
+
 
 /* Estado de video y frame del sistema (lbl_803C22B0). */
 struct VideoState {
@@ -3862,7 +3850,7 @@ void fn_80171B8C(void) {
 
     if ((u8) lbl_803C22B0.unk_40 != 1) {
         rmode = lbl_803C22B0.renderMode;
-        if (rmode->aa != 0) {
+        if (rmode->field_rendering != 0) {
             GXSetViewportJitter(lbl_804A0DB0[0], lbl_804A0DB0[0], (f32) rmode->fbWidth, (f32) rmode->efbHeight, lbl_804A0DB0[0], lbl_804A0DB0[7], (s32) (VIGetNextField()));
         } else {
             GXSetViewport(lbl_804A0DB0[0], lbl_804A0DB0[0], (f32) rmode->fbWidth, (f32) rmode->efbHeight, lbl_804A0DB0[0], lbl_804A0DB0[7]);
